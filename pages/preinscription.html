@@ -1,999 +1,1664 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Préinscription — INSITEC</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Préinscription — INSITEC</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-:root {
-  --navy:    #0f1e3d;
-  --navy-m:  #1a2d5a;
-  --blue:    #2563eb;
-  --blue-l:  #3b82f6;
-  --gold:    #c8922a;
-  --gold-l:  #e8b84b;
-  --white:   #ffffff;
-  --light:   #f4f6fa;
-  --text:    #0f1117;
-  --muted:   #6b7280;
-  --border:  #e2e8f0;
-  --green:   #16a34a;
-  --red:     #dc2626;
-}
+      :root {
+        --navy: #0f1e3d;
+        --navy-m: #1a2d5a;
+        --blue: #2563eb;
+        --blue-l: #3b82f6;
+        --gold: #c8922a;
+        --gold-l: #e8b84b;
+        --white: #ffffff;
+        --light: #f4f6fa;
+        --text: #0f1117;
+        --muted: #6b7280;
+        --border: #e2e8f0;
+        --green: #16a34a;
+        --red: #dc2626;
+      }
 
-html, body {
-  height: 100%; min-height: 100vh;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  background: var(--light);
-  color: var(--text);
-}
+      html,
+      body {
+        height: 100%;
+        min-height: 100vh;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background: var(--light);
+        color: var(--text);
+      }
 
-/* ═══════════════════════════════
+      /* ═══════════════════════════════
    LAYOUT
 ═══════════════════════════════ */
-.page {
-  display: grid;
-  grid-template-columns: 480px 1fr;
-  min-height: 100vh;
-}
+      .page {
+        display: grid;
+        grid-template-columns: 480px 1fr;
+        min-height: 100vh;
+      }
 
-/* ═══════════════════════════════
+      /* ═══════════════════════════════
    LEFT PANEL
 ═══════════════════════════════ */
-.left-panel {
-  position: sticky; top: 0;
-  height: 100vh; overflow: hidden;
-  background: var(--navy);
-  display: flex; flex-direction: column;
-  justify-content: space-between;
-  padding: 40px 44px;
-}
+      .left-panel {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow: hidden;
+        background: var(--navy);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 30px 40px;
+      }
 
-/* Background layers */
-.lp-bg {
-  position: absolute; inset: 0;
-  background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?w=900&q=80');
-  background-size: cover; background-position: center;
-  opacity: 0.18;
-}
-.lp-gradient {
-  position: absolute; inset: 0;
-  background:
-    linear-gradient(180deg, rgba(15,30,61,0.60) 0%, rgba(15,30,61,0.92) 70%, rgba(15,30,61,1) 100%);
-}
-/* Geometric accent */
-.lp-circle {
-  position: absolute; top: -80px; right: -80px;
-  width: 340px; height: 340px; border-radius: 50%;
-  border: 1.5px solid rgba(200,146,42,0.18);
-  pointer-events: none;
-}
-.lp-circle-2 {
-  position: absolute; bottom: 120px; left: -60px;
-  width: 200px; height: 200px; border-radius: 50%;
-  border: 1px solid rgba(37,99,235,0.20);
-  pointer-events: none;
-}
-/* Grid dots */
-.lp-dots {
-  position: absolute; inset: 0; pointer-events: none;
-  background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
+      /* Background layers */
+      .lp-bg {
+        position: absolute;
+        inset: 0;
+        background-image: url("https://images.unsplash.com/photo-1562774053-701939374585?w=900&q=80");
+        background-size: cover;
+        background-position: center;
+        opacity: 0.18;
+      }
+      .lp-gradient {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgb(16 61 15 / 0%) 0%,
+          rgb(8 17 2 / 92%) 70%,
+          rgb(15 31 3) 100%
+        );
+      }
+      /* Geometric accent */
+      .lp-circle {
+        position: absolute;
+        top: -80px;
+        right: -80px;
+        width: 340px;
+        height: 340px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(200, 146, 42, 0.18);
+        pointer-events: none;
+      }
+      .lp-circle-2 {
+        position: absolute;
+        bottom: 120px;
+        left: -60px;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        border: 1px solid rgba(37, 99, 235, 0.2);
+        pointer-events: none;
+      }
+      /* Grid dots */
+      .lp-dots {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image: radial-gradient(
+          rgba(255, 255, 255, 0.06) 1px,
+          transparent 1px
+        );
+        background-size: 28px 28px;
+      }
 
-/* Content */
-.lp-top { position: relative; z-index: 2; }
-.lp-logo {
-  display: flex; align-items: center; gap: 10px;
-  margin-bottom: 52px;
-}
-.lp-logo-badge {
-  background: var(--gold); color: var(--white);
-  font-size: 12px; font-weight: 800; letter-spacing: 0.06em;
-  padding: 4px 10px; border-radius: 5px;
-}
-.lp-logo-text {
-  font-family: 'Playfair Display', serif;
-  color: var(--white); font-size: 16px; font-weight: 700;
-}
+      /* Content */
+      .lp-top {
+        position: relative;
+        z-index: 2;
+      }
+      .lp-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 40px;
+      }
+      .lp-logo-badge {
+        background: var(--gold);
+        color: var(--white);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        padding: 4px 10px;
+        border-radius: 5px;
+      }
+      .lp-logo-text {
+        font-family: "Playfair Display", serif;
+        color: var(--white);
+        font-size: 16px;
+        font-weight: 700;
+      }
 
-.lp-eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: rgba(200,146,42,0.15); border: 1px solid rgba(200,146,42,0.30);
-  border-radius: 20px; padding: 6px 14px; margin-bottom: 20px;
-}
-.lp-eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-l); }
-.lp-eyebrow span { font-size: 11px; font-weight: 600; color: var(--gold-l); letter-spacing: 0.08em; text-transform: uppercase; }
+      .lp-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(200, 146, 42, 0.15);
+        border: 1px solid rgba(200, 146, 42, 0.3);
+        border-radius: 20px;
+        padding: 6px 14px;
+        margin-bottom: 20px;
+      }
+      .lp-eyebrow-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--gold-l);
+      }
+      .lp-eyebrow span {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--gold-l);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
 
-.lp-top h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 34px; font-weight: 700; color: var(--white);
-  line-height: 1.18; margin-bottom: 16px;
-}
-.lp-top h2 em { font-style: italic; color: #60a5fa; }
-.lp-top p {
-  font-size: 14px; color: rgba(255,255,255,0.62);
-  line-height: 1.75; max-width: 340px;
-}
+      .lp-top h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 34px;
+        font-weight: 700;
+        color: var(--white);
+        line-height: 1.18;
+        margin-bottom: 16px;
+      }
+      .lp-top h2 em {
+        font-style: italic;
+        color: #299e08;
+      }
+      .lp-top p {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.62);
+        line-height: 1.75;
+        max-width: 340px;
+      }
 
-.lp-steps {
-  position: relative; z-index: 2;
-  display: flex; flex-direction: column; gap: 6px;
-  margin-top: 40px;
-}
-.lp-step {
-  display: flex; align-items: center; gap: 14px;
-  padding: 12px 16px; border-radius: 10px;
-  transition: background .2s;
-}
-.lp-step.current { background: rgba(255,255,255,0.07); }
-.lp-step-num {
-  width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 12px; font-weight: 700;
-  border: 1.5px solid rgba(255,255,255,0.18);
-  color: rgba(255,255,255,0.45);
-  transition: all .3s;
-}
-.lp-step.done .lp-step-num {
-  background: var(--green); border-color: var(--green); color: var(--white);
-}
-.lp-step.current .lp-step-num {
-  background: var(--blue); border-color: var(--blue); color: var(--white);
-}
-.lp-step-label { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.45); }
-.lp-step.current .lp-step-label { color: var(--white); font-weight: 600; }
-.lp-step.done .lp-step-label { color: rgba(255,255,255,0.65); text-decoration: line-through; }
-.lp-step-connector {
-  width: 1px; height: 14px; background: rgba(255,255,255,0.12);
-  margin-left: 29px;
-}
+      .lp-steps {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        /* gap: 6px; */
+        margin-top: 16px;
+      }
 
-.lp-bottom {
-  position: relative; z-index: 2;
-}
-.lp-arrêté {
-  display: flex; align-items: flex-start; gap: 10px;
-  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 8px; padding: 14px 16px;
-}
-.lp-arrêté span { font-size: 18px; flex-shrink: 0; }
-.lp-arrêté p { font-size: 11.5px; color: rgba(255,255,255,0.45); line-height: 1.6; }
-.lp-arrêté strong { color: rgba(255,255,255,0.70); }
+      .lp-step {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 8px 8px;
+        border-radius: 10px;
+        transition: background 0.2s;
+      }
+      .lp-step.current {
+        background: rgba(255, 255, 255, 0.07);
+      }
+      .lp-step-num {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 700;
+        border: 1.5px solid rgba(255, 255, 255, 0.18);
+        color: rgba(255, 255, 255, 0.45);
+        transition: all 0.3s;
+      }
+      .lp-step.done .lp-step-num {
+        background: var(--green);
+        border-color: var(--green);
+        color: var(--white);
+      }
+      .lp-step.current .lp-step-num {
+        background: #ffffff;
+        border-color: #0e2403;
+        color: #081803;
+      }
+      .lp-step-label {
+        font-size: 13px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.45);
+      }
+      .lp-step.current .lp-step-label {
+        color: var(--white);
+        font-weight: 600;
+      }
+      .lp-step.done .lp-step-label {
+        color: rgba(255, 255, 255, 0.65);
+        text-decoration: line-through;
+      }
+      .lp-step-connector {
+        width: 2px;
+        height: 8px;
+        background: rgba(255, 255, 255, 0.12);
+        margin-left: 23px;
+      }
 
-/* ═══════════════════════════════
+      .lp-bottom {
+        position: relative;
+        z-index: 2;
+      }
+      .lp-arrêté {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 8px;
+        padding: 13px 9px;
+      }
+      .lp-arrêté span {
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+      .lp-arrêté p {
+        font-size: 11.5px;
+        color: rgba(255, 255, 255, 0.45);
+        line-height: 1.6;
+      }
+      .lp-arrêté strong {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      /* ═══════════════════════════════
    RIGHT PANEL
 ═══════════════════════════════ */
-.right-panel {
-  display: flex; align-items: center; justify-content: center;
-  padding: 48px 60px;
-  background: var(--white);
-  min-height: 100vh;
-}
-.form-container { width: 100%; max-width: 520px; }
+      .right-panel {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 48px 60px;
+        background: url(../logo-op.png) center center/ cover;
+        background-size: 600px;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        min-height: 100vh;
+      }
+      .form-container {
+        width: 100%;
+        max-width: 520px;
+      }
 
-/* Header */
-.form-header { margin-bottom: 36px; }
-.form-header .step-indicator {
-  font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--blue); margin-bottom: 10px;
-  display: flex; align-items: center; gap: 8px;
-}
-.step-indicator-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
-.form-header h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: 30px; font-weight: 700; line-height: 1.2; margin-bottom: 8px;
-}
-.form-header p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+      /* Header */
+      .form-header {
+        margin-bottom: 36px;
+      }
+      .form-header .step-indicator {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #41ac08;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .step-indicator-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #41ac08;
+      }
+      .form-header h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 30px;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 8px;
+      }
+      .form-header p {
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
 
-/* Progress bar */
-.progress-wrap { margin-bottom: 36px; }
-.progress-labels {
-  display: flex; justify-content: space-between;
-  margin-bottom: 8px;
-}
-.progress-label {
-  font-size: 11px; font-weight: 600; color: var(--muted);
-  text-transform: uppercase; letter-spacing: 0.08em;
-  transition: color .3s;
-}
-.progress-label.active { color: var(--blue); }
-.progress-label.done { color: var(--green); }
-.progress-bar {
-  height: 4px; background: var(--border); border-radius: 4px; overflow: hidden;
-}
-.progress-fill {
-  height: 100%; background: linear-gradient(90deg, var(--blue) 0%, var(--blue-l) 100%);
-  border-radius: 4px;
-  transition: width .5s cubic-bezier(.4,0,.2,1);
-}
+      /* Progress bar */
+      .progress-wrap {
+        margin-bottom: 36px;
+      }
+      .progress-labels {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+      }
+      .progress-label {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        transition: color 0.3s;
+      }
+      .progress-label.active {
+        color: #288e0b;
+      }
+      .progress-label.done {
+        color: var(--green);
+      }
+      .progress-bar {
+        height: 4px;
+        background: var(--border);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #162f05 0%, #23db05 100%);
+        border-radius: 4px;
+        transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      /* Steps */
+      .step-pane {
+        display: none;
+      }
+      .step-pane.active {
+        display: block;
+        animation: slideIn 0.35s ease both;
+      }
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
 
-/* Steps */
-.step-pane { display: none; }
-.step-pane.active { display: block; animation: slideIn .35s ease both; }
-@keyframes slideIn {
-  from { opacity: 0; transform: translateX(16px); }
-  to   { opacity: 1; transform: translateX(0); }
-}
+      /* Form groups */
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      .fg {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 16px;
+      }
+      .fg label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .fg label .req {
+        color: var(--blue);
+        font-size: 15px;
+        line-height: 1;
+      }
 
-/* Form groups */
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
-.fg { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
-.fg label {
-  font-size: 13px; font-weight: 600; color: var(--text);
-  display: flex; align-items: center; gap: 5px;
-}
-.fg label .req { color: var(--blue); font-size: 15px; line-height: 1; }
+      .fg input,
+      .fg select,
+      .fg textarea {
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        padding: 11px 14px;
+        font-size: 14px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        color: var(--text);
+        background: var(--white);
+        outline: none;
+        transition:
+          border-color 0.18s,
+          box-shadow 0.18s;
+        width: 100%;
+      }
+      .fg input:focus,
+      .fg select:focus,
+      .fg textarea:focus {
+        border-color: var(--blue);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.09);
+      }
+      .fg input.error {
+        border-color: var(--red);
+      }
+      .fg input.error:focus {
+        box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.09);
+      }
+      .fg input::placeholder {
+        color: #aab0bc;
+      }
+      .fg select {
+        appearance: none;
+        cursor: pointer;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 14px center;
+        padding-right: 38px;
+      }
+      .field-hint {
+        font-size: 11.5px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .field-error {
+        font-size: 11.5px;
+        color: var(--red);
+        margin-top: 4px;
+        display: none;
+      }
+      .fg.has-error .field-error {
+        display: block;
+      }
 
-.fg input,
-.fg select,
-.fg textarea {
-  border: 1.5px solid var(--border); border-radius: 8px;
-  padding: 11px 14px; font-size: 14px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  color: var(--text); background: var(--white); outline: none;
-  transition: border-color .18s, box-shadow .18s;
-  width: 100%;
-}
-.fg input:focus,
-.fg select:focus,
-.fg textarea:focus {
-  border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(37,99,235,0.09);
-}
-.fg input.error { border-color: var(--red); }
-.fg input.error:focus { box-shadow: 0 0 0 3px rgba(220,38,38,0.09); }
-.fg input::placeholder { color: #aab0bc; }
-.fg select { appearance: none; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 38px; }
-.field-hint { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
-.field-error { font-size: 11.5px; color: var(--red); margin-top: 4px; display: none; }
-.fg.has-error .field-error { display: block; }
+      /* File upload */
+      .file-upload {
+        border: 2px dashed var(--border);
+        border-radius: 10px;
+        padding: 24px;
+        text-align: center;
+        cursor: pointer;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+        position: relative;
+      }
+      .file-upload:hover {
+        border-color: var(--blue);
+        background: #f0f5ff;
+      }
+      .file-upload input[type="file"] {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+        width: 100%;
+        height: 100%;
+        border: none;
+        padding: 0;
+      }
+      .file-upload-icon {
+        font-size: 28px;
+        margin-bottom: 8px;
+      }
+      .file-upload-text {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .file-upload-sub {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .file-name-display {
+        margin-top: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--green);
+        display: none;
+      }
 
-/* File upload */
-.file-upload {
-  border: 2px dashed var(--border); border-radius: 10px;
-  padding: 24px; text-align: center; cursor: pointer;
-  transition: border-color .2s, background .2s;
-  position: relative;
-}
-.file-upload:hover { border-color: var(--blue); background: #f0f5ff; }
-.file-upload input[type="file"] {
-  position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; border: none; padding: 0;
-}
-.file-upload-icon { font-size: 28px; margin-bottom: 8px; }
-.file-upload-text { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
-.file-upload-sub { font-size: 12px; color: var(--muted); }
-.file-name-display {
-  margin-top: 8px; font-size: 12px; font-weight: 600;
-  color: var(--green); display: none;
-}
+      /* Choix filière */
+      .filiere-choices {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .filiere-choice {
+        border: 2px solid var(--border);
+        border-radius: 10px;
+        padding: 16px 14px;
+        cursor: pointer;
+        position: relative;
+        transition:
+          border-color 0.2s,
+          background 0.2s,
+          box-shadow 0.2s;
+      }
+      .filiere-choice input {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .filiere-choice:hover {
+        border-color: #bcd0f5;
+      }
+      .filiere-choice.selected {
+        border-color: var(--blue);
+        background: #eff6ff;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+      }
+      .fc-icon {
+        font-size: 24px;
+        margin-bottom: 8px;
+      }
+      .fc-name {
+        font-size: 13.5px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .fc-desc {
+        font-size: 11.5px;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+      .fc-check {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--white);
+        border: 2px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        transition: all 0.2s;
+      }
+      .filiere-choice.selected .fc-check {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: var(--white);
+      }
 
-/* Choix filière */
-.filiere-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.filiere-choice {
-  border: 2px solid var(--border); border-radius: 10px;
-  padding: 16px 14px; cursor: pointer; position: relative;
-  transition: border-color .2s, background .2s, box-shadow .2s;
-}
-.filiere-choice input { position: absolute; opacity: 0; width: 0; height: 0; }
-.filiere-choice:hover { border-color: #bcd0f5; }
-.filiere-choice.selected {
-  border-color: var(--blue);
-  background: #eff6ff;
-  box-shadow: 0 0 0 3px rgba(37,99,235,0.08);
-}
-.fc-icon { font-size: 24px; margin-bottom: 8px; }
-.fc-name { font-size: 13.5px; font-weight: 700; margin-bottom: 4px; }
-.fc-desc { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
-.fc-check {
-  position: absolute; top: 10px; right: 10px;
-  width: 20px; height: 20px; border-radius: 50%;
-  background: var(--white); border: 2px solid var(--border);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 10px; transition: all .2s;
-}
-.filiere-choice.selected .fc-check { background: var(--blue); border-color: var(--blue); color: var(--white); }
+      /* Cycle choices */
+      .cycle-choices {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .cycle-choice {
+        border: 2px solid var(--border);
+        border-radius: 8px;
+        padding: 12px 10px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative;
+      }
+      .cycle-choice input {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .cycle-choice:hover {
+        border-color: #bcd0f5;
+      }
+      .cycle-choice.selected {
+        border-color: var(--gold);
+        background: #fdf6ec;
+      }
+      .cc-title {
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--text);
+      }
+      .cc-sub {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .cycle-choice.selected .cc-title {
+        color: var(--gold);
+      }
 
-/* Cycle choices */
-.cycle-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
-.cycle-choice {
-  border: 2px solid var(--border); border-radius: 8px;
-  padding: 12px 10px; text-align: center; cursor: pointer;
-  transition: all .2s; position: relative;
-}
-.cycle-choice input { position: absolute; opacity: 0; width: 0; height: 0; }
-.cycle-choice:hover { border-color: #bcd0f5; }
-.cycle-choice.selected { border-color: var(--gold); background: #fdf6ec; }
-.cc-title { font-size: 15px; font-weight: 800; color: var(--text); }
-.cc-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-.cycle-choice.selected .cc-title { color: var(--gold); }
+      /* Checkbox */
+      .check-group {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 14px;
+        border-radius: 8px;
+        border: 1.5px solid var(--border);
+        margin-bottom: 12px;
+        cursor: pointer;
+        transition:
+          border-color 0.18s,
+          background 0.18s;
+      }
+      .check-group:hover {
+        border-color: #bcd0f5;
+      }
+      .check-group input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        margin-top: 2px;
+        flex-shrink: 0;
+        accent-color: var(--blue);
+        cursor: pointer;
+      }
+      .check-text {
+        font-size: 13px;
+        color: var(--text);
+        line-height: 1.55;
+      }
+      .check-text strong {
+        font-weight: 600;
+      }
+      .check-text a {
+        color: var(--blue);
+      }
 
-/* Checkbox */
-.check-group {
-  display: flex; align-items: flex-start; gap: 10px;
-  padding: 14px; border-radius: 8px;
-  border: 1.5px solid var(--border);
-  margin-bottom: 12px;
-  cursor: pointer; transition: border-color .18s, background .18s;
-}
-.check-group:hover { border-color: #bcd0f5; }
-.check-group input[type="checkbox"] { width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; accent-color: var(--blue); cursor: pointer; }
-.check-text { font-size: 13px; color: var(--text); line-height: 1.55; }
-.check-text strong { font-weight: 600; }
-.check-text a { color: var(--blue); }
+      /* Récap */
+      .recap-box {
+        background: var(--light);
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 20px;
+      }
+      .recap-section-title {
+        background: var(--navy);
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 10px 16px;
+      }
+      .recap-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 11px 16px;
+        border-bottom: 1px solid var(--border);
+        gap: 16px;
+      }
+      .recap-row:last-child {
+        border-bottom: none;
+      }
+      .recap-key {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .recap-val {
+        font-size: 13px;
+        font-weight: 600;
+        text-align: right;
+      }
 
-/* Récap */
-.recap-box {
-  background: var(--light); border: 1.5px solid var(--border);
-  border-radius: 10px; overflow: hidden; margin-bottom: 20px;
-}
-.recap-section-title {
-  background: var(--navy); color: rgba(255,255,255,0.85);
-  font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
-  text-transform: uppercase; padding: 10px 16px;
-}
-.recap-row {
-  display: flex; justify-content: space-between; align-items: flex-start;
-  padding: 11px 16px; border-bottom: 1px solid var(--border);
-  gap: 16px;
-}
-.recap-row:last-child { border-bottom: none; }
-.recap-key { font-size: 12.5px; color: var(--muted); }
-.recap-val { font-size: 13px; font-weight: 600; text-align: right; }
+      /* Buttons */
+      .form-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 28px;
+      }
+      .btn-next {
+        flex: 1;
+        background: #092201;
+        color: var(--white);
+        border: none;
+        border-radius: 8px;
+        padding: 14px 28px;
+        font-size: 14px;
+        font-weight: 700;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+      }
+      .btn-next:hover {
+        background: #09220195;
+        transform: translateY(-1px);
+      }
+      .btn-next svg {
+        width: 16px;
+        height: 16px;
+        transition: transform 0.2s;
+      }
+      .btn-next:hover svg {
+        transform: translateX(3px);
+      }
+      .btn-back {
+        background: var(--white);
+        color: var(--muted);
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        padding: 14px 20px;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition:
+          border-color 0.18s,
+          color 0.18s;
+      }
+      .btn-back:hover {
+        border-color: var(--navy);
+        color: var(--navy);
+      }
+      .btn-submit {
+        flex: 1;
+        background: linear-gradient(135deg, var(--blue) 0%, #1d4ed8 100%);
+        color: var(--white);
+        border: none;
+        border-radius: 8px;
+        padding: 14px 28px;
+        font-size: 14px;
+        font-weight: 700;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition:
+          opacity 0.2s,
+          transform 0.15s;
+        box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+      }
+      .btn-submit:hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+      }
 
-/* Buttons */
-.form-actions { display: flex; gap: 12px; margin-top: 28px; }
-.btn-next {
-  flex: 1; background: var(--navy); color: var(--white);
-  border: none; border-radius: 8px; padding: 14px 28px;
-  font-size: 14px; font-weight: 700;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
-  transition: background .2s, transform .15s;
-}
-.btn-next:hover { background: #0f2750; transform: translateY(-1px); }
-.btn-next svg { width: 16px; height: 16px; transition: transform .2s; }
-.btn-next:hover svg { transform: translateX(3px); }
-.btn-back {
-  background: var(--white); color: var(--muted);
-  border: 1.5px solid var(--border); border-radius: 8px; padding: 14px 20px;
-  font-size: 14px; font-weight: 600; font-family: 'Plus Jakarta Sans', sans-serif;
-  cursor: pointer; display: flex; align-items: center; gap: 6px;
-  transition: border-color .18s, color .18s;
-}
-.btn-back:hover { border-color: var(--navy); color: var(--navy); }
-.btn-submit {
-  flex: 1; background: linear-gradient(135deg, var(--blue) 0%, #1d4ed8 100%);
-  color: var(--white); border: none; border-radius: 8px; padding: 14px 28px;
-  font-size: 14px; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif;
-  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
-  transition: opacity .2s, transform .15s;
-  box-shadow: 0 4px 20px rgba(37,99,235,0.30);
-}
-.btn-submit:hover { opacity: .9; transform: translateY(-1px); }
+      /* Divider */
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 24px 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
 
-/* Divider */
-.divider {
-  display: flex; align-items: center; gap: 14px;
-  margin: 24px 0; color: var(--muted); font-size: 12px;
-}
-.divider::before, .divider::after {
-  content: ''; flex: 1; height: 1px; background: var(--border);
-}
+      /* Login link */
+      .login-link {
+        text-align: center;
+        font-size: 13.5px;
+        color: var(--muted);
+        margin-top: 20px;
+      }
+      .login-link a {
+        color: var(--blue);
+        font-weight: 600;
+      }
+      .login-link a:hover {
+        text-decoration: underline;
+      }
 
-/* Login link */
-.login-link {
-  text-align: center; font-size: 13.5px; color: var(--muted); margin-top: 20px;
-}
-.login-link a { color: var(--blue); font-weight: 600; }
-.login-link a:hover { text-decoration: underline; }
+      /* Success screen */
+      .success-screen {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 20px 0;
+        animation: slideIn 0.4s ease both;
+      }
+      .success-anim {
+        width: 88px;
+        height: 88px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+        border: 3px solid #86efac;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 38px;
+        margin-bottom: 24px;
+        box-shadow: 0 8px 32px rgba(22, 163, 74, 0.18);
+      }
+      .success-screen h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .success-screen p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.7;
+        max-width: 360px;
+        margin-bottom: 6px;
+      }
+      .success-ref {
+        display: inline-block;
+        background: var(--light);
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        padding: 12px 20px;
+        margin: 20px 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .success-ref strong {
+        color: var(--navy);
+        font-size: 16px;
+        letter-spacing: 0.05em;
+      }
+      .btn-home {
+        background: var(--navy);
+        color: var(--white);
+        border: none;
+        border-radius: 8px;
+        padding: 12px 28px;
+        font-size: 14px;
+        font-weight: 700;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        cursor: pointer;
+        margin-top: 10px;
+      }
 
-/* Success screen */
-.success-screen {
-  display: none; flex-direction: column; align-items: center;
-  text-align: center; padding: 20px 0;
-  animation: slideIn .4s ease both;
-}
-.success-anim {
-  width: 88px; height: 88px; border-radius: 50%;
-  background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
-  border: 3px solid #86efac;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 38px; margin-bottom: 24px;
-  box-shadow: 0 8px 32px rgba(22,163,74,0.18);
-}
-.success-screen h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 26px; font-weight: 700; margin-bottom: 10px;
-}
-.success-screen p { color: var(--muted); font-size: 14px; line-height: 1.7; max-width: 360px; margin-bottom: 6px; }
-.success-ref {
-  display: inline-block; background: var(--light); border: 1.5px solid var(--border);
-  border-radius: 8px; padding: 12px 20px; margin: 20px 0;
-  font-size: 13px; color: var(--muted);
-}
-.success-ref strong { color: var(--navy); font-size: 16px; letter-spacing: 0.05em; }
-.btn-home {
-  background: var(--navy); color: var(--white);
-  border: none; border-radius: 8px; padding: 12px 28px;
-  font-size: 14px; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif;
-  cursor: pointer; margin-top: 10px;
-}
-
-/* ═══ MODAL CONNEXION ═══ */
-.modal-overlay {
-  position: fixed; inset: 0; z-index: 200;
-  background: rgba(0,0,0,0.5);
-  display: flex; align-items: center; justify-content: center;
-  opacity: 0; pointer-events: none;
-  transition: opacity .25s;
-  backdrop-filter: blur(4px);
-}
-.modal-overlay.open { opacity: 1; pointer-events: all; }
-.modal {
-  background: var(--white); border-radius: 16px;
-  width: 100%; max-width: 420px; padding: 36px 36px;
-  box-shadow: 0 32px 80px rgba(0,0,0,0.18);
-  transform: translateY(12px); transition: transform .3s;
-}
-.modal-overlay.open .modal { transform: translateY(0); }
-.modal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
-.modal-header h3 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; }
-.modal-close {
-  background: var(--light); border: none; border-radius: 50%;
-  width: 32px; height: 32px; cursor: pointer; font-size: 16px;
-  display: flex; align-items: center; justify-content: center; color: var(--muted);
-}
-</style>
-</head>
-<body>
-
-<!-- MODAL CONNEXION -->
-<div class="modal-overlay" id="loginModal">
-  <div class="modal">
-    <div class="modal-header">
-      <h3>Déjà inscrit ?</h3>
-      <button class="modal-close" onclick="closeModal()">✕</button>
-    </div>
-    <div class="fg">
-      <label>Adresse e-mail <span class="req">*</span></label>
-      <input type="email" placeholder="votre@email.com">
-    </div>
-    <div class="fg">
-      <label>Mot de passe <span class="req">*</span></label>
-      <input type="password" placeholder="••••••••">
-    </div>
-    <button class="btn-next" style="width:100%;margin-top:8px;">
-      Se connecter
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-    </button>
-    <div class="login-link" style="margin-top:16px;">
-      <a href="#">Mot de passe oublié ?</a>
-    </div>
-  </div>
-</div>
-
-<!-- MAIN PAGE -->
-<div class="page">
-
-  <!-- ═══ LEFT PANEL ═══ -->
-  <div class="left-panel">
-    <div class="lp-bg"></div>
-    <div class="lp-gradient"></div>
-    <div class="lp-circle"></div>
-    <div class="lp-circle-2"></div>
-    <div class="lp-dots"></div>
-
-    <!-- Logo -->
-    <div class="lp-top">
-      <div class="lp-logo">
-        <span class="lp-logo-badge">INSITEC</span>
-        <span class="lp-logo-text">Institut supérieur de<br>l'Innovation et de Technologie</span>
-      </div>
-
-      <div class="lp-eyebrow">
-        <div class="lp-eyebrow-dot"></div>
-        <span>Préinscription en ligne</span>
-      </div>
-
-      <h2>Votre avenir<br><em>commence ici</em></h2>
-      <p>Complétez votre préinscription en 4 étapes simples. Notre équipe vous contactera sous 48h pour confirmer votre dossier.</p>
-
-      <!-- Étapes -->
-      <div class="lp-steps" id="lpSteps">
-        <div class="lp-step current" data-step="1">
-          <div class="lp-step-num">1</div>
-          <span class="lp-step-label">Informations personnelles</span>
+      /* ═══ MODAL CONNEXION ═══ */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s;
+        backdrop-filter: blur(4px);
+      }
+      .modal-overlay.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .modal {
+        background: var(--white);
+        border-radius: 16px;
+        width: 100%;
+        max-width: 420px;
+        padding: 36px 36px;
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.18);
+        transform: translateY(12px);
+        transition: transform 0.3s;
+      }
+      .modal-overlay.open .modal {
+        transform: translateY(0);
+      }
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 24px;
+      }
+      .modal-header h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 22px;
+        font-weight: 700;
+      }
+      .modal-close {
+        background: var(--light);
+        border: none;
+        border-radius: 50%;
+        width: 32px;
+        height: 32px;
+        cursor: pointer;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- MODAL CONNEXION -->
+    <div class="modal-overlay" id="loginModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Déjà inscrit ?</h3>
+          <button class="modal-close" onclick="closeModal()">✕</button>
         </div>
-        <div class="lp-step-connector"></div>
-        <div class="lp-step" data-step="2">
-          <div class="lp-step-num">2</div>
-          <span class="lp-step-label">Choix de la formation</span>
-        </div>
-        <div class="lp-step-connector"></div>
-        <div class="lp-step" data-step="3">
-          <div class="lp-step-num">3</div>
-          <span class="lp-step-label">Documents &amp; Parcours</span>
-        </div>
-        <div class="lp-step-connector"></div>
-        <div class="lp-step" data-step="4">
-          <div class="lp-step-num">4</div>
-          <span class="lp-step-label">Confirmation</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Bottom -->
-    <div class="lp-bottom">
-      <div class="lp-arrêté">
-        <span>📋</span>
-        <p><strong>Établissement agréé par le MINESUP</strong><br>Arrêté N° 20-00386/MINESUP/SG/DDES/ESUP du 18 mai 2020</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══ RIGHT PANEL ═══ -->
-  <div class="right-panel">
-    <div class="form-container">
-
-      <!-- PROGRESS -->
-      <div class="progress-wrap">
-        <div class="progress-labels">
-          <span class="progress-label active" id="pl1">Personnel</span>
-          <span class="progress-label" id="pl2">Formation</span>
-          <span class="progress-label" id="pl3">Documents</span>
-          <span class="progress-label" id="pl4">Confirmation</span>
-        </div>
-        <div class="progress-bar">
-          <div class="progress-fill" id="progressFill" style="width:25%"></div>
-        </div>
-      </div>
-
-      <!-- ══ ÉTAPE 1 — Infos personnelles ══ -->
-      <div class="step-pane active" id="pane1">
-        <div class="form-header">
-          <div class="step-indicator">
-            <div class="step-indicator-dot"></div>
-            Étape 1 sur 4
-          </div>
-          <h1>Informations Personnelles</h1>
-          <p>Renseignez vos coordonnées pour créer votre dossier de préinscription.</p>
-        </div>
-
-        <div class="form-row">
-          <div class="fg">
-            <label>Nom <span class="req">*</span></label>
-            <input type="text" id="nom" placeholder="DUPONT" required>
-            <div class="field-error">Ce champ est requis</div>
-          </div>
-          <div class="fg">
-            <label>Prénom(s) <span class="req">*</span></label>
-            <input type="text" id="prenom" placeholder="Jean-Paul" required>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="fg">
-            <label>Date de naissance <span class="req">*</span></label>
-            <input type="date" id="ddn" required>
-          </div>
-          <div class="fg">
-            <label>Sexe <span class="req">*</span></label>
-            <select id="sexe" required>
-              <option value="" disabled selected>Sélectionner…</option>
-              <option>Masculin</option>
-              <option>Féminin</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="fg">
-            <label>Nationalité <span class="req">*</span></label>
-            <input type="text" id="nationalite" placeholder="Camerounaise" required>
-          </div>
-          <div class="fg">
-            <label>Lieu de naissance <span class="req">*</span></label>
-            <input type="text" id="lieu" placeholder="Yaoundé" required>
-          </div>
-        </div>
-
         <div class="fg">
           <label>Adresse e-mail <span class="req">*</span></label>
-          <input type="email" id="email" placeholder="jean.dupont@email.com" required>
-          <div class="field-hint">Vous recevrez votre confirmation à cette adresse.</div>
+          <input type="email" placeholder="votre@email.com" />
         </div>
-
-        <div class="form-row">
-          <div class="fg">
-            <label>Téléphone <span class="req">*</span></label>
-            <input type="tel" id="tel" placeholder="6XX XX XX XX" required>
-          </div>
-          <div class="fg">
-            <label>WhatsApp</label>
-            <input type="tel" id="wa" placeholder="6XX XX XX XX">
-          </div>
-        </div>
-
         <div class="fg">
-          <label>Quartier / Ville de résidence <span class="req">*</span></label>
-          <input type="text" id="adresse" placeholder="Ekounou, Yaoundé" required>
+          <label>Mot de passe <span class="req">*</span></label>
+          <input type="password" placeholder="••••••••" />
         </div>
-
-        <div class="divider">ou déjà inscrit ?</div>
-        <div style="text-align:center;">
-          <a href="#" onclick="openModal(); return false;" style="color:var(--blue);font-size:13.5px;font-weight:600;">
-            Se connecter à mon espace candidat →
-          </a>
-        </div>
-
-        <div class="form-actions">
-          <button class="btn-next" onclick="goTo(2)">
-            Continuer
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </button>
+        <button class="btn-next" style="width: 100%; margin-top: 8px">
+          Se connecter
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+        <div class="login-link" style="margin-top: 16px">
+          <a href="#">Mot de passe oublié ?</a>
         </div>
       </div>
-
-      <!-- ══ ÉTAPE 2 — Choix formation ══ -->
-      <div class="step-pane" id="pane2">
-        <div class="form-header">
-          <div class="step-indicator">
-            <div class="step-indicator-dot"></div>
-            Étape 2 sur 4
-          </div>
-          <h1>Choix de la Formation</h1>
-          <p>Sélectionnez la filière et le cycle qui correspondent à votre projet professionnel.</p>
-        </div>
-
-        <div class="fg">
-          <label>Filière souhaitée <span class="req">*</span></label>
-          <div class="filiere-choices">
-            <div class="filiere-choice" onclick="selectFiliere(this, 'info')">
-              <input type="radio" name="filiere" value="info">
-              <div class="fc-check">✓</div>
-              <div class="fc-icon">💻</div>
-              <div class="fc-name">Génie Informatique</div>
-              <div class="fc-desc">Développement, réseaux, systèmes embarqués</div>
-            </div>
-            <div class="filiere-choice" onclick="selectFiliere(this, 'electro')">
-              <input type="radio" name="filiere" value="electro">
-              <div class="fc-check">✓</div>
-              <div class="fc-icon">⚡</div>
-              <div class="fc-name">Génie Électrique &amp; Thermique</div>
-              <div class="fc-desc">Électrotechnique, photovoltaïque, automatisme</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="fg" style="margin-top:20px;">
-          <label>Cycle souhaité <span class="req">*</span></label>
-          <div class="cycle-choices">
-            <div class="cycle-choice" onclick="selectCycle(this, 'BTS')">
-              <input type="radio" name="cycle" value="BTS">
-              <div class="cc-title">BTS</div>
-              <div class="cc-sub">Bac+2</div>
-            </div>
-            <div class="cycle-choice" onclick="selectCycle(this, 'Licence')">
-              <input type="radio" name="cycle" value="Licence">
-              <div class="cc-title">Licence</div>
-              <div class="cc-sub">Bac+3</div>
-            </div>
-            <div class="cycle-choice" onclick="selectCycle(this, 'Master')">
-              <input type="radio" name="cycle" value="Master">
-              <div class="cc-title">Master</div>
-              <div class="cc-sub">Bac+5</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="fg">
-          <label>Année académique <span class="req">*</span></label>
-          <select id="annee" required>
-            <option value="" disabled selected>Sélectionner l'année…</option>
-            <option>2024 – 2025</option>
-            <option>2025 – 2026</option>
-          </select>
-        </div>
-
-        <div class="fg">
-          <label>Comment avez-vous connu l'INSITEC ?</label>
-          <select>
-            <option value="" disabled selected>Sélectionner…</option>
-            <option>Bouche à oreille</option>
-            <option>Réseaux sociaux (Facebook)</option>
-            <option>Ancien étudiant</option>
-            <option>Affichage / Prospectus</option>
-            <option>Site internet</option>
-            <option>Autre</option>
-          </select>
-        </div>
-
-        <div class="form-actions">
-          <button class="btn-back" onclick="goTo(1)">
-            ← Retour
-          </button>
-          <button class="btn-next" onclick="goTo(3)">
-            Continuer
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- ══ ÉTAPE 3 — Documents & Parcours ══ -->
-      <div class="step-pane" id="pane3">
-        <div class="form-header">
-          <div class="step-indicator">
-            <div class="step-indicator-dot"></div>
-            Étape 3 sur 4
-          </div>
-          <h1>Parcours &amp; Documents</h1>
-          <p>Renseignez votre cursus scolaire et téléchargez les pièces requises.</p>
-        </div>
-
-        <div class="fg">
-          <label>Dernier diplôme obtenu <span class="req">*</span></label>
-          <select required>
-            <option value="" disabled selected>Sélectionner…</option>
-            <option>BEPC / Brevet</option>
-            <option>Probatoire</option>
-            <option>BAC série A, B, C, D ou E</option>
-            <option>BAC Technique / Pro</option>
-            <option>BTS / DUT</option>
-            <option>Licence</option>
-            <option>Master ou plus</option>
-          </select>
-        </div>
-
-        <div class="form-row">
-          <div class="fg">
-            <label>Établissement d'origine <span class="req">*</span></label>
-            <input type="text" placeholder="Lycée de Yaoundé" required>
-          </div>
-          <div class="fg">
-            <label>Année d'obtention <span class="req">*</span></label>
-            <input type="number" min="2000" max="2025" placeholder="2023" required>
-          </div>
-        </div>
-
-        <div class="fg">
-          <label>Relevé de notes / Diplôme <span class="req">*</span></label>
-          <div class="file-upload" onclick="this.querySelector('input').click()">
-            <input type="file" accept=".pdf,.jpg,.jpeg,.png" onchange="showFileName(this, 'fn1')">
-            <div class="file-upload-icon">📎</div>
-            <div class="file-upload-text">Glissez votre fichier ici ou cliquez</div>
-            <div class="file-upload-sub">PDF, JPG ou PNG — max 5 Mo</div>
-            <div class="file-name-display" id="fn1"></div>
-          </div>
-        </div>
-
-        <div class="fg">
-          <label>Photo d'identité <span class="req">*</span></label>
-          <div class="file-upload" onclick="this.querySelector('input').click()">
-            <input type="file" accept=".jpg,.jpeg,.png" onchange="showFileName(this, 'fn2')">
-            <div class="file-upload-icon">🖼️</div>
-            <div class="file-upload-text">Photo récente en tenue civile</div>
-            <div class="file-upload-sub">JPG ou PNG — fond blanc préféré</div>
-            <div class="file-name-display" id="fn2"></div>
-          </div>
-        </div>
-
-        <div class="fg">
-          <label>Motivations (optionnel)</label>
-          <textarea placeholder="Décrivez brièvement votre projet professionnel et pourquoi vous souhaitez rejoindre l'INSITEC…" rows="3"></textarea>
-        </div>
-
-        <div class="form-actions">
-          <button class="btn-back" onclick="goTo(2)">← Retour</button>
-          <button class="btn-next" onclick="goTo(4)">
-            Vérifier mon dossier
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- ══ ÉTAPE 4 — Confirmation ══ -->
-      <div class="step-pane" id="pane4">
-        <div class="form-header">
-          <div class="step-indicator">
-            <div class="step-indicator-dot"></div>
-            Étape 4 sur 4
-          </div>
-          <h1>Confirmation du Dossier</h1>
-          <p>Vérifiez vos informations avant de soumettre votre préinscription.</p>
-        </div>
-
-        <div class="recap-box">
-          <div class="recap-section-title">👤 Informations personnelles</div>
-          <div class="recap-row">
-            <span class="recap-key">Nom complet</span>
-            <span class="recap-val" id="recapNom">—</span>
-          </div>
-          <div class="recap-row">
-            <span class="recap-key">E-mail</span>
-            <span class="recap-val" id="recapEmail">—</span>
-          </div>
-          <div class="recap-row">
-            <span class="recap-key">Téléphone</span>
-            <span class="recap-val" id="recapTel">—</span>
-          </div>
-        </div>
-
-        <div class="recap-box">
-          <div class="recap-section-title">🎓 Formation choisie</div>
-          <div class="recap-row">
-            <span class="recap-key">Filière</span>
-            <span class="recap-val" id="recapFiliere">—</span>
-          </div>
-          <div class="recap-row">
-            <span class="recap-key">Cycle</span>
-            <span class="recap-val" id="recapCycle">—</span>
-          </div>
-          <div class="recap-row">
-            <span class="recap-key">Année</span>
-            <span class="recap-val" id="recapAnnee">—</span>
-          </div>
-        </div>
-
-        <div class="check-group">
-          <input type="checkbox" id="cgv" required>
-          <div class="check-text">
-            <strong>Je certifie l'exactitude</strong> des informations fournies et accepte que mon dossier soit traité par l'équipe pédagogique de l'INSITEC conformément à sa <a href="#">politique de confidentialité</a>.
-          </div>
-        </div>
-
-        <div class="check-group">
-          <input type="checkbox" id="notif">
-          <div class="check-text">
-            Je souhaite recevoir les actualités et offres de l'INSITEC par e-mail et WhatsApp.
-          </div>
-        </div>
-
-        <div class="form-actions">
-          <button class="btn-back" onclick="goTo(3)">← Retour</button>
-          <button class="btn-submit" onclick="submitForm()">
-            🎓 Soumettre ma préinscription
-          </button>
-        </div>
-      </div>
-
-      <!-- ══ SUCCÈS ══ -->
-      <div class="success-screen" id="successScreen">
-        <div class="success-anim">✓</div>
-        <h2>Préinscription envoyée !</h2>
-        <p>Votre dossier a bien été reçu par l'équipe de l'INSITEC. Vous recevrez une confirmation par e-mail et WhatsApp sous <strong>48h ouvrées</strong>.</p>
-        <div class="success-ref">
-          Numéro de dossier : <strong id="refNum">INSITEC-2025-0000</strong>
-        </div>
-        <p style="font-size:13px;">En cas de question, contactez-nous au <strong>674 44 60 07</strong> ou sur WhatsApp au <strong>658 42 99 48</strong>.</p>
-        <button class="btn-home" onclick="window.location.href='#'">← Retour à l'accueil</button>
-      </div>
-
-      <!-- Login link bas -->
-      <div class="login-link">
-        Déjà un compte ? <a href="#" onclick="openModal(); return false;">Se connecter</a>
-      </div>
-
     </div>
-  </div>
-</div>
 
-<script>
-  let currentStep = 1;
-  const totalSteps = 4;
+    <!-- MAIN PAGE -->
+    <div class="page">
+      <!-- ═══ LEFT PANEL ═══ -->
+      <div class="left-panel">
+        <div class="lp-bg"></div>
+        <div class="lp-gradient"></div>
+        <div class="lp-circle"></div>
+        <div class="lp-circle-2"></div>
+        <div class="lp-dots"></div>
 
-  const filiereLabels = {
-    'info': 'Génie Informatique',
-    'electro': 'Génie Électrique & Thermique'
-  };
+        <!-- Logo -->
+        <div class="lp-top">
+          <div class="lp-logo">
+            <span class="lp-logo-badge">INSITEC</span>
+            <span class="lp-logo-text"
+              >Institut supérieur de<br />l'Innovation et de Technologie</span
+            >
+          </div>
 
-  function goTo(step) {
-    // Hide current
-    document.getElementById('pane' + currentStep).classList.remove('active');
+          <div class="lp-eyebrow">
+            <div class="lp-eyebrow-dot"></div>
+            <span>Préinscription en ligne</span>
+          </div>
 
-    // Update sidebar steps
-    const lpSteps = document.querySelectorAll('.lp-step');
-    lpSteps.forEach(s => {
-      const n = parseInt(s.dataset.step);
-      s.classList.remove('current', 'done');
-      if (n < step) s.classList.add('done');
-      else if (n === step) s.classList.add('current');
-    });
+          <h2>Votre avenir<br /><em>commence ici</em></h2>
+          <p>
+            Complétez votre préinscription en 4 étapes simples. Notre équipe
+            vous contactera sous 48h pour confirmer votre dossier.
+          </p>
 
-    // Update progress labels
-    for (let i = 1; i <= totalSteps; i++) {
-      const lbl = document.getElementById('pl' + i);
-      lbl.classList.remove('active', 'done');
-      if (i < step) lbl.classList.add('done');
-      else if (i === step) lbl.classList.add('active');
-    }
+          <!-- Étapes -->
+          <div class="lp-steps" id="lpSteps">
+            <div class="lp-step current" data-step="1">
+              <div class="lp-step-num">1</div>
+              <span class="lp-step-label">Informations personnelles</span>
+            </div>
+            <div class="lp-step-connector"></div>
+            <div class="lp-step" data-step="2">
+              <div class="lp-step-num">2</div>
+              <span class="lp-step-label">Choix de la formation</span>
+            </div>
+            <div class="lp-step-connector"></div>
+            <div class="lp-step" data-step="3">
+              <div class="lp-step-num">3</div>
+              <span class="lp-step-label">Documents &amp; Parcours</span>
+            </div>
+            <div class="lp-step-connector"></div>
+            <div class="lp-step" data-step="4">
+              <div class="lp-step-num">4</div>
+              <span class="lp-step-label">Confirmation</span>
+            </div>
+          </div>
+        </div>
 
-    // Update progress bar
-    document.getElementById('progressFill').style.width = (step / totalSteps * 100) + '%';
+        <!-- Bottom -->
+        <div class="lp-bottom">
+          <div class="lp-arrêté">
+            <span>📋</span>
+            <p>
+              <strong>Établissement agréé par le MINESUP</strong><br />Arrêté N°
+              20-00386/MINESUP/SG/DDES/ESUP du 18 mai 2020
+            </p>
+          </div>
+        </div>
+      </div>
 
-    // If step 4, populate recap
-    if (step === 4) populateRecap();
+      <!-- ═══ RIGHT PANEL ═══ -->
+      <div class="right-panel">
+        <div class="form-container">
+          <!-- PROGRESS -->
+          <div class="progress-wrap">
+            <div class="progress-labels">
+              <span class="progress-label active" id="pl1">Personnel</span>
+              <span class="progress-label" id="pl2">Formation</span>
+              <span class="progress-label" id="pl3">Documents</span>
+              <span class="progress-label" id="pl4">Confirmation</span>
+            </div>
+            <div class="progress-bar">
+              <div
+                class="progress-fill"
+                id="progressFill"
+                style="width: 25%"
+              ></div>
+            </div>
+          </div>
 
-    currentStep = step;
-    document.getElementById('pane' + step).classList.add('active');
+          <!-- ══ ÉTAPE 1 — Infos personnelles ══ -->
+          <div class="step-pane active" id="pane1">
+            <div class="form-header">
+              <div class="step-indicator">
+                <div class="step-indicator-dot"></div>
+                Étape 1 sur 4
+              </div>
+              <h1>Informations Personnelles</h1>
+              <p>
+                Renseignez vos coordonnées pour créer votre dossier de
+                préinscription.
+              </p>
+            </div>
 
-    // Scroll top
-    document.querySelector('.right-panel').scrollTo({ top: 0, behavior: 'smooth' });
-  }
+            <div class="form-row">
+              <div class="fg">
+                <label>Nom <span class="req">*</span></label>
+                <input type="text" id="nom" placeholder="DUPONT" required />
+                <div class="field-error">Ce champ est requis</div>
+              </div>
+              <div class="fg">
+                <label>Prénom(s) <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="prenom"
+                  placeholder="Jean-Paul"
+                  required
+                />
+              </div>
+            </div>
 
-  function selectFiliere(el, val) {
-    document.querySelectorAll('.filiere-choice').forEach(c => c.classList.remove('selected'));
-    el.classList.add('selected');
-    el.querySelector('input').checked = true;
-  }
+            <div class="form-row">
+              <div class="fg">
+                <label>Date de naissance <span class="req">*</span></label>
+                <input type="date" id="ddn" required />
+              </div>
+              <div class="fg">
+                <label>Sexe <span class="req">*</span></label>
+                <select id="sexe" required>
+                  <option value="" disabled selected>Sélectionner…</option>
+                  <option>Masculin</option>
+                  <option>Féminin</option>
+                </select>
+              </div>
+            </div>
 
-  function selectCycle(el, val) {
-    document.querySelectorAll('.cycle-choice').forEach(c => c.classList.remove('selected'));
-    el.classList.add('selected');
-    el.querySelector('input').checked = true;
-  }
+            <div class="form-row">
+              <div class="fg">
+                <label>Nationalité <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="nationalite"
+                  placeholder="Camerounaise"
+                  required
+                />
+              </div>
+              <div class="fg">
+                <label>Lieu de naissance <span class="req">*</span></label>
+                <input type="text" id="lieu" placeholder="Yaoundé" required />
+              </div>
+            </div>
 
-  function showFileName(input, targetId) {
-    const target = document.getElementById(targetId);
-    if (input.files && input.files[0]) {
-      target.textContent = '✓ ' + input.files[0].name;
-      target.style.display = 'block';
-    }
-  }
+            <div class="fg">
+              <label>Adresse e-mail <span class="req">*</span></label>
+              <input
+                type="email"
+                id="email"
+                placeholder="jean.dupont@email.com"
+                required
+              />
+              <div class="field-hint">
+                Vous recevrez votre confirmation à cette adresse.
+              </div>
+            </div>
 
-  function populateRecap() {
-    const nom = (document.getElementById('nom').value || '—').toUpperCase();
-    const prenom = document.getElementById('prenom').value || '—';
-    document.getElementById('recapNom').textContent = prenom + ' ' + nom;
-    document.getElementById('recapEmail').textContent = document.getElementById('email').value || '—';
-    document.getElementById('recapTel').textContent = document.getElementById('tel').value || '—';
+            <div class="form-row">
+              <div class="fg">
+                <label>Téléphone <span class="req">*</span></label>
+                <input
+                  type="tel"
+                  id="tel"
+                  placeholder="6XX XX XX XX"
+                  required
+                />
+              </div>
+              <div class="fg">
+                <label>WhatsApp</label>
+                <input type="tel" id="wa" placeholder="6XX XX XX XX" />
+              </div>
+            </div>
 
-    const filiereInput = document.querySelector('input[name="filiere"]:checked');
-    document.getElementById('recapFiliere').textContent = filiereInput ? filiereLabels[filiereInput.value] : '—';
+            <div class="fg">
+              <label
+                >Quartier / Ville de résidence <span class="req">*</span></label
+              >
+              <input
+                type="text"
+                id="adresse"
+                placeholder="Ekounou, Yaoundé"
+                required
+              />
+            </div>
 
-    const cycleInput = document.querySelector('input[name="cycle"]:checked');
-    document.getElementById('recapCycle').textContent = cycleInput ? cycleInput.value : '—';
+            <div class="divider">ou déjà inscrit ?</div>
+            <div style="text-align: center">
+              <a
+                href="#"
+                onclick="
+                  openModal();
+                  return false;
+                "
+                style="color: var(--blue); font-size: 13.5px; font-weight: 600"
+              >
+                Se connecter à mon espace candidat →
+              </a>
+            </div>
 
-    document.getElementById('recapAnnee').textContent = document.getElementById('annee').value || '—';
-  }
+            <div class="form-actions">
+              <button class="btn-next" onclick="goTo(2)">
+                Continuer
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
 
-  function submitForm() {
-    if (!document.getElementById('cgv').checked) {
-      document.getElementById('cgv').closest('.check-group').style.borderColor = 'var(--red)';
-      return;
-    }
-    // Hide all panes + progress
-    document.querySelectorAll('.step-pane').forEach(p => p.style.display = 'none');
-    document.querySelector('.progress-wrap').style.display = 'none';
-    document.querySelector('.login-link').style.display = 'none';
+          <!-- ══ ÉTAPE 2 — Choix formation ══ -->
+          <div class="step-pane" id="pane2">
+            <div class="form-header">
+              <div class="step-indicator">
+                <div class="step-indicator-dot"></div>
+                Étape 2 sur 4
+              </div>
+              <h1>Choix de la Formation</h1>
+              <p>
+                Sélectionnez la filière et le cycle qui correspondent à votre
+                projet professionnel.
+              </p>
+            </div>
 
-    // Generate ref number
-    const ref = 'INSITEC-2025-' + String(Math.floor(1000 + Math.random() * 9000));
-    document.getElementById('refNum').textContent = ref;
+            <div class="fg">
+              <label>Filière souhaitée <span class="req">*</span></label>
+              <div class="filiere-choices">
+                <div
+                  class="filiere-choice"
+                  onclick="selectFiliere(this, 'info')"
+                >
+                  <input type="radio" name="filiere" value="info" />
+                  <div class="fc-check">✓</div>
+                  <div class="fc-icon">💻</div>
+                  <div class="fc-name">Génie Informatique</div>
+                  <div class="fc-desc">
+                    Développement, réseaux, systèmes embarqués
+                  </div>
+                </div>
+                <div
+                  class="filiere-choice"
+                  onclick="selectFiliere(this, 'electro')"
+                >
+                  <input type="radio" name="filiere" value="electro" />
+                  <div class="fc-check">✓</div>
+                  <div class="fc-icon">⚡</div>
+                  <div class="fc-name">Génie Électrique &amp; Thermique</div>
+                  <div class="fc-desc">
+                    Électrotechnique, photovoltaïque, automatisme
+                  </div>
+                </div>
+              </div>
+            </div>
 
-    const s = document.getElementById('successScreen');
-    s.style.display = 'flex';
+            <div class="fg" style="margin-top: 20px">
+              <label>Cycle souhaité <span class="req">*</span></label>
+              <div class="cycle-choices">
+                <div class="cycle-choice" onclick="selectCycle(this, 'BTS')">
+                  <input type="radio" name="cycle" value="BTS" />
+                  <div class="cc-title">BTS</div>
+                  <div class="cc-sub">Bac+2</div>
+                </div>
+                <div
+                  class="cycle-choice"
+                  onclick="selectCycle(this, 'Licence')"
+                >
+                  <input type="radio" name="cycle" value="Licence" />
+                  <div class="cc-title">Licence</div>
+                  <div class="cc-sub">Bac+3</div>
+                </div>
+                <div class="cycle-choice" onclick="selectCycle(this, 'Master')">
+                  <input type="radio" name="cycle" value="Master" />
+                  <div class="cc-title">Master</div>
+                  <div class="cc-sub">Bac+5</div>
+                </div>
+              </div>
+            </div>
 
-    // Update sidebar
-    document.querySelectorAll('.lp-step').forEach(s => {
-      s.classList.remove('current');
-      s.classList.add('done');
-    });
-    document.getElementById('progressFill').style.width = '100%';
-  }
+            <div class="fg">
+              <label>Année académique <span class="req">*</span></label>
+              <select id="annee" required>
+                <option value="" disabled selected>
+                  Sélectionner l'année…
+                </option>
+                <option>2024 – 2025</option>
+                <option>2025 – 2026</option>
+              </select>
+            </div>
 
-  function openModal() {
-    document.getElementById('loginModal').classList.add('open');
-  }
-  function closeModal() {
-    document.getElementById('loginModal').classList.remove('open');
-  }
-  document.getElementById('loginModal').addEventListener('click', function(e) {
-    if (e.target === this) closeModal();
-  });
-</script>
-</body>
+            <div class="fg">
+              <label>Comment avez-vous connu l'INSITEC ?</label>
+              <select>
+                <option value="" disabled selected>Sélectionner…</option>
+                <option>Bouche à oreille</option>
+                <option>Réseaux sociaux (Facebook)</option>
+                <option>Ancien étudiant</option>
+                <option>Affichage / Prospectus</option>
+                <option>Site internet</option>
+                <option>Autre</option>
+              </select>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn-back" onclick="goTo(1)">← Retour</button>
+              <button class="btn-next" onclick="goTo(3)">
+                Continuer
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- ══ ÉTAPE 3 — Documents & Parcours ══ -->
+          <div class="step-pane" id="pane3">
+            <div class="form-header">
+              <div class="step-indicator">
+                <div class="step-indicator-dot"></div>
+                Étape 3 sur 4
+              </div>
+              <h1>Parcours &amp; Documents</h1>
+              <p>
+                Renseignez votre cursus scolaire et téléchargez les pièces
+                requises.
+              </p>
+            </div>
+
+            <div class="fg">
+              <label>Dernier diplôme obtenu <span class="req">*</span></label>
+              <select required>
+                <option value="" disabled selected>Sélectionner…</option>
+                <option>BEPC / Brevet</option>
+                <option>Probatoire</option>
+                <option>BAC série A, B, C, D ou E</option>
+                <option>BAC Technique / Pro</option>
+                <option>BTS / DUT</option>
+                <option>Licence</option>
+                <option>Master ou plus</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="fg">
+                <label
+                  >Établissement d'origine <span class="req">*</span></label
+                >
+                <input type="text" placeholder="Lycée de Yaoundé" required />
+              </div>
+              <div class="fg">
+                <label>Année d'obtention <span class="req">*</span></label>
+                <input
+                  type="number"
+                  min="2000"
+                  max="2025"
+                  placeholder="2023"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="fg">
+              <label
+                >Relevé de notes / Diplôme <span class="req">*</span></label
+              >
+              <div
+                class="file-upload"
+                onclick="this.querySelector('input').click()"
+              >
+                <input
+                  type="file"
+                  accept=".pdf,.jpg,.jpeg,.png"
+                  onchange="showFileName(this, 'fn1')"
+                />
+                <div class="file-upload-icon">📎</div>
+                <div class="file-upload-text">
+                  Glissez votre fichier ici ou cliquez
+                </div>
+                <div class="file-upload-sub">PDF, JPG ou PNG — max 5 Mo</div>
+                <div class="file-name-display" id="fn1"></div>
+              </div>
+            </div>
+
+            <div class="fg">
+              <label>Photo d'identité <span class="req">*</span></label>
+              <div
+                class="file-upload"
+                onclick="this.querySelector('input').click()"
+              >
+                <input
+                  type="file"
+                  accept=".jpg,.jpeg,.png"
+                  onchange="showFileName(this, 'fn2')"
+                />
+                <div class="file-upload-icon">🖼️</div>
+                <div class="file-upload-text">
+                  Photo récente en tenue civile
+                </div>
+                <div class="file-upload-sub">
+                  JPG ou PNG — fond blanc préféré
+                </div>
+                <div class="file-name-display" id="fn2"></div>
+              </div>
+            </div>
+
+            <div class="fg">
+              <label>Motivations (optionnel)</label>
+              <textarea
+                placeholder="Décrivez brièvement votre projet professionnel et pourquoi vous souhaitez rejoindre l'INSITEC…"
+                rows="3"
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn-back" onclick="goTo(2)">← Retour</button>
+              <button class="btn-next" onclick="goTo(4)">
+                Vérifier mon dossier
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- ══ ÉTAPE 4 — Confirmation ══ -->
+          <div class="step-pane" id="pane4">
+            <div class="form-header">
+              <div class="step-indicator">
+                <div class="step-indicator-dot"></div>
+                Étape 4 sur 4
+              </div>
+              <h1>Confirmation du Dossier</h1>
+              <p>
+                Vérifiez vos informations avant de soumettre votre
+                préinscription.
+              </p>
+            </div>
+
+            <div class="recap-box">
+              <div class="recap-section-title">
+                👤 Informations personnelles
+              </div>
+              <div class="recap-row">
+                <span class="recap-key">Nom complet</span>
+                <span class="recap-val" id="recapNom">—</span>
+              </div>
+              <div class="recap-row">
+                <span class="recap-key">E-mail</span>
+                <span class="recap-val" id="recapEmail">—</span>
+              </div>
+              <div class="recap-row">
+                <span class="recap-key">Téléphone</span>
+                <span class="recap-val" id="recapTel">—</span>
+              </div>
+            </div>
+
+            <div class="recap-box">
+              <div class="recap-section-title">🎓 Formation choisie</div>
+              <div class="recap-row">
+                <span class="recap-key">Filière</span>
+                <span class="recap-val" id="recapFiliere">—</span>
+              </div>
+              <div class="recap-row">
+                <span class="recap-key">Cycle</span>
+                <span class="recap-val" id="recapCycle">—</span>
+              </div>
+              <div class="recap-row">
+                <span class="recap-key">Année</span>
+                <span class="recap-val" id="recapAnnee">—</span>
+              </div>
+            </div>
+
+            <div class="check-group">
+              <input type="checkbox" id="cgv" required />
+              <div class="check-text">
+                <strong>Je certifie l'exactitude</strong> des informations
+                fournies et accepte que mon dossier soit traité par l'équipe
+                pédagogique de l'INSITEC conformément à sa
+                <a href="#">politique de confidentialité</a>.
+              </div>
+            </div>
+
+            <div class="check-group">
+              <input type="checkbox" id="notif" />
+              <div class="check-text">
+                Je souhaite recevoir les actualités et offres de l'INSITEC par
+                e-mail et WhatsApp.
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn-back" onclick="goTo(3)">← Retour</button>
+              <button class="btn-submit" onclick="submitForm()">
+                🎓 Soumettre ma préinscription
+              </button>
+            </div>
+          </div>
+
+          <!-- ══ SUCCÈS ══ -->
+          <div class="success-screen" id="successScreen">
+            <div class="success-anim">✓</div>
+            <h2>Préinscription envoyée !</h2>
+            <p>
+              Votre dossier a bien été reçu par l'équipe de l'INSITEC. Vous
+              recevrez une confirmation par e-mail et WhatsApp sous
+              <strong>48h ouvrées</strong>.
+            </p>
+            <div class="success-ref">
+              Numéro de dossier : <strong id="refNum">INSITEC-2025-0000</strong>
+            </div>
+            <p style="font-size: 13px">
+              En cas de question, contactez-nous au
+              <strong>674 44 60 07</strong> ou sur WhatsApp au
+              <strong>658 42 99 48</strong>.
+            </p>
+            <button class="btn-home" onclick="window.location.href = '#'">
+              ← Retour à l'accueil
+            </button>
+          </div>
+
+          <!-- Login link bas -->
+          <div class="login-link">
+            Déjà un compte ?
+            <a
+              href="#"
+              onclick="
+                openModal();
+                return false;
+              "
+              >Se connecter</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let currentStep = 1;
+      const totalSteps = 4;
+
+      const filiereLabels = {
+        info: "Génie Informatique",
+        electro: "Génie Électrique & Thermique",
+      };
+
+      function goTo(step) {
+        // Hide current
+        document
+          .getElementById("pane" + currentStep)
+          .classList.remove("active");
+
+        // Update sidebar steps
+        const lpSteps = document.querySelectorAll(".lp-step");
+        lpSteps.forEach((s) => {
+          const n = parseInt(s.dataset.step);
+          s.classList.remove("current", "done");
+          if (n < step) s.classList.add("done");
+          else if (n === step) s.classList.add("current");
+        });
+
+        // Update progress labels
+        for (let i = 1; i <= totalSteps; i++) {
+          const lbl = document.getElementById("pl" + i);
+          lbl.classList.remove("active", "done");
+          if (i < step) lbl.classList.add("done");
+          else if (i === step) lbl.classList.add("active");
+        }
+
+        // Update progress bar
+        document.getElementById("progressFill").style.width =
+          (step / totalSteps) * 100 + "%";
+
+        // If step 4, populate recap
+        if (step === 4) populateRecap();
+
+        currentStep = step;
+        document.getElementById("pane" + step).classList.add("active");
+
+        // Scroll top
+        document
+          .querySelector(".right-panel")
+          .scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function selectFiliere(el, val) {
+        document
+          .querySelectorAll(".filiere-choice")
+          .forEach((c) => c.classList.remove("selected"));
+        el.classList.add("selected");
+        el.querySelector("input").checked = true;
+      }
+
+      function selectCycle(el, val) {
+        document
+          .querySelectorAll(".cycle-choice")
+          .forEach((c) => c.classList.remove("selected"));
+        el.classList.add("selected");
+        el.querySelector("input").checked = true;
+      }
+
+      function showFileName(input, targetId) {
+        const target = document.getElementById(targetId);
+        if (input.files && input.files[0]) {
+          target.textContent = "✓ " + input.files[0].name;
+          target.style.display = "block";
+        }
+      }
+
+      function populateRecap() {
+        const nom = (document.getElementById("nom").value || "—").toUpperCase();
+        const prenom = document.getElementById("prenom").value || "—";
+        document.getElementById("recapNom").textContent = prenom + " " + nom;
+        document.getElementById("recapEmail").textContent =
+          document.getElementById("email").value || "—";
+        document.getElementById("recapTel").textContent =
+          document.getElementById("tel").value || "—";
+
+        const filiereInput = document.querySelector(
+          'input[name="filiere"]:checked',
+        );
+        document.getElementById("recapFiliere").textContent = filiereInput
+          ? filiereLabels[filiereInput.value]
+          : "—";
+
+        const cycleInput = document.querySelector(
+          'input[name="cycle"]:checked',
+        );
+        document.getElementById("recapCycle").textContent = cycleInput
+          ? cycleInput.value
+          : "—";
+
+        document.getElementById("recapAnnee").textContent =
+          document.getElementById("annee").value || "—";
+      }
+
+      function submitForm() {
+        if (!document.getElementById("cgv").checked) {
+          document
+            .getElementById("cgv")
+            .closest(".check-group").style.borderColor = "var(--red)";
+          return;
+        }
+        // Hide all panes + progress
+        document
+          .querySelectorAll(".step-pane")
+          .forEach((p) => (p.style.display = "none"));
+        document.querySelector(".progress-wrap").style.display = "none";
+        document.querySelector(".login-link").style.display = "none";
+
+        // Generate ref number
+        const ref =
+          "INSITEC-2025-" + String(Math.floor(1000 + Math.random() * 9000));
+        document.getElementById("refNum").textContent = ref;
+
+        const s = document.getElementById("successScreen");
+        s.style.display = "flex";
+
+        // Update sidebar
+        document.querySelectorAll(".lp-step").forEach((s) => {
+          s.classList.remove("current");
+          s.classList.add("done");
+        });
+        document.getElementById("progressFill").style.width = "100%";
+      }
+
+      function openModal() {
+        document.getElementById("loginModal").classList.add("open");
+      }
+      function closeModal() {
+        document.getElementById("loginModal").classList.remove("open");
+      }
+      document
+        .getElementById("loginModal")
+        .addEventListener("click", function (e) {
+          if (e.target === this) closeModal();
+        });
+    </script>
+  </body>
 </html>
