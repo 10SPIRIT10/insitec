@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admissions — Université Mondiale</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:   #1a2d5a;
+  --blue:   #2563eb;
+  --blue-l: #3b82f6;
+  --green:  #16a34a;
+  --light:  #f4f6fa;
+  --white:  #ffffff;
+  --text:   #1c1c2e;
+  --muted:  #6b7280;
+  --border: #e2e8f0;
+  --radius: 10px;
+  --nav-h:  56px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); }
+a { text-decoration: none; color: inherit; }
+
+/* ===== NAV ===== */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--white);
+  display: flex; align-items: center;
+  padding: 0 48px; height: var(--nav-h);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; font-weight: 700; color: var(--navy);
+  margin-right: 40px; flex-shrink: 0;
+}
+.nav-logo-icon {
+  width: 28px; height: 28px;
+  background: var(--navy); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+}
+.nav-links { display: flex; gap: 4px; list-style: none; flex: 1; }
+.nav-links a {
+  padding: 6px 12px; border-radius: 5px;
+  font-size: 13.5px; font-weight: 500; color: var(--muted);
+  transition: color .18s, background .18s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--navy); background: var(--light); }
+.nav-right { display: flex; align-items: center; gap: 12px; }
+.nav-search {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--light); border: 1px solid var(--border);
+  border-radius: 20px; padding: 7px 14px; width: 180px;
+}
+.nav-search svg { width: 14px; height: 14px; color: var(--muted); flex-shrink: 0; }
+.nav-search input {
+  border: none; background: none; outline: none;
+  font-size: 12.5px; color: var(--text); width: 100%;
+  font-family: 'DM Sans', sans-serif;
+}
+.nav-search input::placeholder { color: var(--muted); }
+.nav-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: #dde6f5;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; cursor: pointer;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative; min-height: 260px;
+  overflow: hidden;
+  display: flex; align-items: flex-end;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1400&q=80');
+  background-size: cover; background-position: center 30%;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to right,
+    rgba(13,23,48,0.82) 0%,
+    rgba(13,23,48,0.55) 55%,
+    rgba(13,23,48,0.20) 100%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 52px 48px 44px;
+  max-width: 680px;
+}
+.hero-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px; font-weight: 700; color: var(--white);
+  line-height: 1.15; margin-bottom: 14px;
+}
+.hero-content p {
+  font-size: 15px; color: rgba(255,255,255,0.78);
+  line-height: 1.65; max-width: 500px;
+}
+
+/* ===== TABS ===== */
+.tabs-bar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 48px;
+  display: flex; gap: 0;
+}
+.tab-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 16px 28px; border: none; background: none;
+  font-size: 14px; font-weight: 500; color: var(--muted);
+  cursor: pointer; border-bottom: 3px solid transparent;
+  transition: color .18s, border-color .18s;
+  font-family: 'DM Sans', sans-serif;
+  position: relative; bottom: -1px;
+}
+.tab-btn .tab-icon { font-size: 16px; }
+.tab-btn:hover { color: var(--navy); }
+.tab-btn.active {
+  color: var(--white);
+  background: var(--blue);
+  border-radius: 6px 6px 0 0;
+  border-bottom-color: var(--blue);
+}
+.tab-btn.active .tab-icon { filter: brightness(10); }
+
+/* ===== SECTION COMMON ===== */
+.section { padding: 48px 48px; }
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 700; color: var(--text);
+  margin-bottom: 6px;
+}
+.section-sub {
+  font-size: 13.5px; color: var(--muted); margin-bottom: 36px;
+  line-height: 1.6;
+}
+
+/* ===== ROADMAP STEPS ===== */
+.steps-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0; position: relative;
+}
+/* connecting line */
+.steps-grid::before {
+  content: ''; position: absolute;
+  top: 28px; left: calc(12.5% + 20px); right: calc(12.5% + 20px);
+  height: 2px; background: var(--border); z-index: 0;
+}
+.step {
+  display: flex; flex-direction: column;
+  align-items: flex-start; padding: 0 20px 0 0;
+  position: relative; z-index: 1;
+}
+.step-icon-wrap {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--light); border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px; font-size: 22px;
+  transition: border-color .2s, background .2s;
+}
+.step:hover .step-icon-wrap {
+  border-color: var(--blue); background: #eff6ff;
+}
+.step-num {
+  font-size: 10px; font-weight: 700; color: var(--blue);
+  letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px;
+}
+.step h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.step p { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+
+/* ===== BOTTOM 2-COL ===== */
+.two-col {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 48px; padding: 0 48px 56px;
+  align-items: start;
+}
+
+/* ===== REQUIREMENTS CHECKLIST ===== */
+.checklist-box {
+  border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: 28px 28px; background: var(--white);
+}
+.checklist-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 22px;
+}
+.checklist-header .ch-icon {
+  font-size: 20px;
+}
+.checklist-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700;
+}
+.checklist-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.checklist-item:last-child { border-bottom: none; }
+.check-icon {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: #dcfce7; border: 1.5px solid #86efac;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; flex-shrink: 0; margin-top: 1px;
+  color: var(--green);
+}
+.check-title { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.check-desc { font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+/* ===== DEADLINES ===== */
+.deadlines-col h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 700; margin-bottom: 8px;
+}
+.deadlines-col .dl-sub {
+  font-size: 13px; color: var(--muted); margin-bottom: 24px; line-height: 1.6;
+}
+.deadlines-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.deadline-card {
+  border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: 18px 20px;
+  border-left: 4px solid var(--blue);
+  transition: box-shadow .18s, transform .18s;
+}
+.deadline-card:hover {
+  box-shadow: 0 4px 16px rgba(37,99,235,0.10);
+  transform: translateY(-2px);
+}
+.deadline-card:nth-child(3) { border-left-color: #f59e0b; }
+.deadline-card:nth-child(4) { border-left-color: #ef4444; }
+.dl-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+}
+.dl-date {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 700; color: var(--text);
+  line-height: 1.1; margin-bottom: 6px;
+}
+.dl-note { font-size: 12px; color: var(--muted); }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.step { animation: fadeUp .5s ease both; }
+.step:nth-child(1) { animation-delay: .05s; }
+.step:nth-child(2) { animation-delay: .12s; }
+.step:nth-child(3) { animation-delay: .19s; }
+.step:nth-child(4) { animation-delay: .26s; }
+
+.deadline-card { animation: fadeUp .5s ease both; }
+.deadline-card:nth-child(1) { animation-delay: .1s; }
+.deadline-card:nth-child(2) { animation-delay: .18s; }
+.deadline-card:nth-child(3) { animation-delay: .26s; }
+.deadline-card:nth-child(4) { animation-delay: .34s; }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">🎓</div>
+    Université Mondiale
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Programmes</a></li>
+    <li><a href="#" class="active">Admissions</a></li>
+    <li><a href="#">Vie sur le Campus</a></li>
+    <li><a href="#">Recherche</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Rechercher…">
+    </div>
+    <div class="nav-avatar">👤</div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Votre Parcours Académique Commence Ici</h1>
+    <p>Rejoignez une communauté mondiale d'innovateurs et de leaders. Explorez nos conditions d'admission et déposez votre candidature dès aujourd'hui.</p>
+  </div>
+</div>
+
+<!-- ===== TABS ===== -->
+<div class="tabs-bar">
+  <button class="tab-btn active" onclick="switchTab(this)">
+    <span class="tab-icon">🎓</span> Licence
+  </button>
+  <button class="tab-btn" onclick="switchTab(this)">
+    <span class="tab-icon">📍</span> Master
+  </button>
+  <button class="tab-btn" onclick="switchTab(this)">
+    <span class="tab-icon">🌐</span> International
+  </button>
+</div>
+
+<!-- ===== ROADMAP ===== -->
+<section class="section" style="background: var(--white); border-bottom: 1px solid var(--border);">
+  <h2 class="section-title">Feuille de Route pour Candidater</h2>
+  <p class="section-sub">Tout ce que vous devez savoir sur notre processus d'inscription étape par étape.</p>
+
+  <div class="steps-grid">
+    <div class="step">
+      <div class="step-icon-wrap">👤</div>
+      <div class="step-num">Étape 01</div>
+      <h3>Créer un Compte</h3>
+      <p>Inscrivez-vous sur notre portail pour sauvegarder votre progression et suivre votre dossier.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon-wrap">📄</div>
+      <div class="step-num">Étape 02</div>
+      <h3>Soumettre les Documents</h3>
+      <p>Téléchargez vos relevés de notes, pièce d'identité et votre lettre de motivation.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon-wrap">💳</div>
+      <div class="step-num">Étape 03</div>
+      <h3>Régler les Frais de Dossier</h3>
+      <p>Finalisez votre candidature avec des frais de dossier non remboursables de 75 €.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon-wrap">🛡️</div>
+      <div class="step-num">Étape 04</div>
+      <h3>Attendre la Décision</h3>
+      <p>Les décisions sont généralement communiquées dans les 4 à 6 semaines suivant le dépôt.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHECKLIST + DEADLINES ===== -->
+<div class="two-col">
+
+  <!-- Checklist -->
+  <div class="checklist-box">
+    <div class="checklist-header">
+      <span class="ch-icon">☑️</span>
+      <h2>Liste des Pièces Requises</h2>
+    </div>
+    <div class="checklist-item">
+      <div class="check-icon">✓</div>
+      <div>
+        <div class="check-title">Relevés de Notes Officiels</div>
+        <div class="check-desc">Bulletins du lycée ou du précédent établissement universitaire.</div>
+      </div>
+    </div>
+    <div class="checklist-item">
+      <div class="check-icon">✓</div>
+      <div>
+        <div class="check-title">Justificatif de Niveau de Langue</div>
+        <div class="check-desc">Score SAT/ACT ou test de langue anglaise (si applicable).</div>
+      </div>
+    </div>
+    <div class="checklist-item">
+      <div class="check-icon">✓</div>
+      <div>
+        <div class="check-title">Lettres de Recommandation</div>
+        <div class="check-desc">Au moins deux lettres académiques ou professionnelles.</div>
+      </div>
+    </div>
+    <div class="checklist-item">
+      <div class="check-icon">✓</div>
+      <div>
+        <div class="check-title">Lettre de Motivation</div>
+        <div class="check-desc">500 à 800 mots décrivant vos objectifs et votre motivation.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Deadlines -->
+  <div class="deadlines-col">
+    <h2>Dates Limites Importantes</h2>
+    <p class="dl-sub">Notez ces dates dans votre agenda. Manquer une échéance peut retarder votre admission.</p>
+    <div class="deadlines-grid">
+      <div class="deadline-card">
+        <div class="dl-label">Action Anticipée</div>
+        <div class="dl-date">1er Novembre</div>
+        <div class="dl-note">Décision avant le 15 Déc.</div>
+      </div>
+      <div class="deadline-card">
+        <div class="dl-label">Décision Régulière</div>
+        <div class="dl-date">15 Janvier</div>
+        <div class="dl-note">Décision avant le 1er Avr.</div>
+      </div>
+      <div class="deadline-card">
+        <div class="dl-label">Aide Financière</div>
+        <div class="dl-date">1er Mars</div>
+        <div class="dl-note">Dossier FAFSA Prioritaire</div>
+      </div>
+      <div class="deadline-card">
+        <div class="dl-label">Date Limite d'Inscription</div>
+        <div class="dl-date">1er Mai</div>
+        <div class="dl-note">Confirmez votre place</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function switchTab(el) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+  }
+</script>
+
+</body>
+</html>

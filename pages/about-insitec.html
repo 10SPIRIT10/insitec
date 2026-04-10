@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>À Propos — INSITEC</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:   #1a2d5a;
+  --blue:   #2563eb;
+  --gold:   #c8922a;
+  --light:  #f4f6fa;
+  --text:   #1c1c2e;
+  --muted:  #6b7280;
+  --white:  #ffffff;
+  --border: #e2e8f0;
+  --radius: 8px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); }
+a { text-decoration: none; color: inherit; }
+img { display: block; width: 100%; }
+
+/* ═══ NAV (identique home) ═══ */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--navy);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 56px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  color: var(--white); font-size: 17px; font-weight: 700;
+  letter-spacing: 0.04em; display: flex; align-items: center; gap: 10px;
+}
+.nav-logo-badge {
+  background: var(--gold); color: var(--white);
+  font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
+  padding: 3px 8px; border-radius: 4px;
+}
+.nav-links { display: flex; gap: 24px; list-style: none; }
+.nav-links a { color: rgba(255,255,255,0.82); font-size: 13px; font-weight: 400; transition: color .2s; }
+.nav-links a:hover { color: var(--white); }
+.nav-links a.active { color: var(--white); font-weight: 600; }
+.nav-right { display: flex; align-items: center; gap: 14px; }
+.nav-search {
+  background: rgba(255,255,255,0.10); border: none; border-radius: 20px;
+  padding: 6px 14px; color: rgba(255,255,255,0.7); font-size: 13px;
+  outline: none; width: 130px; font-family: 'DM Sans', sans-serif;
+}
+.nav-search::placeholder { color: rgba(255,255,255,0.45); }
+.btn-apply {
+  background: var(--blue); color: var(--white);
+  border: none; border-radius: 4px; padding: 8px 20px;
+  font-size: 13px; font-weight: 600; cursor: pointer; transition: background .2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-apply:hover { background: #1d4ed8; }
+
+/* ═══ HERO ═══ */
+.hero {
+  position: relative; height: 420px; overflow: hidden;
+  background: var(--navy);
+  display: flex; align-items: flex-end;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?w=1400&q=80');
+  background-size: cover; background-position: center 35%;
+  opacity: 0.28;
+}
+.hero-shape {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 120px;
+  background: linear-gradient(to top, var(--navy) 0%, transparent 100%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 0 60px 52px; width: 100%;
+  display: flex; align-items: flex-end; justify-content: space-between;
+}
+.hero-left { max-width: 620px; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 20px; padding: 6px 14px; margin-bottom: 16px;
+}
+.hero-eyebrow span { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.75); letter-spacing: 0.08em; text-transform: uppercase; }
+.hero-eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.hero-left h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px; font-weight: 700; color: var(--white);
+  line-height: 1.1; margin-bottom: 14px;
+}
+.hero-left h1 em { font-style: italic; color: #60a5fa; }
+.hero-left p {
+  color: rgba(255,255,255,0.72); font-size: 15px;
+  line-height: 1.7; max-width: 480px;
+}
+.hero-right {
+  display: flex; flex-direction: column; gap: 10px; align-self: flex-end;
+}
+.hero-badge {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.16);
+  backdrop-filter: blur(10px);
+  border-radius: 10px; padding: 14px 20px;
+  text-align: center; min-width: 140px;
+}
+.hero-badge-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 700; color: var(--white); line-height: 1;
+}
+.hero-badge-lbl {
+  font-size: 11px; color: rgba(255,255,255,0.55);
+  text-transform: uppercase; letter-spacing: 0.09em; margin-top: 4px;
+}
+
+/* ═══ STATS BAR ═══ */
+.stats-bar {
+  background: var(--navy);
+  display: flex; justify-content: center;
+}
+.stat-item {
+  flex: 1; max-width: 240px;
+  text-align: center; padding: 18px 20px;
+  border-right: 1px solid rgba(255,255,255,0.12);
+}
+.stat-item:last-child { border-right: none; }
+.stat-value { color: var(--white); font-size: 26px; font-weight: 700; font-family: 'Playfair Display', serif; }
+.stat-label { color: rgba(255,255,255,0.55); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
+
+/* ═══ MISSION ═══ */
+.mission-section {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0; min-height: 440px;
+}
+.mission-text {
+  padding: 64px 60px; display: flex; flex-direction: column; justify-content: center;
+}
+.section-eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
+}
+.mission-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px; font-weight: 700; line-height: 1.25;
+  margin-bottom: 18px;
+}
+.mission-text p {
+  font-size: 14.5px; color: var(--muted); line-height: 1.75;
+  margin-bottom: 14px;
+}
+.mission-text .arrêté {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--light); border: 1px solid var(--border);
+  border-radius: 6px; padding: 10px 14px; margin-top: 10px;
+  font-size: 12px; color: var(--muted);
+}
+.mission-text .arrêté strong { color: var(--text); }
+.mission-img {
+  position: relative; overflow: hidden; background: #c5d4e8;
+}
+.mission-img img { width: 100%; height: 100%; object-fit: cover; }
+.mission-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(26,45,90,0.45) 0%, transparent 60%);
+}
+.mission-img-label {
+  position: absolute; bottom: 28px; left: 28px;
+  background: var(--gold); color: var(--white);
+  padding: 8px 16px; border-radius: 5px;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.04em;
+}
+
+/* ═══ OBJECTIFS (featured-grid style home) ═══ */
+.objectifs-section {
+  background: #111827; padding: 0;
+}
+.objectifs-header {
+  padding: 52px 60px 36px;
+  display: flex; align-items: flex-end; justify-content: space-between;
+}
+.objectifs-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px; font-weight: 700; color: var(--white);
+}
+.objectifs-header p { color: rgba(255,255,255,0.55); font-size: 14px; margin-top: 6px; max-width: 380px; }
+.objectifs-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #222;
+}
+.obj-card {
+  border-right: 1px solid #222;
+  padding: 30px 28px;
+  display: flex; flex-direction: column; gap: 10px;
+  cursor: default; transition: background .2s;
+  position: relative;
+}
+.obj-card:last-child { border-right: none; }
+.obj-card:hover { background: #1a1f2e; }
+.obj-num {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--gold); opacity: 0.8;
+}
+.obj-icon { font-size: 28px; }
+.obj-card h3 { font-size: 16px; font-weight: 700; color: var(--white); line-height: 1.3; }
+.obj-card p { font-size: 13px; color: rgba(255,255,255,0.50); line-height: 1.65; }
+.obj-arrow {
+  position: absolute; top: 24px; right: 24px;
+  color: rgba(255,255,255,0.20); font-size: 18px;
+}
+
+/* ═══ FILIÈRES ═══ */
+.filieres-section { padding: 64px 60px; background: var(--light); }
+.filieres-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.filiere-card {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  transition: box-shadow .22s, transform .22s, border-color .22s;
+  cursor: pointer;
+}
+.filiere-card:hover {
+  box-shadow: 0 10px 36px rgba(26,45,90,0.12);
+  transform: translateY(-3px); border-color: #bcd0f5;
+}
+.filiere-img { height: 160px; overflow: hidden; position: relative; }
+.filiere-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+.filiere-card:hover .filiere-img img { transform: scale(1.04); }
+.filiere-cycle {
+  position: absolute; top: 12px; left: 12px;
+  background: var(--navy); color: var(--white);
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em;
+  padding: 4px 10px; border-radius: 4px; text-transform: uppercase;
+}
+.filiere-body { padding: 20px 20px 22px; }
+.filiere-body h3 { font-size: 16px; font-weight: 700; margin-bottom: 7px; }
+.filiere-body p { font-size: 13px; color: var(--muted); line-height: 1.65; margin-bottom: 14px; }
+.filiere-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.filiere-tag {
+  background: #dbeafe; color: #1d4ed8;
+  border-radius: 3px; padding: 3px 9px;
+  font-size: 11px; font-weight: 600;
+}
+.filiere-tag.green  { background: #dcfce7; color: #15803d; }
+.filiere-tag.purple { background: #ede9fe; color: #6d28d9; }
+.filiere-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 13px; font-weight: 600; color: var(--blue);
+  margin-top: 14px; transition: gap .18s;
+}
+.filiere-card:hover .filiere-link { gap: 8px; }
+.filiere-link::after { content: '→'; }
+
+/* ═══ PARTENAIRES ═══ */
+.partners-section { padding: 64px 60px; background: var(--white); }
+.partners-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px; font-weight: 700; margin-bottom: 6px;
+}
+.partners-section .ps { color: var(--muted); font-size: 14px; margin-bottom: 40px; }
+.partners-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.partner-row-title {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 14px;
+  grid-column: 1 / -1;
+}
+.partner-card {
+  border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: 20px 22px; display: flex; align-items: center; gap: 14px;
+  transition: border-color .18s, box-shadow .18s;
+}
+.partner-card:hover { border-color: #bcd0f5; box-shadow: 0 4px 16px rgba(37,99,235,0.08); }
+.partner-icon {
+  width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+  background: var(--light); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; font-size: 22px;
+}
+.partner-name { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+.partner-desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.partner-type {
+  margin-left: auto; flex-shrink: 0;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 4px 10px; border-radius: 3px;
+}
+.type-enterprise { background: #dcfce7; color: #15803d; }
+.type-academic   { background: #dbeafe; color: #1d4ed8; }
+.type-intl       { background: #fef9c3; color: #854d0e; }
+
+/* ═══ FORMATIONS GRATUITES ═══ */
+.free-section {
+  padding: 64px 60px; background: var(--light);
+}
+.free-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px; font-weight: 700; margin-bottom: 6px;
+}
+.free-section .fs { color: var(--muted); font-size: 14px; margin-bottom: 36px; }
+.free-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.free-card {
+  background: var(--white); border-radius: var(--radius);
+  overflow: hidden; border: 1.5px solid var(--border);
+  transition: box-shadow .2s, transform .2s;
+}
+.free-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.10); transform: translateY(-2px); }
+.free-card-img { height: 150px; overflow: hidden; background: #c5d4e8; }
+.free-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+.free-card:hover .free-card-img img { transform: scale(1.05); }
+.free-card-body { padding: 18px 18px 20px; }
+.free-badge {
+  display: inline-block; background: #dcfce7; color: #15803d;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 3px 9px; border-radius: 3px; margin-bottom: 10px;
+}
+.free-card-body h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 7px; line-height: 1.35; }
+.free-card-body p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* ═══ FACILITIES (identique home) ═══ */
+.facilities-section {
+  padding: 64px 60px; background: var(--white);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+}
+.facilities-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fac-img { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/3; background: #dde4f0; }
+.fac-img img { width: 100%; height: 100%; object-fit: cover; }
+.facilities-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px; margin-bottom: 14px; line-height: 1.3;
+}
+.facilities-content p { color: var(--muted); font-size: 14.5px; line-height: 1.7; margin-bottom: 28px; }
+.fac-list { list-style: none; margin-bottom: 32px; display: flex; flex-direction: column; gap: 14px; }
+.fac-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; }
+.fac-icon {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: #eff6ff; border: 1px solid #bfdbfe;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.fac-text strong { display: block; font-size: 14px; font-weight: 600; }
+.fac-text span { color: var(--muted); font-size: 12.5px; }
+.btn-explore {
+  background: var(--navy); color: var(--white);
+  border: none; border-radius: 5px; padding: 12px 26px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; transition: background .2s;
+}
+.btn-explore:hover { background: #243465; }
+
+/* ═══ CTA BANNER (identique home) ═══ */
+.cta-banner {
+  background: linear-gradient(135deg, #1a2d5a 0%, #2563eb 100%);
+  padding: 52px 60px;
+  display: flex; align-items: center; justify-content: space-between; gap: 40px;
+}
+.cta-banner h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--white); font-size: 30px; margin-bottom: 6px;
+}
+.cta-banner p { color: rgba(255,255,255,0.72); font-size: 14px; }
+.cta-form { display: flex; gap: 10px; flex-shrink: 0; }
+.cta-input {
+  background: var(--white); border: none; border-radius: 5px;
+  padding: 12px 18px; font-size: 14px; width: 240px;
+  outline: none; font-family: 'DM Sans', sans-serif;
+}
+.btn-subscribe {
+  background: #1d4ed8; color: var(--white);
+  border: none; border-radius: 5px; padding: 12px 22px;
+  font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-subscribe:hover { background: #1e40af; }
+
+/* ═══ FOOTER (identique home) ═══ */
+footer {
+  background: #111827; color: rgba(255,255,255,0.7);
+  padding: 52px 60px 30px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 48px;
+  padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 28px;
+}
+.footer-brand .f-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; font-weight: 700; color: var(--white);
+  letter-spacing: 0.04em; display: block; margin-bottom: 14px;
+}
+.footer-brand p { font-size: 13px; line-height: 1.7; max-width: 240px; margin-bottom: 20px; }
+.footer-socials { display: flex; gap: 10px; }
+.social-icon {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; color: rgba(255,255,255,0.7); transition: background .2s; cursor: pointer;
+}
+.social-icon:hover { background: rgba(255,255,255,0.2); }
+.footer-col h4 { color: var(--white); font-size: 13.5px; font-weight: 600; margin-bottom: 16px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.footer-col ul li a { color: rgba(255,255,255,0.6); font-size: 13px; transition: color .2s; }
+.footer-col ul li a:hover { color: var(--white); }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; color: rgba(255,255,255,0.4);
+}
+.footer-bottom-links { display: flex; gap: 20px; }
+.footer-bottom-links a { color: rgba(255,255,255,0.4); transition: color .2s; }
+.footer-bottom-links a:hover { color: rgba(255,255,255,0.7); }
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-eyebrow { animation: fadeUp .6s ease both; }
+.hero-left h1 { animation: fadeUp .7s .1s ease both; }
+.hero-left p  { animation: fadeUp .7s .2s ease both; }
+.hero-badge   { animation: fadeUp .6s ease both; }
+.hero-badge:nth-child(1){animation-delay:.08s}
+.hero-badge:nth-child(2){animation-delay:.18s}
+.hero-badge:nth-child(3){animation-delay:.28s}
+
+.obj-card { animation: fadeUp .45s ease both; }
+.obj-card:nth-child(1){animation-delay:.04s}
+.obj-card:nth-child(2){animation-delay:.10s}
+.obj-card:nth-child(3){animation-delay:.16s}
+.obj-card:nth-child(4){animation-delay:.22s}
+.obj-card:nth-child(5){animation-delay:.28s}
+.obj-card:nth-child(6){animation-delay:.34s}
+
+.filiere-card { animation: fadeUp .5s ease both; }
+.filiere-card:nth-child(1){animation-delay:.05s}
+.filiere-card:nth-child(2){animation-delay:.12s}
+.filiere-card:nth-child(3){animation-delay:.19s}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="nav-logo">
+    <span class="nav-logo-badge">INSITEC</span>
+    Institut de l'Innovation &amp; Technologie
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Accueil</a></li>
+    <li><a href="#" class="active">À Propos</a></li>
+    <li><a href="#">Cycle BTS</a></li>
+    <li><a href="#">Licence Pro.</a></li>
+    <li><a href="#">Master Pro.</a></li>
+    <li><a href="#">Admissions</a></li>
+  </ul>
+  <div class="nav-right">
+    <input class="nav-search" type="text" placeholder="Rechercher…">
+    <button class="btn-apply">Candidater</button>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-shape"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <div class="dot"></div>
+        <span>Fondé en 2020 · Yaoundé, Cameroun</span>
+      </div>
+      <h1>L'<em>innovation</em> au service<br>de votre avenir</h1>
+      <p>L'INSITEC forme les ingénieurs, techniciens et entrepreneurs de demain dans un cadre rigoureux, ouvert sur le monde professionnel et les défis technologiques du continent africain.</p>
+    </div>
+    <div class="hero-right">
+      <div class="hero-badge">
+        <div class="hero-badge-val">2020</div>
+        <div class="hero-badge-lbl">Année de création</div>
+      </div>
+      <div class="hero-badge">
+        <div class="hero-badge-val">3</div>
+        <div class="hero-badge-lbl">Cycles de formation</div>
+      </div>
+      <div class="hero-badge">
+        <div class="hero-badge-val">100%</div>
+        <div class="hero-badge-lbl">Stages garantis</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ STATS BAR ═══ -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-value">BTS · Lic · Master</div>
+    <div class="stat-label">Cycles proposés</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-value">100%</div>
+    <div class="stat-label">Stages garantis</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-value">Sfax, Tunis</div>
+    <div class="stat-label">Partenaire international</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-value">CCA Bank +</div>
+    <div class="stat-label">Entreprises partenaires</div>
+  </div>
+</div>
+
+<!-- ═══ MISSION ═══ -->
+<div class="mission-section">
+  <div class="mission-text">
+    <div class="section-eyebrow">Notre Mission</div>
+    <h2>Former pour le métier,<br>innover pour le développement</h2>
+    <p>L'Institut Supérieur de l'Innovation et de Technologie — INSITEC — est un établissement d'enseignement supérieur privé situé à Yaoundé, quartier Maetur Nkomo, à 500m du Lycée Technique d'Ekounou.</p>
+    <p>Depuis 2021, nous formons des étudiants aux cycles BTS, Licence Professionnelle et Master Professionnel en Génie Informatique et Génie Électrique & Thermique. Notre approche : une pédagogie tournée vers la pratique, l'innovation technologique et l'insertion professionnelle immédiate.</p>
+    <div class="arrêté">
+      📋 <strong>Arrêté de création N°&nbsp;20-00386/MINESUP/SG/DDES/ESUP</strong>&nbsp;— 18 mai 2020
+    </div>
+  </div>
+  <div class="mission-img">
+    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&q=80" alt="Campus INSITEC" loading="lazy">
+    <div class="mission-img-overlay"></div>
+    <div class="mission-img-label">⊞ INSITEC Campus · Nkomo, Yaoundé</div>
+  </div>
+</div>
+
+<!-- ═══ OBJECTIFS ═══ -->
+<div class="objectifs-section">
+  <div class="objectifs-header">
+    <div>
+      <h2>Nos Objectifs de Formation</h2>
+      <p>Six engagements concrets pour faire de chaque étudiant un professionnel opérationnel et innovant.</p>
+    </div>
+  </div>
+  <div class="objectifs-grid">
+    <div class="obj-card">
+      <div class="obj-num">01</div>
+      <div class="obj-icon">🎯</div>
+      <h3>Former pour le Métier</h3>
+      <p>Une formation pratique orientée directement vers les exigences du marché du travail camerounais et international.</p>
+      <span class="obj-arrow">›</span>
+    </div>
+    <div class="obj-card">
+      <div class="obj-num">02</div>
+      <div class="obj-icon">💡</div>
+      <h3>Stimuler l'Innovation</h3>
+      <p>Amener chaque étudiant à contribuer au développement technologique à travers des projets concrets et innovants.</p>
+      <span class="obj-arrow">›</span>
+    </div>
+    <div class="obj-card">
+      <div class="obj-num">03</div>
+      <div class="obj-icon">🏭</div>
+      <h3>Opérationnel Avant la Fin des Études</h3>
+      <p>Des stages garantis dans nos entreprises partenaires pour que chaque diplômé soit immédiatement employable.</p>
+      <span class="obj-arrow">›</span>
+    </div>
+    <div class="obj-card">
+      <div class="obj-num">04</div>
+      <div class="obj-icon">🚀</div>
+      <h3>Créer son Entreprise</h3>
+      <p>Accompagner les étudiants dans la création de leur propre entreprise dès le cursus, en faisant d'INSITEC un incubateur d'emploi.</p>
+      <span class="obj-arrow">›</span>
+    </div>
+    <div class="obj-card">
+      <div class="obj-num">05</div>
+      <div class="obj-icon">🌍</div>
+      <h3>Réseau d'Instituts Partenaires</h3>
+      <p>Intégrer les étudiants dans un réseau d'instituts partenaires au Cameroun et à l'étranger, notamment en Tunisie.</p>
+      <span class="obj-arrow">›</span>
+    </div>
+    <div class="obj-card">
+      <div class="obj-num">06</div>
+      <div class="obj-icon">🤝</div>
+      <h3>Insertion en Entreprise</h3>
+      <p>Introduire les étudiants dans les entreprises partenaires au Cameroun et à l'étranger pour un réseau professionnel solide.</p>
+      <span class="obj-arrow">›</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FILIÈRES ═══ -->
+<section class="filieres-section">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px;">
+    <div>
+      <div class="section-eyebrow">Nos Filières</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:30px;font-weight:700;">Des formations d'excellence en technologie</h2>
+      <p style="color:var(--muted);font-size:14px;margin-top:6px;max-width:440px;">BTS, Licence Professionnelle et Master dans deux filières phares de l'ingénierie.</p>
+    </div>
+    <a href="#" style="color:var(--blue);font-size:13.5px;font-weight:600;white-space:nowrap;">Voir toutes les formations →</a>
+  </div>
+  <div class="filieres-grid">
+
+    <div class="filiere-card">
+      <div class="filiere-img">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80" alt="Génie Informatique" loading="lazy">
+        <div class="filiere-cycle">BTS · Licence · Master</div>
+      </div>
+      <div class="filiere-body">
+        <h3>Génie Informatique</h3>
+        <p>Programmation, développement logiciel, réseaux, bases de données et systèmes embarqués. Une filière au cœur de la transformation numérique.</p>
+        <div class="filiere-tags">
+          <span class="filiere-tag">Développement Web</span>
+          <span class="filiere-tag green">Réseaux & Sécurité</span>
+          <span class="filiere-tag purple">Systèmes Embarqués</span>
+        </div>
+        <div class="filiere-link">En savoir plus</div>
+      </div>
+    </div>
+
+    <div class="filiere-card">
+      <div class="filiere-img">
+        <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=600&q=80" alt="Génie Électrique" loading="lazy">
+        <div class="filiere-cycle">BTS · Licence · Master</div>
+      </div>
+      <div class="filiere-body">
+        <h3>Génie Électrique &amp; Thermique</h3>
+        <p>Électrotechnique, installations photovoltaïques, automatisme industriel et installation électrique des bâtiments.</p>
+        <div class="filiere-tags">
+          <span class="filiere-tag">Électrotechnique</span>
+          <span class="filiere-tag green">Énergie Solaire</span>
+          <span class="filiere-tag purple">Automatisme</span>
+        </div>
+        <div class="filiere-link">En savoir plus</div>
+      </div>
+    </div>
+
+    <div class="filiere-card">
+      <div class="filiere-img">
+        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&q=80" alt="Formations Pratiques" loading="lazy">
+        <div class="filiere-cycle">Formation Continue</div>
+      </div>
+      <div class="filiere-body">
+        <h3>Formations Pratiques Gratuites</h3>
+        <p>Photovoltaïque, installation électrique, programmation de microcontrôleurs. Des formations terrain ouvertes à tous.</p>
+        <div class="filiere-tags">
+          <span class="filiere-tag green">Gratuit</span>
+          <span class="filiere-tag">Pratique</span>
+          <span class="filiere-tag purple">Certification</span>
+        </div>
+        <div class="filiere-link">Découvrir</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ PARTENAIRES ═══ -->
+<section class="partners-section">
+  <div class="section-eyebrow">Notre Réseau</div>
+  <h2>Partenaires Entreprises &amp; Académiques</h2>
+  <p class="ps">Un portefeuille solide d'entreprises et d'institutions partenaires pour garantir votre insertion professionnelle.</p>
+
+  <div style="margin-bottom:32px;">
+    <div class="partner-row-title">🏢 Partenaires Entreprises</div>
+    <div class="partners-grid">
+      <div class="partner-card">
+        <div class="partner-icon">🏦</div>
+        <div>
+          <div class="partner-name">CCA Bank</div>
+          <div class="partner-desc">Partenaire bancaire — stages et opportunités professionnelles</div>
+        </div>
+        <div class="partner-type type-enterprise">Entreprise</div>
+      </div>
+      <div class="partner-card">
+        <div class="partner-icon">🚢</div>
+        <div>
+          <div class="partner-name">Alain Mani Cargo</div>
+          <div class="partner-desc">Logistique et transport — terrains de stage privilégiés</div>
+        </div>
+        <div class="partner-type type-enterprise">Entreprise</div>
+      </div>
+      <div class="partner-card">
+        <div class="partner-icon">💼</div>
+        <div>
+          <div class="partner-name">Afri Conseils</div>
+          <div class="partner-desc">Cabinet de conseil — projets et stages en entreprise</div>
+        </div>
+        <div class="partner-type type-enterprise">Entreprise</div>
+      </div>
+      <div class="partner-card">
+        <div class="partner-icon">🏗️</div>
+        <div>
+          <div class="partner-name">Autres partenaires</div>
+          <div class="partner-desc">Un réseau en constante expansion pour maximiser vos opportunités</div>
+        </div>
+        <div class="partner-type type-enterprise">Réseau</div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="partner-row-title">🎓 Partenaires Académiques</div>
+    <div class="partners-grid">
+      <div class="partner-card">
+        <div class="partner-icon">🌍</div>
+        <div>
+          <div class="partner-name">École Sup. Polytechnique de Sfax</div>
+          <div class="partner-desc">Tunisie — Bourses pour les meilleurs étudiants BTS, poursuite en Licence</div>
+        </div>
+        <div class="partner-type type-intl">International</div>
+      </div>
+      <div class="partner-card">
+        <div class="partner-icon">🏛️</div>
+        <div>
+          <div class="partner-name">Instituts Partenaires Cameroun</div>
+          <div class="partner-desc">Réseau national d'établissements pour la mobilité et la reconnaissance des diplômes</div>
+        </div>
+        <div class="partner-type type-academic">Académique</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FORMATIONS GRATUITES ═══ -->
+<section class="free-section">
+  <div class="section-eyebrow">Accès Libre</div>
+  <h2>Formations Pratiques Gratuites</h2>
+  <p class="fs">Des ateliers pratiques ouverts aux étudiants et au grand public pour démocratiser l'accès à la technologie.</p>
+  <div class="free-grid">
+    <div class="free-card">
+      <div class="free-card-img">
+        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=500&q=80" alt="Photovoltaïque" loading="lazy">
+      </div>
+      <div class="free-card-body">
+        <span class="free-badge">Gratuit</span>
+        <h3>Installation Photovoltaïque</h3>
+        <p>Apprenez à concevoir et installer des systèmes solaires autonomes et connectés. Travaux pratiques sur site.</p>
+      </div>
+    </div>
+    <div class="free-card">
+      <div class="free-card-img">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80" alt="Installation Électrique" loading="lazy">
+      </div>
+      <div class="free-card-body">
+        <span class="free-badge">Gratuit</span>
+        <h3>Installation Électrique des Bâtiments</h3>
+        <p>Câblage, tableau électrique, mise aux normes — une formation 100% pratique sur des installations réelles.</p>
+      </div>
+    </div>
+    <div class="free-card">
+      <div class="free-card-img">
+        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=500&q=80" alt="Microcontrôleurs" loading="lazy">
+      </div>
+      <div class="free-card-body">
+        <span class="free-badge">Gratuit</span>
+        <h3>Programmation de Microcontrôleurs</h3>
+        <p>Arduino, ESP32, automatisme embarqué. Initiez-vous à l'électronique programmable et à l'IoT.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CAMPUS ═══ -->
+<div class="facilities-section">
+  <div class="facilities-imgs">
+    <div class="fac-img"><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=400&q=80" alt="Campus" loading="lazy"></div>
+    <div class="fac-img"><img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=400&q=80" alt="Labo" loading="lazy"></div>
+    <div class="fac-img"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=400&q=80" alt="Salle" loading="lazy"></div>
+    <div class="fac-img"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&q=80" alt="TP" loading="lazy"></div>
+  </div>
+  <div class="facilities-content">
+    <h2>Un Campus Équipé pour l'Excellence</h2>
+    <p>Situé à Maetur Nkomo, à 500m du Lycée Technique d'Ekounou, notre campus dispose d'infrastructures modernes pensées pour une pédagogie active et pratique.</p>
+    <ul class="fac-list">
+      <li>
+        <div class="fac-icon">💻</div>
+        <div class="fac-text">
+          <strong>Salles Informatiques</strong>
+          <span>Postes récents, logiciels professionnels, connexion haut débit.</span>
+        </div>
+      </li>
+      <li>
+        <div class="fac-icon">⚡</div>
+        <div class="fac-text">
+          <strong>Ateliers de Travaux Pratiques</strong>
+          <span>Équipements de génie électrique, photovoltaïque et automatisme.</span>
+        </div>
+      </li>
+      <li>
+        <div class="fac-icon">🏢</div>
+        <div class="fac-text">
+          <strong>Espaces de Co-working</strong>
+          <span>Zones de travail collaboratif pour stimuler l'entrepreneuriat étudiant.</span>
+        </div>
+      </li>
+    </ul>
+    <button class="btn-explore">Visiter le Campus</button>
+  </div>
+</div>
+
+<!-- ═══ CTA ═══ -->
+<div class="cta-banner">
+  <div>
+    <h2>Rejoignez la famille INSITEC</h2>
+    <p>Recevez les actualités, dates d'admission et offres de bourses directement dans votre boîte mail.</p>
+  </div>
+  <div class="cta-form">
+    <input class="cta-input" type="email" placeholder="Votre adresse e-mail">
+    <button class="btn-subscribe">S'inscrire</button>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="f-logo">⊞ INSITEC</span>
+      <p>Institut Supérieur de l'Innovation et de Technologie — incubateur d'emploi depuis 2020 à Yaoundé, Cameroun.</p>
+      <div class="footer-socials">
+        <a href="https://web.facebook.com/profile.php?id=100071743021082" class="social-icon" target="_blank">f</a>
+        <a href="#" class="social-icon">▶</a>
+        <a href="#" class="social-icon">𝕏</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Formations</h4>
+      <ul>
+        <li><a href="#">Cycle BTS</a></li>
+        <li><a href="#">Licence Professionnelle</a></li>
+        <li><a href="#">Master Professionnel</a></li>
+        <li><a href="#">Formations Gratuites</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>L'Institut</h4>
+      <ul>
+        <li><a href="#">À Propos</a></li>
+        <li><a href="#">La Direction</a></li>
+        <li><a href="#">Instituts Partenaires</a></li>
+        <li><a href="#">Entreprises Partenaires</a></li>
+        <li><a href="#">Conditions d'Admission</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Nous Contacter</h4>
+      <p style="font-size:13px;line-height:1.9;color:rgba(255,255,255,0.6);">
+        Maetur Nkomo, 500m du<br>Lycée Technique d'Ekounou<br>
+        Yaoundé, Cameroun<br><br>
+        📞 674 44 60 07<br>
+        📞 699 98 05 67<br>
+        💬 WhatsApp : 658 42 99 48<br>
+        ✉️ insitec21@gmail.com
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 INSITEC. TOUS DROITS RÉSERVÉS. — Arrêté N°&nbsp;20-00386/MINESUP</span>
+    <div class="footer-bottom-links">
+      <a href="#">Politique de confidentialité</a>
+      <a href="#">Mentions légales</a>
+      <a href="#">Plan du site</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

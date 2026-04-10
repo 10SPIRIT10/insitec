@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <style>
+      @import url(./css/reset.css);
+      @import url(./css/components.css);
+
+      main {
+        width: 100%;
+        height: 100%;
+        padding: 0 10%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .headerAdmin {
+        width: 100%;
+        height: 300px;
+        border-radius: 10px;
+        background: linear-gradient(transparent 1px, rgba(41, 36, 3, 0.61) 9px);
+        display: flex;
+        align-items: end;
+        padding: 40px;
+        box-shadow: 0px 0px 5px 0px #000000 inset;
+      }
+      .bgheaderAdmin {
+        position: absolute;
+        width: 100%;
+        height: 300px;
+        top: 0;
+        left: 0;
+        background: url(../logo-op.png) center center/ cover;
+        background-size: 600px;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        opacity: 0.3;
+      }
+
+      .headerAdmin h2 {
+        color: white;
+      }
+    </style>
+    <main>
+      <div class="headerAdmin">
+        <div class="bgheaderAdmin"></div>
+        <h2 class="st">ADMINISTRATION</h2>
+      </div>
+
+      <style>
+        nav {
+          width: 75%;
+          height: 50px;
+          background-color: aliceblue;
+          border-radius: 8px;
+          box-shadow: 0px 0px 5px 0px #000000;
+          position: absolute;
+          top: 270px;
+          display: flex;
+          align-items: center;
+          justify-content: space-around;
+          padding: 5px 10px;
+          gap: 10px;
+        }
+        .nav-item {
+          width: calc(100% / 2);
+          height: 100%;
+
+          font-family: "Courier New", Courier, monospace;
+          font-weight: 600;
+          border-radius: 8px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          opacity: 0.5;
+          transition: all 0.2s ease-in-out;
+        }
+
+        .nav-active {
+          color: rgb(241, 241, 241);
+          background-color: rgb(8, 138, 4);
+          font-weight: bold;
+          opacity: 1;
+          cursor: pointer;
+          border: solid 2px rgb(236, 236, 236);
+        }
+
+        .nav-item:hover {
+          background-color: rgb(8, 138, 4, 0.3);
+        }
+      </style>
+
+      <nav>
+        <div class="nav-item nav-active">Pré-inscription</div>
+        <div class="nav-item">⚙ Autres</div>
+      </nav>
+    </main>
+  </body>
+</html>

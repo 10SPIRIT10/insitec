@@ -1,0 +1,81 @@
+/* ═══ HERO ═══ */
+.hero {
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+  background: var(--navy);
+  display: flex;
+  align-items: flex-end;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("../images/vue.jpg");
+  background-size: cover;
+  background-position: center 35%;
+  opacity: 0.28;
+}
+.hero-shape {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(to top, var(--navy) 0%, transparent 100%);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 60px 52px;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.hero-left {
+  max-width: 620px;
+}
+.hero-left h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.hero-left p {
+  color: rgba(139, 138, 138, 0.72);
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 480px;
+}
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-self: flex-end;
+}
+.hero-badge {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  border-radius: 10px;
+  padding: 14px 20px;
+  text-align: center;
+  min-width: 140px;
+}
+.hero-badge-val {
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1;
+}
+.hero-badge-lbl {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  margin-top: 4px;
+}

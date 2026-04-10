@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styleContact.css" />
+    <title>INSITEC — Institut de l'innovation et de technologie</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- modal menu -->
+    <!-- ══════════════════════════════════════
+       VARIANTE 3
+  ══════════════════════════════════════ -->
+    <div class="v3-menu" id="v3-menu">
+      <!-- Profils -->
+      <div class="v3-profil-col">
+        <div class="v3-col-header">
+          <div class="v3-col-eyebrow">Votre situation</div>
+          <div class="v3-col-title">Quel est votre profil ?</div>
+        </div>
+
+        <div
+          class="v3-profile-item active"
+          onclick="v3Switch(this, 'premiere')"
+        >
+          <div class="v3-pi-top">
+            <span class="v3-pi-emoji">🎓</span>
+            <span class="v3-pi-name">Ma première université</span>
+          </div>
+          <div class="v3-pi-desc">
+            Je sors du lycée avec mon BAC et intègre l'INSITEC pour la première
+            fois.
+          </div>
+          <span class="v3-pi-tag">BAC requis</span>
+        </div>
+
+        <div class="v3-profile-item" onclick="v3Switch(this, 'ailleurs')">
+          <div class="v3-pi-top">
+            <span class="v3-pi-emoji">🔁</span>
+            <span class="v3-pi-name">Je viens d'ailleurs</span>
+          </div>
+          <div class="v3-pi-desc">
+            J'ai déjà un parcours académique et je souhaite continuer ou me
+            réorienter.
+          </div>
+          <span class="v3-pi-tag">Validation d'acquis</span>
+        </div>
+
+        <div class="v3-profile-item" onclick="v3Switch(this, 'etranger')">
+          <div class="v3-pi-top">
+            <span class="v3-pi-emoji">✈️</span>
+            <span class="v3-pi-name">Étudiant étranger</span>
+          </div>
+          <div class="v3-pi-desc">
+            Je réside hors du Congo. Je cherche une formation de qualité en
+            Afrique.
+          </div>
+          <span class="v3-pi-tag">Visa étudiant</span>
+        </div>
+
+        <div class="v3-col-footer">
+          <p>
+            Besoin d'aide pour choisir ? Nos conseillers répondent du lundi au
+            vendredi, 8h–17h.
+          </p>
+          <button class="btn-sm-forest">Nous contacter →</button>
+        </div>
+      </div>
+
+      <!-- Parcours -->
+      <div class="v3-parcours-col">
+        <div class="v3-parcours-header">
+          <div class="v3-ph-left">
+            <div class="v3-col-eyebrow">Niveaux disponibles</div>
+            <div class="v3-col-title" id="v3LevelTitle">
+              Choisissez votre niveau d'entrée
+            </div>
+          </div>
+          <div class="v3-profile-indicator">
+            <div class="v3-pi-dot"></div>
+            <div class="v3-pi-label" id="v3ProfileLabel">
+              Ma première université
+            </div>
+          </div>
+        </div>
+
+        <div class="v3-levels-grid">
+          <!-- BTS -->
+          <div class="v3-level-col">
+            <div class="v3-level-header">
+              <div class="v3-level-abbr">BTS <small>recommandé</small></div>
+              <div class="v3-level-fullname">
+                Brevet de Technicien Supérieur
+              </div>
+              <div class="v3-level-duration">2 ans · Diplôme d'État</div>
+            </div>
+            <div class="v3-level-body">
+              <div class="v3-filieres-title">Filières disponibles</div>
+              <div class="v3-filieres">
+                <div class="v3-filiere">
+                  <span class="v3-filiere-dot"></span>Génie Civil<span
+                    class="v3-filiere-arrow"
+                    >›</span
+                  >
+                </div>
+                <div class="v3-filiere">
+                  <span class="v3-filiere-dot"></span>Génie Informatique<span
+                    class="v3-filiere-arrow"
+                    >›</span
+                  >
+                </div>
+                <div class="v3-filiere">
+                  <span class="v3-filiere-dot"></span>Génie Électrique<span
+                    class="v3-filiere-arrow"
+                    >›</span
+                  >
+                </div>
+                <div class="v3-filiere">
+                  <span class="v3-filiere-dot"></span>Génie Mécanique<span
+                    class="v3-filiere-arrow"
+                    >›</span
+                  >
+                </div>
+                <div class="v3-filiere">
+                  <span class="v3-filiere-dot"></span>Réseaux & Télécoms<span
+                    class="v3-filiere-arrow"
+                    >›</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="v3-level-footer">
+              <div class="v3-level-cta">
+                Voir les BTS
+                <div class="v3-level-cta-arrow">›</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Licence -->
+          <div class="v3-level-col">
+            <div class="v3-level-header">
+              <div class="v3-level-abbr">Licence</div>
+              <div class="v3-level-fullname">Licence Professionnelle</div>
+              <div class="v3-level-duration">1 an après BTS</div>
+            </div>
+            <div class="v3-level-body">
+              <div class="v3-filieres-title">Spécialités</div>
+              <div class="v3-filieres">
+                <div class="v3-filiere">
+                  <span class="v3-filiere-dot"></span>Génie Informatique<span
+                    class="v3-filiere-arrow"
+                    >›</span
+                  >
+                </div>
+                <div class="v3-filiere">
+                  <span class="v3-filiere-dot"></span>Génie Électrique<span
+                    class="v3-filiere-arrow"
+                    >›</span
+                  >
+                </div>
+                <div
+                  class="v3-filiere"
+                  style="opacity: 0.4; pointer-events: none"
+                >
+                  <span
+                    class="v3-filiere-dot"
+                    style="background: var(--border)"
+                  ></span
+                  ><em style="font-size: 11px">+ bientôt d'autres</em>
+                </div>
+              </div>
+              <div
+                style="
+                  margin-top: 14px;
+                  font-size: 11.5px;
+                  color: var(--muted);
+                  line-height: 1.6;
+                "
+              >
+                🌍 Possibilité de bourse internationale à l'ESP de Sfax,
+                Tunisie.
+              </div>
+            </div>
+            <div class="v3-level-footer">
+              <div class="v3-level-cta">
+                Voir les Licences
+                <div class="v3-level-cta-arrow">›</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Master -->
+          <div class="v3-level-col" style="opacity: 0.7">
+            <div class="v3-level-header">
+              <div class="v3-level-abbr">
+                Master
+                <small
+                  style="
+                    background: rgba(184, 136, 42, 0.1);
+                    color: var(--gold);
+                    border-radius: 3px;
+                    padding: 2px 6px;
+                    font-size: 10px;
+                  "
+                  >Bientôt</small
+                >
+              </div>
+              <div class="v3-level-fullname">Master Spécialisé</div>
+              <div class="v3-level-duration">2 ans · En développement</div>
+            </div>
+            <div class="v3-level-body">
+              <div class="v3-filieres-title">En préparation</div>
+              <div
+                style="font-size: 12.5px; color: var(--muted); line-height: 1.7"
+              >
+                Programme en cours de développement avec nos partenaires
+                internationaux. Inscrivez-vous pour être informé en priorité.
+              </div>
+              <button class="btn-sm-forest" style="margin-top: 16px">
+                M'alerter →
+              </button>
+            </div>
+            <div class="v3-level-footer">
+              <div class="v3-level-cta" style="color: var(--muted)">
+                En préparation
+                <div class="v3-level-cta-arrow" style="opacity: 0.4">›</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="v3-bottom-bar">
+          <div class="v3-bottom-info">
+            📅 Prochaine rentrée : <strong>Octobre 2024</strong> · Dossiers
+            jusqu'au <strong>30 septembre</strong>
+          </div>
+          <div class="v3-bottom-actions">
+            <button class="btn-ghost-sm">📋 Guide d'admission</button>
+            <button class="btn-gold-sm">Candidater maintenant →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="./" class="nav-logo">
+        <div class="logo"><img src="./11111.png" alt="" /></div>
+        <div class="text-logo">
+          <h3>INSITEC</h3>
+          <p>Institut Supérieur de<br />l'Innovation & Technologie</p>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li class="nav-li" onclick="activeLink(this)">
+          <a href="./">Acceuil</a>
+        </li>
+        <li class="nav-li" onclick="activeLink(this)">
+          <a href="./index.html#Academics">Academics</a>
+        </li>
+        <!-- (photo, event, projet d'avenir) -->
+        <li class="nav-li" onclick="activeLink(this)">
+          <a href="#" id="btnAdm">Admissions ▾</a>
+        </li>
+        <li class="nav-li" onclick="activeLink(this)">
+          <a href="./about-insitec.html">À Propos</a>
+        </li>
+        <li class="nav-li" onclick="activeLink(this)">
+          <a href="./campus-life.html">Vie du Campus ▾ </a>
+        </li>
+        <!-- (activité, communauté,etc) -->
+        <li class="nav-li active-l" onclick="activeLink(this)">
+          <a href="#">Contact</a>
+        </li>
+      </ul>
+      <div class="nav-right">
+        <div class="nav-search">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+          <input type="text" placeholder="Rechercher…" />
+        </div>
+        <a href="./pages/preinscription.html"
+          ><button class="btn-apply">
+            Candidater
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg></button
+        ></a>
+      </div>
+    </nav>
+
+    <!-- ═══════════ HERO ═══════════ -->
+    <div class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-accent"></div>
+      <div class="hero-body">
+        <div class="hero-text">
+          <h1>Prenons <span>Contact</span></h1>
+          <p>
+            Notre équipe est à votre disposition pour répondre à toutes vos
+            questions — admissions, programmes, recherche ou vie sur le campus.
+          </p>
+        </div>
+        <div class="hero-breadcrumb">
+          <a href="#">Accueil</a>
+          <span class="sep">›</span>
+          <span>Contact</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ INFO STRIP ═══════════ -->
+    <div class="info-strip">
+      <div class="info-item">
+        <div class="info-icon-wrap">📍</div>
+        <div>
+          <div class="info-label">Adresse</div>
+          <div class="info-value">
+            123 Avenue de l'Université<br />75005 Paris, France
+          </div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon-wrap">📞</div>
+        <div>
+          <div class="info-label">Téléphone</div>
+          <div class="info-value">+33 1 44 27 00 00</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon-wrap">✉️</div>
+        <div>
+          <div class="info-label">Email général</div>
+          <div class="info-value">contact@universite.fr</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon-wrap">🕘</div>
+        <div>
+          <div class="info-label">Horaires d'accueil</div>
+          <div class="info-value">Lun–Ven : 9h–17h</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ FORM + SIDEBAR ═══════════ -->
+    <div class="contact-layout">
+      <!-- FORM -->
+      <div class="form-panel">
+        <h2>Envoyez-nous un Message</h2>
+        <p class="form-sub">
+          Choisissez le sujet qui vous concerne et complétez le formulaire. Nous
+          vous répondons sous 48h ouvrées.
+        </p>
+
+        <div class="topic-pills">
+          <div class="topic-pill active" onclick="selectTopic(this)">
+            Admissions
+          </div>
+          <div class="topic-pill" onclick="selectTopic(this)">Programmes</div>
+          <div class="topic-pill" onclick="selectTopic(this)">
+            Bourses & Aides
+          </div>
+          <div class="topic-pill" onclick="selectTopic(this)">
+            Vie sur le Campus
+          </div>
+          <div class="topic-pill" onclick="selectTopic(this)">Recherche</div>
+          <div class="topic-pill" onclick="selectTopic(this)">Autre</div>
+        </div>
+
+        <form id="contactForm" onsubmit="submitForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prenom">Prénom *</label>
+              <input id="prenom" type="text" placeholder="Jean" required />
+            </div>
+            <div class="form-group">
+              <label for="nom">Nom *</label>
+              <input id="nom" type="text" placeholder="Dupont" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Adresse e-mail *</label>
+              <input
+                id="email"
+                type="email"
+                placeholder="jean.dupont@email.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="tel">Téléphone</label>
+              <input id="tel" type="tel" placeholder="+33 6 00 00 00 00" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="statut">Vous êtes *</label>
+            <div class="select-wrap">
+              <select id="statut" required>
+                <option value="" disabled selected>
+                  Sélectionnez votre profil…
+                </option>
+                <option>Étudiant(e) potentiel(le)</option>
+                <option>Étudiant(e) actuel(le)</option>
+                <option>Parent ou tuteur</option>
+                <option>Chercheur / Enseignant</option>
+                <option>Partenaire institutionnel</option>
+                <option>Autre</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Votre message *</label>
+            <textarea
+              id="message"
+              placeholder="Décrivez votre demande en détail…"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-check">
+            <input type="checkbox" id="rgpd" required />
+            <label for="rgpd"
+              >J'accepte que mes données soient traitées conformément à la
+              <a href="#">politique de confidentialité</a> de
+              l'université.</label
+            >
+          </div>
+
+          <button type="submit" class="btn-send">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+            Envoyer le message
+          </button>
+        </form>
+
+        <div class="form-success" id="formSuccess">
+          <div class="success-icon">✓</div>
+          <h3>Message envoyé !</h3>
+          <p>
+            Merci de nous avoir contactés. Notre équipe vous répondra dans un
+            délai de 48h ouvrées.
+          </p>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="sidebar-panel">
+        <!-- Departments -->
+        <div>
+          <div class="sidebar-section-title">Contacts par service</div>
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <div class="dept-card">
+              <div class="dept-icon">🎓</div>
+              <div>
+                <div class="dept-name">Bureau des Admissions</div>
+                <div class="dept-email">admissions@universite.fr</div>
+                <div class="dept-phone">+33 1 44 27 01 00</div>
+              </div>
+            </div>
+            <div class="dept-card">
+              <div class="dept-icon">🔬</div>
+              <div>
+                <div class="dept-name">Direction de la Recherche</div>
+                <div class="dept-email">recherche@universite.fr</div>
+                <div class="dept-phone">+33 1 44 27 02 00</div>
+              </div>
+            </div>
+            <div class="dept-card">
+              <div class="dept-icon">💰</div>
+              <div>
+                <div class="dept-name">Bourses & Aide Financière</div>
+                <div class="dept-email">bourses@universite.fr</div>
+                <div class="dept-phone">+33 1 44 27 03 00</div>
+              </div>
+            </div>
+            <div class="dept-card">
+              <div class="dept-icon">🏠</div>
+              <div>
+                <div class="dept-name">Vie Étudiante</div>
+                <div class="dept-email">campus@universite.fr</div>
+                <div class="dept-phone">+33 1 44 27 04 00</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hours -->
+        <div>
+          <div class="sidebar-section-title">Horaires d'ouverture</div>
+          <div class="hours-box">
+            <div class="hours-row">
+              <span class="hours-day">Lundi – Jeudi</span>
+              <span class="hours-time">9h00 – 17h30</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Vendredi</span>
+              <span class="hours-time">9h00 – 16h00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Samedi</span>
+              <span class="hours-time">10h00 – 13h00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Dimanche</span>
+              <span class="hours-closed">Fermé</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div>
+          <div class="sidebar-section-title">Notre Campus</div>
+          <div class="map-preview">
+            <img src="../images/IMG-20230322-WA0011.jpg" alt="Campus Map" />
+            <div class="map-pin"><span>📍</span></div>
+            <div class="map-overlay-btn">Voir sur la carte →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ FAQ ═══════════ -->
+    <section class="faq-section">
+      <h2>Questions Fréquentes</h2>
+      <p class="faq-sub">
+        Les réponses aux questions les plus courantes de nos futurs étudiants.
+      </p>
+      <div class="faq-grid">
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">
+            <span>Quels sont les délais de réponse après ma candidature ?</span>
+            <div class="faq-chevron">▾</div>
+          </div>
+          <div class="faq-a">
+            <p>
+              Les décisions d'admission sont communiquées dans un délai de 4 à 6
+              semaines suivant la réception de votre dossier complet. Vous
+              recevrez une notification par email et via votre portail candidat.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">
+            <span>Comment puis-je suivre l'état de mon dossier ?</span>
+            <div class="faq-chevron">▾</div>
+          </div>
+          <div class="faq-a">
+            <p>
+              Connectez-vous à votre espace candidat via le portail en ligne.
+              Vous y trouverez l'état de chaque pièce soumise et les éventuelles
+              demandes complémentaires de notre équipe.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">
+            <span>Propose-t-on des visites guidées du campus ?</span>
+            <div class="faq-chevron">▾</div>
+          </div>
+          <div class="faq-a">
+            <p>
+              Oui ! Des journées portes ouvertes sont organisées chaque mois
+              d'octobre à mars. Des visites individuelles peuvent également être
+              planifiées sur rendez-vous du lundi au vendredi.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">
+            <span>Quelles aides financières sont disponibles ?</span>
+            <div class="faq-chevron">▾</div>
+          </div>
+          <div class="faq-a">
+            <p>
+              Nous proposons des bourses d'excellence, des aides sur critères
+              sociaux et des prêts étudiants à taux préférentiel. Plus de 40
+              millions d'euros sont distribués chaque année. Contactez notre
+              service dédié pour une simulation personnalisée.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">
+            <span>Les cours sont-ils disponibles en anglais ?</span>
+            <div class="faq-chevron">▾</div>
+          </div>
+          <div class="faq-a">
+            <p>
+              Oui, plus de 40 programmes sont entièrement dispensés en anglais,
+              notamment au niveau master. Un test de niveau est requis pour les
+              formations anglophones. Des cours de français sont également
+              proposés aux étudiants internationaux.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">
+            <span>Comment accéder au campus en transports en commun ?</span>
+            <div class="faq-chevron">▾</div>
+          </div>
+          <div class="faq-a">
+            <p>
+              Le campus principal est accessible par les lignes de métro 7 et 10
+              (station Jussieu), le RER B (station Luxembourg) et plusieurs
+              lignes de bus. Un parking vélo sécurisé est disponible à l'entrée
+              principale.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ CTA BANNER ═══════════════════════════ -->
+    <div class="cta-banner">
+      <div>
+        <div class="fs">je reste abonnée</div>
+        <h2 class="st st-20"><em>Au courant</em> des moindres infos</h2>
+        <p>
+          Recevez les actualités, dates clés et offres de bourses directement
+          dans votre boîte mail.
+        </p>
+      </div>
+      <div class="cta-form">
+        <input
+          type="email"
+          class="cta-input"
+          placeholder="Votre adresse e-mail"
+        />
+        <button class="btn-subscribe">S'inscrire</button>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="f-logo">
+            <div class="f-logo-mark">
+              <img src="./11111.png" alt="" />
+            </div>
+            <div class="f-name">INSITEC</div>
+          </div>
+          <p>
+            Institut Supérieur de l'innovation et de Technologie. Former les
+            techniciens compétents dont l'Afrique a besoin.
+          </p>
+          <div class="footer-socials">
+            <div class="social-btn">f</div>
+            <div class="social-btn">in</div>
+            <div class="social-btn">𝕏</div>
+            <div class="social-btn">▶</div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Formations</h4>
+          <ul>
+            <li><a href="#">Génie Civil</a></li>
+            <li><a href="#">Génie Informatique</a></li>
+            <li><a href="#">Génie Électrique</a></li>
+            <li><a href="#">Génie Mécanique</a></li>
+            <li><a href="#">Réseaux & Télécoms</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Vie du Campus</h4>
+          <ul>
+            <li><a href="#">Activités étudiantes</a></li>
+            <li><a href="#">Bibliothèque</a></li>
+            <li><a href="#">Sport & Culture</a></li>
+            <li><a href="#">Logement</a></li>
+            <li><a href="#">Associations</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="#">Brazzaville, Congo</a></li>
+            <li><a href="tel:+242060000000">+242 06 000 0000</a></li>
+            <li><a href="mailto:contact@insitec.cg">contact@insitec.cg</a></li>
+            <li><a href="#">Plan du campus</a></li>
+            <li><a href="#">Admissions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span
+          >© 2024 <span class="footer-gold">INSITEC</span> · Tous droits
+          réservés</span
+        >
+        <div class="footer-bottom-links">
+          <a href="#">Mentions légales</a>
+          <a href="#">Politique de confidentialité</a>
+          <a href="#">Accessibilité</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./js/hero.js"></script>
+    <script>
+      // ════════════════════ Variante 3 : switch profil ════════════════════
+      const v3Labels = {
+        premiere: "Ma première université",
+        ailleurs: "Je viens d'ailleurs",
+        etranger: "Étudiant étranger",
+      };
+      function v3Switch(item, key) {
+        document
+          .querySelectorAll(".v3-profile-item")
+          .forEach((i) => i.classList.remove("active"));
+        item.classList.add("active");
+        document.getElementById("v3ProfileLabel").textContent = v3Labels[key];
+      }
+
+      // ════════════════════ change active to link ════════════════════
+
+      function activeLink(link) {
+        document
+          .querySelectorAll(".nav-li")
+          .forEach((i) => i.classList.remove("active"));
+        link.classList.add("active");
+      }
+
+      // ════════════════════ Variante 3 : switch profil ════════════════════
+
+      const body = document.querySelector("body");
+      const modalMenu = document.getElementById("v3-menu");
+      const navzone = document.querySelector("nav");
+
+      navzone.addEventListener("click", (event) => {
+        if (event.target.id === "btnAdm") {
+          body.classList.toggle("body-over");
+          modalMenu.classList.toggle("v3-show");
+        } else {
+          body.classList.remove("body-over");
+          modalMenu.classList.remove("v3-show");
+        }
+      });
+
+      // ════════════════════ // Topic pills ════════════════════
+      
+      function selectTopic(el) {
+        document
+          .querySelectorAll(".topic-pill")
+          .forEach((p) => p.classList.remove("active"));
+        el.classList.add("active");
+      }
+
+      // FAQ accordion
+      function toggleFaq(el) {
+        const isOpen = el.classList.contains("open");
+        document
+          .querySelectorAll(".faq-item")
+          .forEach((i) => i.classList.remove("open"));
+        if (!isOpen) el.classList.add("open");
+      }
+
+      // Form submit
+      function submitForm(e) {
+        e.preventDefault();
+        document.getElementById("contactForm").style.display = "none";
+        const success = document.getElementById("formSuccess");
+        success.style.display = "flex";
+        success.style.animation = "fadeUp .5s ease both";
+      }
+    </script>
+  </body>
+</html>

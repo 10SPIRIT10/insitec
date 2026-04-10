@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sections Futur — INSITEC</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green:   #1a5c2a;
+  --green-m: #2d8a4e;
+  --green-l: #4cb86e;
+  --green-xl:#a8e6ba;
+  --dark:    #0a1a0f;
+  --gold:    #c8922a;
+  --gold-l:  #e8b84b;
+  --white:   #ffffff;
+  --cream:   #faf8f3;
+  --light:   #f4f7f5;
+  --text:    #0f1117;
+  --muted:   #6b7280;
+  --border:  #e2e8f0;
+}
+body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text); background: #e8e8e8; }
+img  { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.divider-label {
+  background: #111; color: #888;
+  font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+  padding: 14px 40px; display: flex; align-items: center; gap: 16px;
+}
+.divider-label b { color: var(--gold-l); font-size: 13px; }
+
+
+/* ════════════════════════════════════════════════════
+   VERSION 1 — Phrase principale, split propre, fond blanc
+   "Une formation bien pensée pour une meilleure insertion"
+════════════════════════════════════════════════════ */
+.v1 {
+  display: grid; grid-template-columns: 1fr 1fr;
+  background: var(--white);
+  min-height: 580px;
+}
+.v1-img {
+  position: relative; overflow: hidden;
+}
+.v1-img img { transition: transform .7s ease; }
+.v1:hover .v1-img img { transform: scale(1.04); }
+
+/* Bande verte décorative verticale */
+.v1-accent {
+  position: absolute; top: 0; right: 0; width: 5px; height: 100%;
+  background: linear-gradient(to bottom, var(--green-l), var(--green), var(--gold));
+}
+/* Badge métier sur image */
+.v1-badge {
+  position: absolute; bottom: 36px; left: 36px;
+  background: var(--dark); border-radius: 12px;
+  padding: 18px 22px; display: flex; flex-direction: column; gap: 6px;
+}
+.v1-badge-row { display: flex; align-items: center; gap: 10px; }
+.v1-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green-l); }
+.v1-badge-txt { font-size: 12px; color: rgba(255,255,255,.75); font-weight: 500; }
+.v1-badge-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 700; color: var(--white);
+  padding-left: 18px; margin-top: 2px;
+}
+
+.v1-text {
+  padding: 72px 64px;
+  display: flex; flex-direction: column; justify-content: center;
+  border-left: 1px solid var(--border);
+}
+.v1-eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--green);
+  display: flex; align-items: center; gap: 10px; margin-bottom: 18px;
+}
+.v1-eyebrow::before { content: ''; width: 32px; height: 2px; background: var(--green); border-radius: 2px; }
+
+/* Phrase principale typographiée */
+.v1-headline {
+  margin-bottom: 28px;
+}
+.v1-headline .line-small {
+  display: block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px; font-weight: 600; color: var(--muted);
+  margin-bottom: 8px; letter-spacing: .01em;
+}
+.v1-headline h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px; font-weight: 700; line-height: 1.2; color: var(--text);
+}
+.v1-headline h2 em { font-style: italic; color: var(--green); }
+.v1-headline h2 strong {
+  font-style: normal; font-weight: 700;
+  background: linear-gradient(135deg, var(--green) 0%, var(--green-l) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.v1-desc { font-size: 14.5px; color: var(--muted); line-height: 1.80; margin-bottom: 32px; }
+
+/* Métiers chips */
+.v1-metiers { margin-bottom: 32px; }
+.v1-metiers-label { font-size: 11px; font-weight: 700; letter-spacing: .10em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.v1-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.v1-chip {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--light); border: 1.5px solid var(--border);
+  border-radius: 6px; padding: 7px 13px;
+  font-size: 12.5px; font-weight: 600; color: var(--text);
+  transition: border-color .18s, background .18s;
+}
+.v1-chip:hover { border-color: var(--green-l); background: #e8f5ec; color: var(--green); }
+
+.v1-cta { display: flex; align-items: center; gap: 16px; }
+.btn-v1 {
+  background: var(--green); color: var(--white);
+  border: none; border-radius: 8px; padding: 13px 28px;
+  font-size: 14px; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer; transition: background .2s, transform .15s;
+  display: flex; align-items: center; gap: 8px;
+}
+.btn-v1:hover { background: #154d22; transform: translateY(-2px); }
+.btn-v1 svg { width:15px; height:15px; }
+.v1-link { font-size: 13.5px; font-weight: 600; color: var(--green); cursor: pointer; }
+.v1-link:hover { text-decoration: underline; }
+
+
+/* ════════════════════════════════════════════════════
+   VERSION 2 — Sombre dramatique, phrase sur 3 lignes mise en scène
+════════════════════════════════════════════════════ */
+.v2 {
+  background: var(--dark);
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 500px 1fr;
+  min-height: 580px;
+}
+.v2::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+/* Diagonal accent */
+.v2-diag {
+  position: absolute; top: 0; bottom: 0; left: 460px;
+  width: 80px;
+  background: linear-gradient(to right, var(--dark) 0%, transparent 100%);
+  z-index: 3; pointer-events: none;
+}
+
+.v2-text {
+  padding: 72px 56px;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; z-index: 2;
+}
+.v2-tag {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(45,138,78,.14); border: 1px solid rgba(45,138,78,.28);
+  border-radius: 4px; padding: 5px 12px; margin-bottom: 28px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--green-l);
+  align-self: flex-start;
+}
+/* Phrase découpée en trois lignes typographiques */
+.v2-phrase { margin-bottom: 32px; }
+.v2-phrase .p-une {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px; font-style: italic; color: rgba(255,255,255,.45);
+  display: block; margin-bottom: 4px;
+}
+.v2-phrase .p-formation {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px; font-weight: 700; color: var(--white);
+  line-height: 1.05; display: block; margin-bottom: 6px;
+}
+.v2-phrase .p-bien-pensee {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px; font-weight: 700; font-style: italic; color: var(--green-l);
+  line-height: 1.05; display: block; margin-bottom: 12px;
+}
+.v2-phrase .p-pour {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px; font-weight: 500; color: rgba(255,255,255,.45);
+  display: block; margin-bottom: 4px;
+}
+.v2-phrase .p-insertion {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 700; color: var(--gold-l);
+  display: block;
+}
+.v2-phrase .p-metiers {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 700; color: var(--gold-l);
+  display: block;
+}
+
+.v2-desc { font-size: 14px; color: rgba(255,255,255,.55); line-height: 1.80; margin-bottom: 32px; max-width: 360px; }
+.v2-btns { display: flex; gap: 12px; }
+.btn-v2-solid {
+  background: var(--green); color: var(--white);
+  border: none; border-radius: 7px; padding: 12px 24px;
+  font-size: 13.5px; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; cursor: pointer;
+  transition: background .2s;
+}
+.btn-v2-solid:hover { background: #154d22; }
+.btn-v2-ghost {
+  background: transparent; color: rgba(255,255,255,.65);
+  border: 1.5px solid rgba(255,255,255,.22); border-radius: 7px; padding: 12px 22px;
+  font-size: 13.5px; font-weight: 600; font-family: 'Plus Jakarta Sans', sans-serif; cursor: pointer;
+  transition: border-color .2s;
+}
+.btn-v2-ghost:hover { border-color: rgba(255,255,255,.55); }
+
+.v2-img {
+  position: relative; overflow: hidden;
+}
+.v2-img img { filter: brightness(.6) saturate(.8); }
+.v2-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to left, transparent 50%, var(--dark) 100%);
+}
+/* Floating stats */
+.v2-stats {
+  position: absolute; bottom: 36px; right: 36px; z-index: 2;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.v2-stat {
+  background: rgba(255,255,255,.10);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 10px; padding: 12px 18px;
+  text-align: right;
+}
+.v2-stat-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 700; color: var(--white); line-height: 1;
+}
+.v2-stat-lbl { font-size: 10.5px; color: rgba(255,255,255,.50); margin-top: 2px; }
+
+
+/* ════════════════════════════════════════════════════
+   VERSION 3 — Fond crème élégant, grande image à droite
+   Phrase déclinée autour du mot "corps de métier"
+════════════════════════════════════════════════════ */
+.v3 {
+  background: var(--cream);
+  display: grid; grid-template-columns: 1fr 520px;
+  gap: 0; min-height: 600px; align-items: stretch;
+}
+.v3-text {
+  padding: 80px 64px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.v3-eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 22px;
+}
+/* Phrase en deux registres typographiques */
+.v3-title { margin-bottom: 30px; }
+.v3-title .t-regular {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px; font-weight: 400; color: var(--muted);
+  display: block; margin-bottom: 6px;
+}
+.v3-title .t-big {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px; font-weight: 700; color: var(--text);
+  line-height: 1.12; display: block; margin-bottom: 6px;
+}
+.v3-title .t-italic {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px; font-weight: 700; font-style: italic;
+  color: var(--green); line-height: 1.12; display: block;
+  margin-bottom: 10px;
+}
+.v3-title .t-small {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px; font-weight: 600; color: var(--muted);
+  display: block;
+}
+.v3-quote {
+  border-left: 4px solid var(--green);
+  padding: 12px 20px; margin-bottom: 32px;
+  background: rgba(26,92,42,.05); border-radius: 0 8px 8px 0;
+}
+.v3-quote p {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; font-style: italic; color: var(--text);
+  line-height: 1.65;
+}
+.v3-quote cite { font-size: 12px; color: var(--muted); margin-top: 6px; display: block; font-style: normal; }
+
+/* Corps de métier grid */
+.v3-corps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 36px; }
+.v3-metier {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; border-radius: 8px;
+  border: 1.5px solid var(--border); background: var(--white);
+  transition: border-color .18s, transform .18s;
+}
+.v3-metier:hover { border-color: var(--green-l); transform: translateX(4px); }
+.v3-metier-icon { font-size: 20px; flex-shrink: 0; }
+.v3-metier-name { font-size: 13px; font-weight: 700; }
+.v3-metier-field { font-size: 11.5px; color: var(--muted); }
+
+.btn-v3 {
+  display: inline-flex; align-items: center; gap: 9px;
+  background: var(--dark); color: var(--white);
+  border: none; border-radius: 8px; padding: 14px 30px;
+  font-size: 14px; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer; transition: background .2s, transform .15s; align-self: flex-start;
+}
+.btn-v3:hover { background: var(--green); transform: translateY(-2px); }
+
+.v3-img {
+  position: relative; overflow: hidden;
+}
+.v3-img img { transition: transform .6s ease; }
+.v3:hover .v3-img img { transform: scale(1.04); }
+/* Overlay et caption */
+.v3-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,26,15,.75) 0%, transparent 50%);
+}
+.v3-img-bottom {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 28px 28px;
+}
+.v3-img-stat-row { display: flex; gap: 20px; }
+.v3-img-stat {
+  flex: 1; background: rgba(255,255,255,.12);
+  backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.18);
+  border-radius: 10px; padding: 14px 16px; text-align: center;
+}
+.vis-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 700; color: var(--white);
+}
+.vis-lbl { font-size: 10.5px; color: rgba(255,255,255,.55); margin-top: 2px; }
+
+
+/* ════════════════════════════════════════════════════
+   VERSION 4 — Plein fond image, phrase en grand
+   Style: cinématique, oversized typography
+════════════════════════════════════════════════════ */
+.v4 {
+  position: relative; min-height: 620px;
+  display: flex; align-items: center;
+  overflow: hidden;
+}
+.v4-bg { position: absolute; inset: 0; }
+.v4-bg img { filter: brightness(.38) saturate(.7); }
+.v4-gradient {
+  position: absolute; inset: 0;
+  background: linear-gradient(105deg, rgba(10,26,15,.96) 0%, rgba(10,26,15,.65) 45%, rgba(10,26,15,.20) 100%);
+}
+.v4-inner {
+  position: relative; z-index: 2;
+  padding: 80px 72px;
+  display: grid; grid-template-columns: 1fr 340px;
+  gap: 64px; align-items: center; width: 100%;
+}
+/* Grande phrase oversized */
+.v4-text {}
+.v4-sub { font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--green-l); margin-bottom: 24px; }
+.v4-phrase { margin-bottom: 36px; }
+.v4-phrase .word-une {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-style: italic; color: rgba(255,255,255,.40);
+  display: block; margin-bottom: 0;
+}
+.v4-phrase .word-formation {
+  font-family: 'Playfair Display', serif;
+  font-size: 72px; font-weight: 700; color: var(--white);
+  line-height: .95; display: block; letter-spacing: -.02em;
+}
+.v4-phrase .word-bienpensee {
+  font-family: 'Playfair Display', serif;
+  font-size: 72px; font-weight: 700; font-style: italic; color: var(--green-l);
+  line-height: .95; display: block; letter-spacing: -.02em; margin-bottom: 16px;
+}
+.v4-phrase .word-pour {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px; font-weight: 500; color: rgba(255,255,255,.45);
+  display: block; margin-bottom: 4px;
+}
+.v4-phrase .word-insertion {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px; font-weight: 700; color: var(--gold-l);
+  display: block; line-height: 1.15;
+}
+.v4-desc {
+  font-size: 15px; color: rgba(255,255,255,.60);
+  line-height: 1.78; max-width: 500px; margin-bottom: 36px;
+}
+.v4-btns { display: flex; gap: 12px; }
+.btn-v4a {
+  background: var(--green); color: var(--white);
+  border: none; border-radius: 8px; padding: 14px 28px;
+  font-size: 14px; font-weight: 800; font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer; transition: background .2s;
+}
+.btn-v4a:hover { background: #154d22; }
+.btn-v4b {
+  background: transparent; color: rgba(255,255,255,.75);
+  border: 1.5px solid rgba(255,255,255,.28); border-radius: 8px; padding: 14px 24px;
+  font-size: 14px; font-weight: 600; font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer; transition: border-color .2s;
+}
+.btn-v4b:hover { border-color: rgba(255,255,255,.65); }
+
+/* Right cards stack */
+.v4-cards { display: flex; flex-direction: column; gap: 12px; }
+.v4-card {
+  background: rgba(255,255,255,.09);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 12px; padding: 18px 20px;
+  display: flex; align-items: center; gap: 14px;
+  transition: background .2s;
+}
+.v4-card:hover { background: rgba(255,255,255,.14); }
+.v4-card-icon {
+  width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+  background: rgba(45,138,78,.25); border: 1px solid rgba(76,184,110,.30);
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.v4-card-title { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 3px; }
+.v4-card-sub { font-size: 12px; color: rgba(255,255,255,.50); }
+
+
+/* ════════════════════════════════════════════════════
+   VERSION 5 — Vert INSITEC plein + image en fenêtre découpée
+   Style: audacieux, graphique, identitaire fort
+════════════════════════════════════════════════════ */
+.v5 {
+  background: var(--green);
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 1fr 480px;
+  min-height: 580px; align-items: center;
+}
+/* Dot grid sur vert */
+.v5::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size: 24px 24px; pointer-events: none;
+}
+/* Grand numéro décoratif */
+.v5-deco-num {
+  position: absolute; left: -20px; top: -20px;
+  font-family: 'Playfair Display', serif;
+  font-size: 280px; font-weight: 700; color: rgba(255,255,255,.04);
+  line-height: 1; pointer-events: none; user-select: none;
+  letter-spacing: -.04em;
+}
+
+.v5-text {
+  padding: 72px 64px;
+  position: relative; z-index: 2;
+}
+.v5-eyebrow {
+  font-size: 10.5px; font-weight: 700; letter-spacing: .20em;
+  text-transform: uppercase; color: var(--green-xl);
+  margin-bottom: 24px; display: flex; align-items: center; gap: 10px;
+}
+.v5-eyebrow::before { content:''; width:28px; height:2px; background:var(--green-xl); border-radius:2px; }
+
+/* Phrase principale — structure 3 niveaux */
+.v5-headline { margin-bottom: 28px; }
+.v5-headline .h-small {
+  display: block; font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px; font-weight: 300; color: rgba(255,255,255,.55);
+  margin-bottom: 6px; letter-spacing: .02em;
+}
+.v5-headline .h-main {
+  display: block; font-family: 'Playfair Display', serif;
+  font-size: 44px; font-weight: 700; color: var(--white);
+  line-height: 1.10; margin-bottom: 6px;
+}
+.v5-headline .h-accent {
+  display: block; font-family: 'Playfair Display', serif;
+  font-size: 44px; font-weight: 700; font-style: italic;
+  color: var(--gold-l); line-height: 1.10; margin-bottom: 12px;
+}
+.v5-headline .h-sub {
+  display: block; font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px; font-weight: 600; color: rgba(255,255,255,.65);
+  border-top: 1px solid rgba(255,255,255,.18); padding-top: 12px; margin-top: 8px;
+}
+
+.v5-desc { font-size: 14.5px; color: rgba(255,255,255,.65); line-height: 1.78; margin-bottom: 32px; max-width: 440px; }
+
+/* Stats horizontaux */
+.v5-stats { display: flex; gap: 0; margin-bottom: 36px; }
+.v5-stat {
+  flex: 1; text-align: center; padding: 16px 20px;
+  border-right: 1px solid rgba(255,255,255,.15);
+}
+.v5-stat:first-child { padding-left: 0; }
+.v5-stat:last-child { border-right: none; }
+.v5-stat-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 700; color: var(--white); line-height: 1;
+}
+.v5-stat-val span { color: var(--gold-l); font-size: 18px; }
+.v5-stat-lbl { font-size: 11px; color: rgba(255,255,255,.45); margin-top: 4px; }
+
+.btn-v5 {
+  display: inline-flex; align-items: center; gap: 9px;
+  background: var(--white); color: var(--green);
+  border: none; border-radius: 8px; padding: 14px 30px;
+  font-size: 14px; font-weight: 800; font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer; transition: background .2s, transform .15s; align-self: flex-start;
+}
+.btn-v5:hover { background: #e8f5ec; transform: translateY(-2px); }
+
+/* Image fenêtée à droite */
+.v5-img {
+  position: relative; height: 100%; min-height: 580px; overflow: hidden;
+}
+.v5-img img { filter: brightness(.75) saturate(.8); transition: transform .6s; }
+.v5:hover .v5-img img { transform: scale(1.04); }
+/* Overlap gauche */
+.v5-img::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; bottom: 0; width: 60px; z-index: 2;
+  background: linear-gradient(to right, var(--green) 0%, transparent 100%);
+}
+/* Caption */
+.v5-img-cap {
+  position: absolute; bottom: 32px; left: 32px; right: 32px; z-index: 3;
+  background: rgba(10,26,15,.80); backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 16px 18px;
+}
+.v5-img-cap p {
+  font-size: 13px; color: rgba(255,255,255,.75); line-height: 1.5;
+  font-style: italic; font-family: 'Playfair Display', serif;
+}
+.v5-img-cap cite { font-size: 11px; color: var(--green-l); margin-top: 6px; display: block; font-style: normal; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- ══════════ VERSION 1 ══════════ -->
+<div class="divider-label">Version <b>01</b> — Split propre · Phrase principale + corps de métier · Fond blanc</div>
+<div class="v1">
+  <div class="v1-img">
+    <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=800&q=80" alt="Formation INSITEC">
+    <div class="v1-accent"></div>
+    <div class="v1-badge">
+      <div class="v1-badge-row">
+        <div class="v1-badge-dot"></div>
+        <span class="v1-badge-txt">Taux d'insertion professionnelle</span>
+      </div>
+      <div class="v1-badge-num">98%</div>
+    </div>
+  </div>
+
+  <div class="v1-text">
+    <div class="v1-eyebrow">Votre Avenir</div>
+    <div class="v1-headline">
+      <span class="line-small">Une formation bien pensée pour</span>
+      <h2>une meilleure insertion<br>dans les <em>corps de <strong>métier</strong></em></h2>
+    </div>
+    <p class="v1-desc">À l'INSITEC, chaque module, chaque atelier pratique et chaque partenariat entreprise est pensé pour une seule chose : vous rendre immédiatement opérationnel dans votre domaine professionnel.</p>
+    <div class="v1-metiers">
+      <div class="v1-metiers-label">Corps de métier ciblés</div>
+      <div class="v1-chips">
+        <div class="v1-chip">💻 Développeur Web</div>
+        <div class="v1-chip">🌐 Admin Réseaux</div>
+        <div class="v1-chip">⚡ Électrotechnicien</div>
+        <div class="v1-chip">🔆 Technicien Solaire</div>
+        <div class="v1-chip">🔧 Support Informatique</div>
+        <div class="v1-chip">🚀 Entrepreneur Tech</div>
+      </div>
+    </div>
+    <div class="v1-cta">
+      <button class="btn-v1">
+        Me préinscrire
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <span class="v1-link">Voir les formations →</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ VERSION 2 ══════════ -->
+<div class="divider-label">Version <b>02</b> — Dark dramatique · Phrase déconstruite en typographie étagée</div>
+<div class="v2">
+  <div class="v2-text">
+    <div class="v2-tag">✦ INSITEC · Yaoundé, Cameroun</div>
+    <div class="v2-phrase">
+      <span class="p-une">Une</span>
+      <span class="p-formation">formation</span>
+      <span class="p-bien-pensee">bien pensée</span>
+      <span class="p-pour">pour une meilleure insertion dans les</span>
+      <span class="p-insertion">corps de</span>
+      <span class="p-metiers">métier.</span>
+    </div>
+    <p class="v2-desc">Depuis 2020, l'INSITEC forme des techniciens supérieurs prêts à intégrer les entreprises camerounaises et internationales. Chaque formation est conçue avec et pour les employeurs.</p>
+    <div class="v2-btns">
+      <button class="btn-v2-solid">Candidater →</button>
+      <button class="btn-v2-ghost">Nos programmes</button>
+    </div>
+  </div>
+
+  <div class="v2-img">
+    <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=800&q=80" alt="Campus INSITEC">
+    <div class="v2-img-overlay"></div>
+    <div class="v2-diag"></div>
+    <div class="v2-stats">
+      <div class="v2-stat">
+        <div class="v2-stat-val">100%</div>
+        <div class="v2-stat-lbl">Stage garanti</div>
+      </div>
+      <div class="v2-stat">
+        <div class="v2-stat-val">2020</div>
+        <div class="v2-stat-lbl">Fondé par le MINESUP</div>
+      </div>
+      <div class="v2-stat">
+        <div class="v2-stat-val">Sfax · TN</div>
+        <div class="v2-stat-lbl">Partenaire international</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ VERSION 3 ══════════ -->
+<div class="divider-label">Version <b>03</b> — Crème élégant · Citation + grille de corps de métier · Image à droite</div>
+<div class="v3">
+  <div class="v3-text">
+    <div class="v3-eyebrow">Notre Philosophie de Formation</div>
+    <div class="v3-title">
+      <span class="t-regular">Une formation</span>
+      <span class="t-big">bien pensée</span>
+      <span class="t-italic">pour vous.</span>
+      <span class="t-small">Une meilleure insertion dans les corps de métier.</span>
+    </div>
+    <div class="v3-quote">
+      <p>«&nbsp;Nous ne formons pas des diplômés, nous formons des professionnels. Chaque heure de cours a été pensée avec un seul objectif&nbsp;: vous placer durablement dans le corps de métier de votre choix.&nbsp;»</p>
+      <cite>— La Direction de l'INSITEC</cite>
+    </div>
+    <div class="v3-corps">
+      <div class="v3-metier">
+        <div class="v3-metier-icon">💻</div>
+        <div><div class="v3-metier-name">Développeur Web</div><div class="v3-metier-field">Génie Informatique</div></div>
+      </div>
+      <div class="v3-metier">
+        <div class="v3-metier-icon">🌐</div>
+        <div><div class="v3-metier-name">Admin Réseaux</div><div class="v3-metier-field">Génie Informatique</div></div>
+      </div>
+      <div class="v3-metier">
+        <div class="v3-metier-icon">⚡</div>
+        <div><div class="v3-metier-name">Électrotechnicien</div><div class="v3-metier-field">Génie Électrique</div></div>
+      </div>
+      <div class="v3-metier">
+        <div class="v3-metier-icon">🔆</div>
+        <div><div class="v3-metier-name">Tech. Photovoltaïque</div><div class="v3-metier-field">Génie Électrique</div></div>
+      </div>
+      <div class="v3-metier">
+        <div class="v3-metier-icon">🔧</div>
+        <div><div class="v3-metier-name">Support Informatique</div><div class="v3-metier-field">Génie Informatique</div></div>
+      </div>
+      <div class="v3-metier">
+        <div class="v3-metier-icon">🚀</div>
+        <div><div class="v3-metier-name">Entrepreneur Tech</div><div class="v3-metier-field">Toutes filières</div></div>
+      </div>
+    </div>
+    <button class="btn-v3">Découvrir nos formations →</button>
+  </div>
+
+  <div class="v3-img">
+    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=700&q=80" alt="Étudiants">
+    <div class="v3-img-overlay"></div>
+    <div class="v3-img-bottom">
+      <div class="v3-img-stat-row">
+        <div class="v3-img-stat">
+          <div class="vis-val">BTS</div>
+          <div class="vis-lbl">Bac + 2</div>
+        </div>
+        <div class="v3-img-stat">
+          <div class="vis-val">Lic.</div>
+          <div class="vis-lbl">Bac + 3</div>
+        </div>
+        <div class="v3-img-stat">
+          <div class="vis-val">Master</div>
+          <div class="vis-lbl">Bac + 5</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ VERSION 4 ══════════ -->
+<div class="divider-label">Version <b>04</b> — Cinématique · Phrase oversized sur grande image + cartes droite</div>
+<div class="v4">
+  <div class="v4-bg">
+    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1400&q=80" alt="Tech INSITEC">
+  </div>
+  <div class="v4-gradient"></div>
+  <div class="v4-inner">
+    <div class="v4-text">
+      <div class="v4-sub">✦ INSITEC · Une formation bien pensée</div>
+      <div class="v4-phrase">
+        <span class="word-une">Une</span>
+        <span class="word-formation">Formation</span>
+        <span class="word-bienpensee">Bien Pensée</span>
+        <span class="word-pour">pour une meilleure insertion dans les</span>
+        <span class="word-insertion">corps de métier</span>
+      </div>
+      <p class="v4-desc">De la conception pédagogique aux stages garantis, tout est orchestré pour que vous intégriez le marché du travail avec confiance, compétence et réseau dès la fin de vos études.</p>
+      <div class="v4-btns">
+        <button class="btn-v4a">🎓 Me préinscrire</button>
+        <button class="btn-v4b">Voir les programmes</button>
+      </div>
+    </div>
+
+    <div class="v4-cards">
+      <div class="v4-card">
+        <div class="v4-card-icon">🎯</div>
+        <div>
+          <div class="v4-card-title">Pédagogie orientée métier</div>
+          <div class="v4-card-sub">40% de travaux pratiques en atelier</div>
+        </div>
+      </div>
+      <div class="v4-card">
+        <div class="v4-card-icon">🏭</div>
+        <div>
+          <div class="v4-card-title">Stage garanti à 100%</div>
+          <div class="v4-card-sub">Réseau de partenaires entreprises actif</div>
+        </div>
+      </div>
+      <div class="v4-card">
+        <div class="v4-card-icon">🌍</div>
+        <div>
+          <div class="v4-card-title">Mobilité internationale</div>
+          <div class="v4-card-sub">Bourse ESP Sfax, Tunisie</div>
+        </div>
+      </div>
+      <div class="v4-card">
+        <div class="v4-card-icon">🚀</div>
+        <div>
+          <div class="v4-card-title">Incubateur d'emploi</div>
+          <div class="v4-card-sub">Création d'entreprise accompagnée</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ VERSION 5 ══════════ -->
+<div class="divider-label">Version <b>05</b> — Vert INSITEC plein · Chiffres + phrase + image fenêtrée</div>
+<div class="v5">
+  <div class="v5-deco-num">INSI</div>
+  <div class="v5-text">
+    <div class="v5-eyebrow">Notre Engagement</div>
+    <div class="v5-headline">
+      <span class="h-small">Une formation bien pensée pour</span>
+      <span class="h-main">une meilleure</span>
+      <span class="h-accent">insertion</span>
+      <span class="h-sub">dans les corps de métier — depuis 2020 à Yaoundé.</span>
+    </div>
+    <p class="v5-desc">Chaque programme de l'INSITEC est construit autour d'un objectif clair&nbsp;: vous intégrer durablement dans votre corps de métier. Pas juste un diplôme — une carrière.</p>
+    <div class="v5-stats">
+      <div class="v5-stat">
+        <div class="v5-stat-val">100<span>%</span></div>
+        <div class="v5-stat-lbl">Stage garanti</div>
+      </div>
+      <div class="v5-stat">
+        <div class="v5-stat-val">3<span></span></div>
+        <div class="v5-stat-lbl">Cycles de formation</div>
+      </div>
+      <div class="v5-stat">
+        <div class="v5-stat-val">98<span>%</span></div>
+        <div class="v5-stat-lbl">Taux d'insertion</div>
+      </div>
+    </div>
+    <button class="btn-v5">Rejoindre l'INSITEC →</button>
+  </div>
+
+  <div class="v5-img">
+    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80" alt="Étudiants INSITEC">
+    <div class="v5-img-cap">
+      <p>«&nbsp;L'INSITEC m'a rendu opérationnel avant même la fin de mes études. J'ai trouvé mon emploi deux semaines après ma soutenance.&nbsp;»</p>
+      <cite>Kevin M. — BTS Génie Informatique · Promo 2023</cite>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

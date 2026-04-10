@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University - Excellence in Education</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #fff;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 18px;
+            color: #1e3a8a;
+        }
+
+        .logo i {
+            font-size: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #1e3a8a;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 8px 35px 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            width: 200px;
+            font-size: 13px;
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            font-size: 12px;
+        }
+
+        .btn-primary {
+            background: #1e40af;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #1e3a8a;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            height: 600px;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1562774053-701939374585?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            padding: 0 50px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            color: white;
+        }
+
+        .hero-tag {
+            color: #60a5fa;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero h1 span {
+            color: #3b82f6;
+        }
+
+        .hero p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-white {
+            background: white;
+            color: #1e3a8a;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.3s;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            padding: 12px 30px;
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+
+        /* Search Bar Section */
+        .search-section {
+            background: white;
+            padding: 20px 50px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 100;
+        }
+
+        .search-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .main-search {
+            flex: 1;
+            position: relative;
+        }
+
+        .main-search input {
+            width: 100%;
+            padding: 15px 20px 15px 45px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .main-search i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+        }
+
+        .filter-btn {
+            padding: 15px 25px;
+            border: 1px solid #e5e7eb;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #374151;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: #1e40af;
+            color: white;
+            padding: 40px 50px;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-item p {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        /* Bento Grid Section */
+        .bento-section {
+            padding: 60px 50px;
+            background: #f9fafb;
+        }
+
+        .bento-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            grid-template-rows: repeat(2, 280px);
+            gap: 20px;
+        }
+
+        .bento-item {
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .bento-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .bento-large {
+            grid-row: span 2;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800') center/cover;
+        }
+
+        .bento-item-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px;
+            color: white;
+        }
+
+        .bento-tag {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .bento-item h3 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .btn-gold {
+            background: #b45309;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bento-small-1 {
+            background: #92400e;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 25px;
+        }
+
+        .bento-small-1 h4 {
+            color: white;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .bento-small-1 p {
+            color: rgba(255,255,255,0.8);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .bento-small-2 {
+            background: #1f2937;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 25px;
+        }
+
+        .bento-small-2 h4 {
+            color: white;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .bento-small-2 p {
+            color: rgba(255,255,255,0.8);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .arrow-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255,255,255,0.6);
+        }
+
+        .bento-bottom {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .bento-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bento-card.accent {
+            background: #f3f4f6;
+        }
+
+        .bento-card.dark {
+            background: #1f2937;
+            color: white;
+        }
+
+        .bento-card.gold {
+            background: #92400e;
+            color: white;
+        }
+
+        .bento-card h4 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .bento-card p {
+            font-size: 13px;
+            line-height: 1.5;
+            color: inherit;
+            opacity: 0.8;
+        }
+
+        .card-arrow {
+            position: absolute;
+            right: 20px;
+            top: 30px;
+            opacity: 0.5;
+        }
+
+        /* Programs Section */
+        .programs-section {
+            padding: 80px 50px;
+            background: white;
+        }
+
+        .section-header {
+            max-width: 1200px;
+            margin: 0 auto 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #111;
+        }
+
+        .section-title p {
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+        .view-all {
+            color: #1e40af;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .programs-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .program-card {
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            height: 380px;
+            cursor: pointer;
+        }
+
+        .program-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .program-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.1) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            color: white;
+        }
+
+        .program-tag {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            opacity: 0.9;
+        }
+
+        .program-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .program-btn {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: fit-content;
+        }
+
+        .play-btn {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e40af;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* News Section */
+        .news-section {
+            padding: 60px 50px;
+            background: #f9fafb;
+        }
+
+        .news-section .section-header {
+            text-align: center;
+            display: block;
+            margin-bottom: 50px;
+        }
+
+        .news-section .section-header h2 {
+            font-size: 32px;
+            color: #111;
+        }
+
+        .news-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .news-image {
+            height: 200px;
+            background: #e5e7eb;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .news-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .news-content {
+            padding: 25px;
+        }
+
+        .news-date {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-bottom: 10px;
+        }
+
+        .news-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #111;
+            line-height: 1.4;
+        }
+
+        .news-card p {
+            font-size: 14px;
+            color: #6b7280;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .read-more {
+            color: #1e40af;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 80px 50px;
+            background: white;
+        }
+
+        .testimonials-section .section-header {
+            text-align: center;
+            display: block;
+            margin-bottom: 50px;
+        }
+
+        .testimonials-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 35px;
+            position: relative;
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            color: #d1d5db;
+            font-size: 24px;
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 3px solid white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .testimonial-text {
+            font-size: 15px;
+            color: #4b5563;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-author h4 {
+            font-size: 16px;
+            color: #111;
+            margin-bottom: 3px;
+        }
+
+        .testimonial-author p {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        /* Facilities Section */
+        .facilities-section {
+            padding: 60px 50px;
+            background: #f9fafb;
+        }
+
+        .facilities-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .facilities-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .facilities-images img {
+            width: 100%;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .facilities-images .img-large {
+            grid-row: span 2;
+            height: 100%;
+        }
+
+        .facilities-images .img-small {
+            height: 150px;
+        }
+
+        .facilities-content h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #111;
+            line-height: 1.3;
+        }
+
+        .facilities-content > p {
+            color: #6b7280;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .facility-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .facility-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .facility-icon {
+            width: 40px;
+            height: 40px;
+            background: #dbeafe;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e40af;
+            flex-shrink: 0;
+        }
+
+        .facility-info h4 {
+            font-size: 15px;
+            color: #111;
+            margin-bottom: 3px;
+        }
+
+        .facility-info p {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .btn-dark {
+            background: #1f2937;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 60px 50px;
+            background: white;
+        }
+
+        .cta-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #1e40af;
+            border-radius: 20px;
+            padding: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .cta-content h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .cta-content p {
+            opacity: 0.9;
+        }
+
+        .cta-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .cta-form input {
+            padding: 15px 20px;
+            border: none;
+            border-radius: 8px;
+            width: 300px;
+            font-size: 14px;
+        }
+
+        .btn-subscribe {
+            background: #111827;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background: #0f172a;
+            color: white;
+            padding: 60px 50px 30px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .logo {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 35px;
+            height: 35px;
+            border: 1px solid #334155;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #1e40af;
+            border-color: #1e40af;
+            color: white;
+        }
+
+        .footer-column h4 {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .contact-info i {
+            color: #1e40af;
+            margin-top: 3px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid #1e293b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .footer-links a {
+            color: #64748b;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+            
+            .bento-large {
+                grid-row: span 1;
+                height: 400px;
+            }
+            
+            .programs-grid,
+            .news-grid,
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .facilities-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero {
+                padding: 0 20px;
+                height: 500px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .stats-container {
+                flex-wrap: wrap;
+                gap: 30px;
+            }
+            
+            .programs-grid,
+            .news-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>UNIVERSITY</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Academics</a></li>
+                <li><a href="#">Admissions</a></li>
+                <li><a href="#">Research</a></li>
+                <li><a href="#">Campus Life</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <div class="nav-right">
+                <div class="search-box">
+                    <input type="text" placeholder="Search...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <button class="btn-primary">Apply Now</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tag">WELCOME TO</div>
+            <h1>Excellence in <span>Education</span></h1>
+            <p>Empowering future leaders through innovation, groundbreaking research, and a vibrant global campus community. Join us in shaping tomorrow.</p>
+            <div class="hero-buttons">
+                <button class="btn-white">
+                    Apply Now <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="btn-outline">Virtual Tour</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="search-container">
+            <div class="main-search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search for a specific major or degree (e.g. Computer Science)...">
+            </div>
+            <button class="filter-btn">
+                All Levels <i class="fas fa-chevron-down"></i>
+            </button>
+            <button class="filter-btn">
+                Faculties <i class="fas fa-chevron-down"></i>
+            </button>
+            <button class="filter-btn">
+                Location <i class="fas fa-chevron-down"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar">
+        <div class="stats-container">
+            <div class="stat-item">
+                <h3>15k+</h3>
+                <p>Students</p>
+            </div>
+            <div class="stat-item">
+                <h3>120+</h3>
+                <p>Programs</p>
+            </div>
+            <div class="stat-item">
+                <h3>98%</h3>
+                <p>Employment Rate</p>
+            </div>
+            <div class="stat-item">
+                <h3>#15</h3>
+                <p>Global Ranking</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bento Grid Section -->
+    <section class="bento-section">
+        <div class="bento-grid">
+            <div class="bento-item bento-large">
+                <div class="bento-item-content">
+                    <div class="bento-tag">Universityland</div>
+                    <h3>Welcome to<br>[University Name]</h3>
+                    <button class="btn-gold">Apply Now <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+            <div class="bento-item bento-small-1">
+                <i class="fas fa-chevron-right arrow-icon"></i>
+                <div class="bento-tag">CAMP</div>
+                <h4>Opty Cart</h4>
+                <p>Lore ming masconsect leeger-detch dolorisit, vis might youl en ietl th deppy biverts.</p>
+            </div>
+            <div class="bento-item bento-small-2">
+                <i class="fas fa-chevron-right arrow-icon"></i>
+                <div class="bento-tag">LIVE</div>
+                <h4>Student Life</h4>
+                <p>Lore ming masconsect and arrolect dolorisit, vis anisated seycut with juvio are fruit juvied.</p>
+            </div>
+        </div>
+        <div class="bento-bottom">
+            <div class="bento-card accent">
+                <i class="fas fa-chevron-right card-arrow"></i>
+                <div class="bento-tag">ACADEMICS</div>
+                <h4>Our Programs</h4>
+                <p>Lore ming reseitrict ty scunditating programis areis chinisect and recid to trellerd srian.</p>
+            </div>
+            <div class="bento-card dark">
+                <i class="fas fa-chevron-right card-arrow"></i>
+                <div class="bento-tag" style="color: #9ca3af;">ANNOUNCE</div>
+                <h4>News & Events</h4>
+                <p style="color: #9ca3af;">Lore ming masovias b deusing ortareem, o opperas, bri de siming programes.</p>
+            </div>
+            <div class="bento-card gold">
+                <i class="fas fa-chevron-right card-arrow"></i>
+                <div class="bento-tag" style="color: rgba(255,255,255,0.7);">CAMPUS</div>
+                <h4>Student Life</h4>
+                <p style="color: rgba(255,255,255,0.8);">Lore ming masconsect ardecto cognety pivitodit valers, nead periter flet comsprects.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="programs-section">
+        <div class="section-header">
+            <div class="section-title">
+                <h2>Our Programs</h2>
+                <p>Explore a wide range of undergraduate and graduate programs designed to<br>prepare you for the challenges of a changing world.</p>
+            </div>
+            <a href="#" class="view-all">View All Programs <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="programs-grid">
+            <div class="program-card">
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600" alt="Undergraduate">
+                <div class="program-overlay">
+                    <div class="program-tag">Undergraduate</div>
+                    <h3>Undergraduate Studies</h3>
+                    <div class="program-btn">Our comprehensive guide <i class="fas fa-arrow-right"></i></div>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                </div>
+            </div>
+            <div class="program-card">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600" alt="Graduate">
+                <div class="program-overlay">
+                    <div class="program-tag">Advanced</div>
+                    <h3>Graduate Programs</h3>
+                    <div class="program-btn">Explore degrees <i class="fas fa-arrow-right"></i></div>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                </div>
+            </div>
+            <div class="program-card">
+                <img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=600" alt="Online">
+                <div class="program-overlay">
+                    <div class="program-tag">Distance Learning</div>
+                    <h3>Online Learning</h3>
+                    <div class="program-btn">Virtual classroom <i class="fas fa-arrow-right"></i></div>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="news-section">
+        <div class="section-header">
+            <h2>Latest News & Events</h2>
+        </div>
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="news-image">
+                    <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600" alt="Research">
+                    <span class="news-tag">Research</span>
+                </div>
+                <div class="news-content">
+                    <div class="news-date">Oct 24, 2023</div>
+                    <h3>Breakthrough in Sustainable Energy Systems</h3>
+                    <p>Our engineering department has unveiled a new prototype that increases solar panel efficiency by 40%...</p>
+                    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="news-image">
+                    <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?w=600" alt="Event">
+                    <span class="news-tag">Event</span>
+                </div>
+                <div class="news-content">
+                    <div class="news-date">Nov 02, 2023</div>
+                    <h3>Global Leadership Summit 2023</h3>
+                    <p>Join world-renowned leaders and thinkers for a three-day summit on the future of international relations.</p>
+                    <a href="#" class="read-more">Register Now <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="news-image">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600" alt="Admissions">
+                    <span class="news-tag">Admissions</span>
+                </div>
+                <div class="news-content">
+                    <div class="news-date">Dec 15, 2023</div>
+                    <h3>Early Action Deadline Approaches</h3>
+                    <p>Reminder for all prospective students: the early action application deadline is fast approaching. Submit your materials by...</p>
+                    <a href="#" class="read-more">Apply Info <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="section-header">
+            <h2>What Our Students Say</h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <div class="testimonial-avatar">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200" alt="Student">
+                </div>
+                <p class="testimonial-text">"Campus life here isn't just about classes; it's about the people. I found my best friends in the hiking club during my first week!"</p>
+                <div class="testimonial-author">
+                    <h4>Maya Johnson</h4>
+                    <p>Psychology, '25</p>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <div class="testimonial-avatar">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200" alt="Student">
+                </div>
+                <p class="testimonial-text">"The athletic facilities are top-notch. Being part of the intramural soccer league kept me sane during finals week."</p>
+                <div class="testimonial-author">
+                    <h4>Alex Chen</h4>
+                    <p>Engineering, '24</p>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <div class="testimonial-avatar">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200" alt="Student">
+                </div>
+                <p class="testimonial-text">"The diversity here is amazing. Every day I learn something new from someone with a completely different background."</p>
+                <div class="testimonial-author">
+                    <h4>Sarah Williams</h4>
+                    <p>International Relations, '26</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section class="facilities-section">
+        <div class="facilities-container">
+            <div class="facilities-images">
+                <img src="https://images.unsplash.com/photo-1568667256549-094345857637?w=400" class="img-large" alt="Library">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=400" class="img-small" alt="Study Room">
+                <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=400" class="img-small" alt="Classroom">
+            </div>
+            <div class="facilities-content">
+                <h2>World-Class Facilities for Your Ambition</h2>
+                <p>We invest in your future by providing cutting-edge laboratories, collaborative study spaces, and high-performance athletic centers.</p>
+                <ul class="facility-list">
+                    <li>
+                        <div class="facility-icon"><i class="fas fa-book"></i></div>
+                        <div class="facility-info">
+                            <h4>24/7 Digital Library</h4>
+                            <p>Access to millions of resources and quiet study pods.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="facility-icon"><i class="fas fa-flask"></i></div>
+                        <div class="facility-info">
+                            <h4>Research Labs</h4>
+                            <p>State-of-the-art equipment for STEM innovation.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="facility-icon"><i class="fas fa-utensils"></i></div>
+                        <div class="facility-info">
+                            <h4>Organic Dining Hall</h4>
+                            <p>Sustainable, healthy meals from local farms.</p>
+                        </div>
+                    </li>
+                </ul>
+                <button class="btn-dark">Explore Campus Map</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-container">
+            <div class="cta-content">
+                <h2>Ready to start your journey?</h2>
+                <p>Receive updates on admissions, events, and scholarships.</p>
+            </div>
+            <form class="cta-form">
+                <input type="email" placeholder="Enter your email">
+                <button type="submit" class="btn-subscribe">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>UNIVERSITY</span>
+                </div>
+                <p>Dedicated to academic excellence and social responsibility since 1892. Leading the way in research and global education.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Academic Calendar</a></li>
+                    <li><a href="#">Library Services</a></li>
+                    <li><a href="#">Career Center</a></li>
+                    <li><a href="#">Alumni Network</a></li>
+                    <li><a href="#">Financial Aid</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Information for</h4>
+                <ul>
+                    <li><a href="#">Prospective Students</a></li>
+                    <li><a href="#">Current Students</a></li>
+                    <li><a href="#">Faculty & Staff</a></li>
+                    <li><a href="#">Parents & Families</a></li>
+                    <li><a href="#">Community Partners</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contact Us</h4>
+                <ul class="contact-info">
+                    <li><i class="fas fa-map-marker-alt"></i> 123 University Ave,<br>Campus Square, NY 10001</li>
+                    <li><i class="fas fa-phone"></i> +1 (212) 555-0198</li>
+                    <li><i class="fas fa-envelope"></i> admissions@university.edu</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2023 UNIVERSITY. ALL RIGHTS RESERVED.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Accessibility</a>
+                <a href="#">Terms of Use</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

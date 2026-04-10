@@ -1,0 +1,102 @@
+/* ===== PROGRAMS ===== */
+.section {
+  padding: 60px 60px;
+  background: url(../logo-op.png) center center/ cover;
+  background-size: 600px;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  margin-bottom: 50px;
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 32px;
+}
+
+.section-header p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 6px;
+  max-width: 420px;
+}
+.view-all {
+  color: var(--primary);
+  font-size: 13.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease-in-out;
+}
+.view-all:hover {
+  transform: translateX(10px);
+  opacity: 0.5;
+}
+
+.programs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.program-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 3 / 4;
+  max-height: 280px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  width: 100%;
+  transition: all 0.5s ease-in-out;
+}
+.program-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.program-card:hover img {
+  transform: scale(1.03);
+}
+.program-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, transparent 55%);
+}
+.program-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px 20px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.program-label span {
+  color: #e8e8e8;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: var(--family-jakarata);
+}
+
+.program-label {
+  color: #ffffff96;
+  font-size: 11px;
+  margin-left: 3px;
+  margin-top: 3px;
+}
+.program-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 20px;
+  flex-shrink: 0;
+}

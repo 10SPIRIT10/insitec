@@ -1,0 +1,185 @@
+/* ════════════════════════════════════════════════════
+   VERSION 5 — Vert INSITEC plein + image en fenêtre découpée
+   Style: audacieux, graphique, identitaire fort
+════════════════════════════════════════════════════ */
+.v5 {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 480px;
+  min-height: 580px;
+  align-items: center;
+  padding: 50px 0;
+
+  background: url(../logo-op.png) center center/ cover;
+  background-size: 600px;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+/* Dot grid sur vert */
+.v5::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--primary) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  opacity: 0.5;
+}
+/* Grand numéro décoratif */
+.v5-deco-num {
+  position: absolute;
+  left: -20px;
+  top: -20px;
+  font-family: "Playfair Display", serif;
+  font-size: 280px;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -0.04em;
+  opacity: 0.1;
+}
+
+.v5-text {
+  padding: 72px 64px;
+  position: relative;
+  z-index: 2;
+}
+.v5-eyebrow {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--primary);
+  opacity: 0.8;
+}
+.v5-eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: var(--primary);
+  border-radius: 100%;
+}
+
+/* Stats horizontaux */
+.v5-stats {
+  display: flex;
+  gap: 0;
+  margin-bottom: 36px;
+}
+.v5-stat {
+  text-align: center;
+  padding: 16px 20px;
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+.v5-stat:first-child {
+  padding-left: 0;
+}
+.v5-stat:last-child {
+  border-right: none;
+}
+.v5-stat-val {
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1;
+  color: var(--primary);
+}
+.v5-stat-val span {
+  color: var(--gold-l);
+  font-size: 1.5rem;
+}
+.v5-stat-lbl {
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--primary);
+  margin-top: 4px;
+}
+
+.btn-v5 {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--white);
+  color: var(--green);
+  border: none;
+  border-radius: 8px;
+  padding: 14px 30px;
+  font-size: 14px;
+  font-weight: 800;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.15s;
+  align-self: flex-start;
+  border: solid 1px var(--primary);
+}
+.btn-v5:hover {
+  background: #e8f5ec;
+  transform: translateY(-2px);
+  border: solid 1px var(--white);
+  color: var(--primary);
+}
+
+/* mot du recteur */
+.mot-recteur {
+  position: relative;
+  height: 100%;
+}
+
+.recteur {
+  position: absolute;
+  top: 75%;
+  width: 498px;
+  right: 60px;
+  border-left: 4px solid var(--green);
+  padding: 12px 20px;
+  background: rgba(26, 92, 42, 0.05);
+  border-radius: 0 8px 8px 0;
+  z-index: 2;
+}
+
+.recteur p {
+  font-family: "Playfair Display", serif;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.65;
+}
+.recteur cite {
+  font-size: 12px;
+  color: var(--primary);
+  margin-top: 6px;
+  display: block;
+  font-style: normal;
+  opacity: 0.5;
+}
+.img-mot {
+  position: absolute;
+
+  width: 300px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0px 0px 20px 0px var(--primary);
+
+  img {
+    width: 100%;
+  }
+}
+
+.im-first {
+  top: 10%;
+  right: 63px;
+}
+.im-last {
+  top: 30%;
+  left: -150px;
+}

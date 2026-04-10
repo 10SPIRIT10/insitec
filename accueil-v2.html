@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INSITEC — Institut Supérieur de l'Innovation et de Technologie</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════════════
+       DESIGN SYSTEM — Variables unifiées
+    ═══════════════════════════════════════ */
+    :root {
+      /* Palette principale */
+      --ink:        #0d1b0e;   /* vert très sombre — quasi noir */
+      --forest:     #1a5c2a;   /* vert institutionnel */
+      --forest-mid: #2d8a4e;   /* vert medium */
+      --forest-lit: #4cb86e;   /* vert clair pour accents */
+      --forest-pale:#e8f5ec;   /* vert très pâle — fond doux */
+      --gold:       #b8862a;   /* or institutionnel */
+      --gold-light: #d4a44c;   /* or lumineux */
+      --white:      #ffffff;
+      --off-white:  #fafaf8;   /* fond légèrement chaud */
+      --light:      #f4f5f2;   /* gris très chaud */
+      --border:     #dde3d8;   /* vert-gris subtil */
+      --text:       #0d1b0e;   /* même que ink */
+      --text-muted: #5a6b5c;   /* vert-gris pour textes secondaires */
+      --text-faint: #8fa090;   /* très atténué */
+
+      /* Typographie */
+      --ff-serif:  "Playfair Display", Georgia, serif;
+      --ff-sans:   "DM Sans", system-ui, sans-serif;
+
+      /* Espacements */
+      --section-pad: 72px 64px;
+      --radius-sm:   4px;
+      --radius-md:   8px;
+      --radius-lg:   16px;
+
+      /* Transitions */
+      --ease: all 0.2s ease;
+    }
+
+    /* ═══════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--ff-sans);
+      color: var(--text);
+      background: var(--white);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; width: 100%; }
+    button { font-family: var(--ff-sans); }
+
+    /* ═══════════════════════════════════════
+       COMPOSANTS RÉUTILISABLES
+    ═══════════════════════════════════════ */
+
+    /* Eyebrow label */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--forest-mid);
+      margin-bottom: 16px;
+    }
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 20px;
+      height: 1.5px;
+      background: var(--forest-mid);
+      border-radius: 2px;
+    }
+    .eyebrow-gold { color: var(--gold); }
+    .eyebrow-gold::before { background: var(--gold); }
+    .eyebrow-white { color: rgba(255,255,255,0.75); }
+    .eyebrow-white::before { background: rgba(255,255,255,0.5); }
+
+    /* Section header standard */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-head h2 {
+      font-family: var(--ff-serif);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .section-head p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      max-width: 480px;
+    }
+    .link-all {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--forest);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: var(--ease);
+      flex-shrink: 0;
+    }
+    .link-all:hover { gap: 10px; }
+
+    /* Boutons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--forest);
+      color: var(--white);
+      border: 1.5px solid var(--forest);
+      border-radius: var(--radius-sm);
+      padding: 11px 24px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--ease);
+    }
+    .btn-primary:hover {
+      background: #154d22;
+      border-color: #154d22;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--forest);
+      border: 1.5px solid var(--forest);
+      border-radius: var(--radius-sm);
+      padding: 11px 22px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--ease);
+    }
+    .btn-ghost:hover {
+      background: var(--forest-pale);
+    }
+    .btn-ghost-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: rgba(255,255,255,0.85);
+      border: 1.5px solid rgba(255,255,255,0.35);
+      border-radius: var(--radius-sm);
+      padding: 11px 22px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--ease);
+    }
+    .btn-ghost-white:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.6);
+    }
+
+    /* ═══════════════════════════════════════
+       NAV
+    ═══════════════════════════════════════ */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 64px;
+      height: 56px;
+    }
+    .nav-logo {
+      font-family: var(--ff-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: -0.01em;
+    }
+    .nav-logo-mark {
+      width: 30px;
+      height: 30px;
+      background: var(--forest);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-logo-mark svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: white;
+      stroke-width: 2;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+    }
+    .nav-links a {
+      display: block;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      transition: var(--ease);
+    }
+    .nav-links a:hover { color: var(--ink); background: var(--light); }
+    .nav-links li.active a {
+      color: var(--forest);
+      font-weight: 600;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      width: 180px;
+      transition: var(--ease);
+    }
+    .nav-search:focus-within {
+      border-color: var(--forest);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(26,92,42,0.08);
+    }
+    .nav-search svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--text-faint);
+      flex-shrink: 0;
+    }
+    .nav-search input {
+      border: none;
+      background: none;
+      outline: none;
+      font-size: 13px;
+      color: var(--text);
+      width: 100%;
+      font-family: var(--ff-sans);
+    }
+    .nav-search input::placeholder { color: var(--text-faint); }
+    .btn-candidater {
+      background: var(--forest);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--ease);
+    }
+    .btn-candidater:hover { background: #154d22; }
+
+    /* ═══════════════════════════════════════
+       HERO SLIDER
+    ═══════════════════════════════════════ */
+    .hero {
+      position: relative;
+      height: calc(100vh - 56px);
+      overflow: hidden;
+    }
+
+    /* Slides images */
+    .slides { position: absolute; inset: 0; }
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .slide.active { opacity: 1; }
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.06);
+      transition: transform 7s ease-out;
+    }
+    .slide.active img { transform: scale(1); }
+
+    /* Overlay — dégradé dense à gauche, s'efface à droite */
+    .slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        110deg,
+        rgba(5, 18, 7, 0.90) 0%,
+        rgba(5, 18, 7, 0.60) 48%,
+        rgba(5, 18, 7, 0.10) 100%
+      );
+    }
+
+    /* Grain texture très subtile */
+    .hero-grain {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+
+    /* Progress bar */
+    .slide-progress {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      z-index: 20;
+      display: flex;
+      gap: 3px;
+    }
+    .progress-seg {
+      flex: 1;
+      height: 2px;
+      background: rgba(255,255,255,0.18);
+      overflow: hidden;
+    }
+    .progress-seg-fill {
+      height: 100%;
+      background: var(--forest-lit);
+      width: 0%;
+      transition: width linear;
+    }
+
+    /* Content */
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 64px 80px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 48px;
+      align-items: flex-end;
+    }
+
+    /* Eyebrow hero */
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      padding: 5px 12px 5px 0;
+      margin-bottom: 16px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.5s 0.1s, transform 0.5s 0.1s;
+      border-left: 2px solid var(--forest-lit);
+      padding-left: 10px;
+      color: rgba(255,255,255,0.7);
+    }
+    .hero-eyebrow.eyebrow-blue { border-color: #60a5fa; }
+    .hero-eyebrow.eyebrow-gold { border-color: var(--gold-light); }
+    .hero-eyebrow.show { opacity: 1; transform: translateY(0); }
+
+    /* Titre hero */
+    .hero-title {
+      font-family: var(--ff-serif);
+      font-size: 54px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.08;
+      margin-bottom: 16px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s 0.22s, transform 0.6s 0.22s;
+    }
+    .hero-title em { font-style: italic; color: var(--forest-lit); }
+    .hero-title.show { opacity: 1; transform: translateY(0); }
+
+    /* Description hero */
+    .hero-desc {
+      font-size: 15px;
+      color: rgba(255,255,255,0.62);
+      line-height: 1.75;
+      max-width: 520px;
+      margin-bottom: 28px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s 0.34s, transform 0.6s 0.34s;
+    }
+    .hero-desc.show { opacity: 1; transform: translateY(0); }
+
+    /* Boutons hero */
+    .hero-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s 0.46s, transform 0.55s 0.46s;
+    }
+    .hero-btns.show { opacity: 1; transform: translateY(0); }
+
+    .btn-hero-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 12px 24px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--ff-sans);
+      transition: filter 0.2s, transform 0.15s;
+    }
+    .btn-hero-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-hero-primary svg { width: 14px; height: 14px; }
+    .btn-hero-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border-radius: var(--radius-sm);
+      padding: 11px 22px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--ff-sans);
+      border: 1.5px solid rgba(255,255,255,0.28);
+      color: rgba(255,255,255,0.82);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-hero-secondary:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.07); }
+    .btn-hero-secondary svg { width: 13px; height: 13px; }
+
+    /* Info card */
+    .hero-card {
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(20px) saturate(1.3);
+      -webkit-backdrop-filter: blur(20px) saturate(1.3);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: var(--radius-md);
+      padding: 22px 20px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.6s 0.36s, transform 0.6s 0.36s;
+    }
+    .hero-card.show { opacity: 1; transform: translateY(0); }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .card-icon {
+      width: 38px; height: 38px;
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .card-title { font-size: 13px; font-weight: 700; color: var(--white); }
+    .card-sub { font-size: 11.5px; color: rgba(255,255,255,0.45); margin-top: 2px; }
+    .card-rows { display: flex; flex-direction: column; }
+    .card-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .card-row:last-child { border-bottom: none; }
+    .card-key { font-size: 11px; color: rgba(255,255,255,0.42); }
+    .card-val { font-size: 12px; font-weight: 700; color: var(--white); }
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 14px;
+      border-radius: 3px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Dots nav */
+    .hero-dots {
+      position: absolute;
+      bottom: 32px;
+      left: 64px;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .dot-nav {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.28);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .dot-nav.active {
+      width: 24px;
+      border-radius: 3px;
+      background: var(--forest-lit);
+    }
+
+    /* Controls */
+    .hero-controls {
+      position: absolute;
+      bottom: 24px;
+      right: 64px;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ctrl-btn {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: rgba(255,255,255,0.7);
+      font-size: 11px;
+      transition: background 0.2s;
+      backdrop-filter: blur(8px);
+    }
+    .ctrl-btn:hover { background: rgba(255,255,255,0.18); color: white; }
+
+    /* Scroll hint */
+    .scroll-hint {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .scroll-hint span {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+    .scroll-line {
+      width: 1px; height: 32px;
+      background: rgba(255,255,255,0.15);
+      position: relative; overflow: hidden;
+    }
+    .scroll-line::after {
+      content: "";
+      position: absolute;
+      top: -100%; left: 0;
+      width: 100%; height: 100%;
+      background: var(--forest-lit);
+      animation: scrollDown 2.2s ease-in-out infinite;
+    }
+    @keyframes scrollDown {
+      0%   { top: -100%; }
+      100% { top: 200%; }
+    }
+
+    /* ═══════════════════════════════════════
+       BANDE STATS — entre hero et bento
+    ═══════════════════════════════════════ */
+    .stats-strip {
+      background: var(--ink);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 3px solid var(--forest);
+    }
+    .stat-item {
+      padding: 24px 32px;
+      border-right: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-icon {
+      width: 40px; height: 40px;
+      background: rgba(76,184,110,0.12);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .stat-val {
+      font-family: var(--ff-serif);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-val sup {
+      font-size: 14px;
+      color: var(--forest-lit);
+      vertical-align: super;
+    }
+    .stat-lbl {
+      font-size: 12px;
+      color: rgba(255,255,255,0.42);
+      margin-top: 3px;
+    }
+
+    /* ═══════════════════════════════════════
+       BENTO — "Explorez l'INSITEC"
+    ═══════════════════════════════════════ */
+    .bento-section {
+      padding: var(--section-pad);
+      background: var(--off-white);
+    }
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: 220px 220px;
+      gap: 14px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Cellule générique */
+    .b-cell {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .b-cell:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.14);
+    }
+
+    /* Grande cellule : occupe 2 lignes + 2 colonnes */
+    .b-cell-large {
+      grid-column: 1 / 3;
+      grid-row: 1 / 3;
+      background: var(--ink);
+    }
+    .b-cell-large .b-img {
+      position: absolute; inset: 0;
+    }
+    .b-cell-large .b-img img {
+      width: 100%; height: 100%; object-fit: cover; opacity: 0.45;
+      transition: opacity 0.3s;
+    }
+    .b-cell-large:hover .b-img img { opacity: 0.55; }
+    .b-cell-large .b-body {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 32px 28px;
+      background: linear-gradient(to top, rgba(5,18,7,0.92) 0%, transparent 100%);
+    }
+    .b-cell-large .b-body .eyebrow { color: var(--forest-lit); }
+    .b-cell-large .b-body .eyebrow::before { background: var(--forest-lit); }
+    .b-cell-large .b-body h3 {
+      font-family: var(--ff-serif);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    /* Cellule haute — fond foncé */
+    .b-cell-top {
+      background: var(--forest);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 20px;
+    }
+    .b-cell-top .b-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+    }
+    .b-cell-top h4 {
+      font-family: var(--ff-serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    .b-cell-top p {
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.62);
+      line-height: 1.55;
+    }
+    .b-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.6);
+      font-size: 14px;
+      align-self: flex-end;
+      transition: var(--ease);
+    }
+    .b-cell:hover .b-arrow { background: rgba(255,255,255,0.12); color: white; }
+
+    /* Cellule basse — fond doré */
+    .b-cell-bottom {
+      background: linear-gradient(135deg, #7a5218 0%, #b8862a 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 20px;
+    }
+    .b-cell-bottom .b-tag { color: rgba(255,255,255,0.55); font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; }
+    .b-cell-bottom h4 { font-family: var(--ff-serif); font-size:19px; font-weight:700; color:var(--white); line-height:1.25; margin-bottom:6px; }
+    .b-cell-bottom p { font-size:12.5px; color:rgba(255,255,255,0.72); line-height:1.55; }
+
+    /* ═══════════════════════════════════════
+       SECTION "NOTRE ENGAGEMENT"
+    ═══════════════════════════════════════ */
+    .engagement-section {
+      padding: var(--section-pad);
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .engage-text h2 {
+      font-family: var(--ff-serif);
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .engage-text h2 em {
+      font-style: italic;
+      color: var(--forest);
+    }
+    .engage-text p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+    .engage-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+    .engage-stat {
+      padding: 20px 16px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .engage-stat:last-child { border-right: none; }
+    .engage-stat-val {
+      font-family: var(--ff-serif);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .engage-stat-val sup { font-size: 14px; color: var(--forest); vertical-align: super; }
+    .engage-stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+    .engage-btns { display: flex; gap: 10px; }
+
+    /* Image droite */
+    .engage-visual {
+      position: relative;
+    }
+    .engage-img-main {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      background: var(--light);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    }
+    .engage-img-main img { width:100%; height:100%; object-fit:cover; }
+    .engage-quote {
+      position: absolute;
+      bottom: -20px;
+      left: -28px;
+      background: var(--ink);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      max-width: 280px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.22);
+    }
+    .engage-quote p {
+      font-family: var(--ff-serif);
+      font-size: 13.5px;
+      font-style: italic;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.65;
+      margin: 0;
+    }
+    .engage-quote cite {
+      font-size: 11px;
+      color: var(--forest-lit);
+      margin-top: 8px;
+      display: block;
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    /* ═══════════════════════════════════════
+       SECTION FORMATIONS
+    ═══════════════════════════════════════ */
+    .programs-section {
+      padding: var(--section-pad);
+      background: var(--light);
+    }
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .program-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 3/4;
+      max-height: 300px;
+      cursor: pointer;
+      background: var(--ink);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .program-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.16);
+    }
+    .program-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      opacity: 0.75;
+      transition: opacity 0.3s;
+    }
+    .program-card:hover img { opacity: 0.85; }
+    .program-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(5,18,7,0.88) 0%, transparent 50%);
+    }
+    .program-body {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 20px 18px 18px;
+    }
+    .program-domain {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--forest-lit);
+      margin-bottom: 6px;
+    }
+    .program-name {
+      font-family: var(--ff-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .program-desc {
+      font-size: 12px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .program-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.7);
+      transition: color 0.2s, gap 0.2s;
+    }
+    .program-card:hover .program-link { color: white; gap: 10px; }
+
+    /* ═══════════════════════════════════════
+       SECTION TÉMOIGNAGES
+    ═══════════════════════════════════════ */
+    .testi-section {
+      padding: var(--section-pad);
+      background: var(--off-white);
+    }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .testi-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      transition: box-shadow 0.2s;
+    }
+    .testi-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.07); }
+    .testi-quote {
+      font-family: var(--ff-serif);
+      font-size: 36px;
+      line-height: 1;
+      color: var(--forest-lit);
+      margin-bottom: 14px;
+    }
+    .testi-card p {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .testi-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--light);
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--border);
+    }
+    .testi-avatar img { width:100%; height:100%; object-fit:cover; }
+    .testi-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .testi-role { font-size: 11.5px; color: var(--text-muted); }
+
+    /* ═══════════════════════════════════════
+       SECTION CAMPUS / FACILITIES
+    ═══════════════════════════════════════ */
+    .campus-section {
+      padding: var(--section-pad);
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .campus-imgs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 180px 180px;
+      gap: 10px;
+    }
+    .campus-img {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--light);
+    }
+    .campus-img:first-child {
+      grid-row: span 2;
+    }
+    .campus-img img { width:100%; height:100%; object-fit:cover; }
+    .campus-text h2 {
+      font-family: var(--ff-serif);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .campus-text p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+    .facility-list {
+      list-style: none;
+      margin-bottom: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .facility-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--light);
+      border-radius: var(--radius-sm);
+      transition: background 0.2s;
+    }
+    .facility-item:hover { background: var(--forest-pale); }
+    .fac-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+      line-height: 1;
+      margin-top: 1px;
+    }
+    .fac-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .fac-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ═══════════════════════════════════════
+       CTA BANNER
+    ═══════════════════════════════════════ */
+    .cta-banner {
+      background: var(--forest);
+      padding: 52px 64px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Motif géométrique décoratif */
+    .cta-banner::before {
+      content: "";
+      position: absolute;
+      right: -60px; top: -60px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      border: 60px solid rgba(255,255,255,0.04);
+      pointer-events: none;
+    }
+    .cta-banner::after {
+      content: "";
+      position: absolute;
+      right: 80px; top: 50%;
+      width: 150px; height: 150px;
+      border-radius: 50%;
+      border: 30px solid rgba(255,255,255,0.04);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .cta-text h2 {
+      font-family: var(--ff-serif);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .cta-text p { font-size: 14px; color: rgba(255,255,255,0.65); }
+    .cta-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .cta-input-wrap {
+      display: flex;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.1);
+      transition: border-color 0.2s;
+    }
+    .cta-input-wrap:focus-within { border-color: rgba(255,255,255,0.5); }
+    .cta-input {
+      background: transparent;
+      border: none;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      width: 220px;
+      outline: none;
+      color: var(--white);
+      font-family: var(--ff-sans);
+    }
+    .cta-input::placeholder { color: rgba(255,255,255,0.45); }
+    .btn-subscribe {
+      background: var(--white);
+      color: var(--forest);
+      border: none;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--ff-sans);
+      transition: background 0.2s;
+    }
+    .btn-subscribe:hover { background: var(--forest-pale); }
+
+    /* ═══════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════ */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.6);
+      padding: 52px 64px 28px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .f-logo {
+      font-family: var(--ff-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--white);
+      display: block;
+      margin-bottom: 12px;
+    }
+    .f-logo span { color: var(--forest-lit); }
+    .footer-brand p { font-size: 13px; line-height: 1.8; margin-bottom: 20px; }
+    .footer-socials { display: flex; gap: 8px; }
+    .social-icon {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      cursor: pointer;
+      transition: var(--ease);
+    }
+    .social-icon:hover { background: rgba(255,255,255,0.16); color: white; }
+    .footer-col h4 {
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-col ul li a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--white); }
+    .footer-contact p { font-size: 13px; line-height: 1.85; }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 24px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+    }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { color: rgba(255,255,255,0.3); transition: color 0.2s; }
+    .footer-bottom-links a:hover { color: rgba(255,255,255,0.6); }
+
+    /* ═══════════════════════════════════════
+       DIVIDER
+    ═══════════════════════════════════════ */
+    .section-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0 64px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAV ═══ -->
+  <nav>
+    <a href="./" class="nav-logo">
+      <div class="nav-logo-mark">
+        <svg viewBox="0 0 16 16">
+          <rect x="2" y="2" width="5" height="5" rx="1"/>
+          <rect x="9" y="2" width="5" height="5" rx="1"/>
+          <rect x="2" y="9" width="5" height="5" rx="1"/>
+          <path d="M11.5 9v6M9 11.5h6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      INSITEC
+    </a>
+
+    <ul class="nav-links">
+      <li class="active"><a href="#">Accueil</a></li>
+      <li><a href="#programmes">Formations</a></li>
+      <li><a href="./pages/admissions.html">Admissions</a></li>
+      <li><a href="./pages/about-insitec.html">À Propos</a></li>
+      <li><a href="./pages/campus-life.html">Vie du Campus</a></li>
+      <li><a href="./pages/contact.html">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="nav-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Rechercher…" />
+      </div>
+      <a href="./pages/preinscription.html">
+        <button class="btn-candidater">Candidater</button>
+      </a>
+    </div>
+  </nav>
+
+
+  <!-- ═══ HERO ═══ -->
+  <div class="hero">
+
+    <div class="slide-progress" id="slideProgress"></div>
+    <div class="hero-grain"></div>
+
+    <!-- Images -->
+    <div class="slides" id="slides">
+      <div class="slide active">
+        <img src="./IMG-20230322-WA0031.jpg" alt="Campus INSITEC" />
+        <div class="slide-overlay"></div>
+      </div>
+      <div class="slide">
+        <img src="./images/IMG-20230322-WA0016.jpg" alt="Génie Informatique" />
+        <div class="slide-overlay"></div>
+      </div>
+      <div class="slide">
+        <img src="./images/IMG-20230322-WA0008.jpg" alt="Génie Électrique" />
+        <div class="slide-overlay"></div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1400&q=80" alt="Étudiants INSITEC" />
+        <div class="slide-overlay"></div>
+      </div>
+    </div>
+
+    <!-- Contenu -->
+    <div class="hero-content">
+      <div class="hero-grid">
+
+        <div class="hero-text">
+          <div class="hero-eyebrow" id="hero-eyebrow"></div>
+          <h1 class="hero-title" id="hero-title"></h1>
+          <p class="hero-desc" id="hero-desc"></p>
+          <div class="hero-btns" id="hero-btns"></div>
+        </div>
+
+        <div class="hero-card" id="hero-card">
+          <div class="card-header">
+            <div class="card-icon" id="card-icon"></div>
+            <div>
+              <div class="card-title" id="card-title"></div>
+              <div class="card-sub" id="card-sub"></div>
+            </div>
+          </div>
+          <div class="card-rows" id="card-rows"></div>
+          <div class="card-badge" id="card-badge"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Dots -->
+    <div class="hero-dots" id="heroDots"></div>
+
+    <!-- Contrôles -->
+    <div class="hero-controls">
+      <button class="ctrl-btn" id="btn-prev">←</button>
+      <button class="ctrl-btn" id="btn-pause">⏸</button>
+      <button class="ctrl-btn" id="btn-next">→</button>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="scroll-hint">
+      <span>Défiler</span>
+      <div class="scroll-line"></div>
+    </div>
+
+  </div>
+
+
+  <!-- ═══ BANDE STATS ═══ -->
+  <div class="stats-strip">
+    <div class="stat-item">
+      <div class="stat-icon">🎓</div>
+      <div>
+        <div class="stat-val">2020<sup></sup></div>
+        <div class="stat-lbl">Année de fondation</div>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">✅</div>
+      <div>
+        <div class="stat-val">100<sup>%</sup></div>
+        <div class="stat-lbl">Stage garanti</div>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">📊</div>
+      <div>
+        <div class="stat-val">98<sup>%</sup></div>
+        <div class="stat-lbl">Taux d'insertion</div>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">🌍</div>
+      <div>
+        <div class="stat-val">1<sup>+</sup></div>
+        <div class="stat-lbl">Partenaire international</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══ BENTO — Explorez l'INSITEC ═══ -->
+  <section class="bento-section">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">L'Institut</div>
+        <h2>Explorez l'INSITEC</h2>
+        <p>Formation, vie de campus, admissions — tout ce qu'il faut savoir pour rejoindre notre communauté.</p>
+      </div>
+    </div>
+
+    <div class="bento-grid">
+
+      <!-- Grande cellule — image campus -->
+      <div class="b-cell b-cell-large">
+        <div class="b-img">
+          <img src="./images/IMG-20230322-WA0001.jpg" alt="Campus INSITEC" />
+        </div>
+        <div class="b-body">
+          <div class="eyebrow">Campus · Yaoundé, Nkomo</div>
+          <h3>Bienvenue à<br>l'INSITEC</h3>
+          <a href="./pages/about-insitec.html">
+            <button class="btn-hero-primary" style="background: var(--forest); color: white;">
+              Découvrir l'Institut
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </a>
+        </div>
+      </div>
+
+      <!-- Cellule haute — Admissions -->
+      <div class="b-cell b-cell-top">
+        <div>
+          <div class="b-tag">Admissions · 2024–2025</div>
+          <h4>Inscriptions<br>ouvertes</h4>
+          <p>Candidatez dès maintenant pour la rentrée prochaine. Dossier simple, réponse rapide.</p>
+        </div>
+        <a href="./pages/preinscription.html" style="align-self:flex-start; display:flex; gap:8px; align-items:center;">
+          <div class="b-arrow">→</div>
+          <span style="font-size:12px; font-weight:600; color:rgba(255,255,255,0.6);">Déposer ma candidature</span>
+        </a>
+      </div>
+
+      <!-- Cellule basse — Partenariat international -->
+      <div class="b-cell b-cell-bottom">
+        <div>
+          <div class="b-tag">Mobilité Internationale</div>
+          <h4>Bourse ESP<br>Sfax, Tunisie</h4>
+          <p>Les meilleurs diplômés bénéficient d'une bourse pour poursuivre à l'École Supérieure Polytechnique.</p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; align-self:flex-start;">
+          <div class="b-arrow" style="border-color:rgba(255,255,255,0.4);">→</div>
+          <span style="font-size:12px; font-weight:600; color:rgba(255,255,255,0.7);">En savoir plus</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+
+  <!-- ═══ NOTRE ENGAGEMENT ═══ -->
+  <div class="engagement-section">
+
+    <div class="engage-text">
+      <div class="eyebrow">Notre engagement</div>
+      <h2>Devenez le technicien<br>que <em>l'Afrique attend</em></h2>
+      <p>Dans un continent en pleine révolution numérique et énergétique, les compétences techniques sont plus précieuses que jamais. L'INSITEC vous donne les outils pour saisir ces opportunités et vous intégrer durablement dans votre corps de métier.</p>
+
+      <div class="engage-stats">
+        <div class="engage-stat">
+          <div class="engage-stat-val">2 <sup>ans</sup></div>
+          <div class="engage-stat-lbl">Pour être opérationnel</div>
+        </div>
+        <div class="engage-stat">
+          <div class="engage-stat-val">3</div>
+          <div class="engage-stat-lbl">Filières d'excellence</div>
+        </div>
+        <div class="engage-stat">
+          <div class="engage-stat-val">100<sup>%</sup></div>
+          <div class="engage-stat-lbl">Stage garanti</div>
+        </div>
+      </div>
+
+      <div class="engage-btns">
+        <a href="./pages/preinscription.html"><button class="btn-primary">Me préinscrire →</button></a>
+        <a href="./pages/academic-programs.html"><button class="btn-ghost">Voir les programmes</button></a>
+      </div>
+    </div>
+
+    <div class="engage-visual">
+      <div class="engage-img-main">
+        <img src="./IMG-20230322-WA0031.jpg" alt="Étudiants INSITEC" />
+      </div>
+      <div class="engage-quote">
+        <p>«&nbsp;Nous ne formons pas des diplômés, nous formons des professionnels. Chaque heure de cours a été pensée avec un seul objectif&nbsp;: vous placer dans votre corps de métier.&nbsp;»</p>
+        <cite>— La Direction de l'INSITEC</cite>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- ═══ FORMATIONS ═══ -->
+  <section class="programs-section" id="programmes">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Académique</div>
+        <h2>Nos Formations</h2>
+        <p>Des cursus BTS conçus autour du métier, avec 40% de travaux pratiques et un stage garanti.</p>
+      </div>
+      <a href="./pages/academic-programs.html" class="link-all">Toutes nos formations →</a>
+    </div>
+
+    <div class="programs-grid">
+
+      <a href="./pages/formation-bts-gc.html" class="program-card">
+        <img src="./images/IMG-20230322-WA0021.jpg" alt="Génie Civil" loading="lazy" />
+        <div class="program-overlay"></div>
+        <div class="program-body">
+          <div class="program-domain">BTS · 2 ans</div>
+          <div class="program-name">Génie Civil</div>
+          <p class="program-desc">Construction, topographie, matériaux — formez-vous aux métiers du bâtiment et des travaux publics.</p>
+          <span class="program-link">Voir la formation →</span>
+        </div>
+      </a>
+
+      <a href="./pages/formation-bts-ge.html" class="program-card">
+        <img src="./images/IMG-20230322-WA0011.jpg" alt="Génie Électrique" loading="lazy" />
+        <div class="program-overlay"></div>
+        <div class="program-body">
+          <div class="program-domain">BTS · 2 ans</div>
+          <div class="program-name">Génie Électrique</div>
+          <p class="program-desc">Électrotechnique, photovoltaïque, automatisme industriel — l'énergie de demain.</p>
+          <span class="program-link">Voir la formation →</span>
+        </div>
+      </a>
+
+      <a href="./pages/formation-bts-gi.html" class="program-card">
+        <img src="./images/IMG-20230322-WA0016.jpg" alt="Génie Informatique" loading="lazy" />
+        <div class="program-overlay"></div>
+        <div class="program-body">
+          <div class="program-domain">BTS · 2 ans</div>
+          <div class="program-name">Génie Informatique</div>
+          <p class="program-desc">Développement web & mobile, réseaux, cybersécurité — maîtrisez le numérique.</p>
+          <span class="program-link">Voir la formation →</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+
+  <!-- ═══ TÉMOIGNAGES ═══ -->
+  <section class="testi-section">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Communauté</div>
+        <h2>Ils ont rejoint l'INSITEC</h2>
+        <p>La parole à ceux qui ont fait confiance à nos formations.</p>
+      </div>
+    </div>
+
+    <div class="testi-grid">
+
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p>Les travaux pratiques m'ont permis de maîtriser les outils professionnels bien avant mon stage. Dès le premier jour en entreprise, j'étais opérationnel.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">
+            <img src="./11111.png" alt="Étudiant INSITEC" loading="lazy" />
+          </div>
+          <div>
+            <div class="testi-name">Djomsi Kouam</div>
+            <div class="testi-role">BTS Génie Informatique · Promo 2023</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p>La rigueur des enseignants et les ateliers d'électrotechnique m'ont vraiment préparé aux réalités du terrain. J'ai été recruté avant même la fin de mon stage.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">
+            <img src="./11111.png" alt="Étudiant INSITEC" loading="lazy" />
+          </div>
+          <div>
+            <div class="testi-name">Nguele Fabrice</div>
+            <div class="testi-role">BTS Génie Électrique · Promo 2022</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p>Grâce au partenariat avec l'ESP de Sfax, j'ai pu poursuivre ma licence en Tunisie. Une opportunité que je n'aurais jamais imaginée en entrant à l'INSITEC.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">
+            <img src="./11111.png" alt="Étudiante INSITEC" loading="lazy" />
+          </div>
+          <div>
+            <div class="testi-name">Amina Bello</div>
+            <div class="testi-role">Licence Pro · ESP Sfax, Tunisie</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══ CAMPUS ═══ -->
+  <div class="campus-section">
+
+    <div class="campus-imgs">
+      <div class="campus-img">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&q=80" alt="Salle informatique" loading="lazy" />
+      </div>
+      <div class="campus-img">
+        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&q=80" alt="Atelier TP" loading="lazy" />
+      </div>
+      <div class="campus-img">
+        <img src="./images/IMG-20230322-WA0008.jpg" alt="Laboratoire" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="campus-text">
+      <div class="eyebrow">Infrastructures</div>
+      <h2>Un campus équipé<br>pour l'excellence</h2>
+      <p>Situé à Maetur Nkomo, à 500 m du Lycée Technique d'Ekounou, notre campus dispose d'infrastructures modernes pensées pour une pédagogie active et pratique.</p>
+
+      <ul class="facility-list">
+        <li class="facility-item">
+          <div class="fac-icon">💻</div>
+          <div>
+            <div class="fac-name">Salles Informatiques</div>
+            <div class="fac-desc">Postes récents, logiciels professionnels, connexion haut débit.</div>
+          </div>
+        </li>
+        <li class="facility-item">
+          <div class="fac-icon">⚡</div>
+          <div>
+            <div class="fac-name">Ateliers de Travaux Pratiques</div>
+            <div class="fac-desc">Équipements de génie électrique, photovoltaïque et automatisme.</div>
+          </div>
+        </li>
+        <li class="facility-item">
+          <div class="fac-icon">🏢</div>
+          <div>
+            <div class="fac-name">Espaces de Co-working</div>
+            <div class="fac-desc">Zones de travail collaboratif pour stimuler l'entrepreneuriat étudiant.</div>
+          </div>
+        </li>
+      </ul>
+
+      <button class="btn-primary">Visiter le campus →</button>
+    </div>
+
+  </div>
+
+
+  <!-- ═══ CTA BANNER ═══ -->
+  <div class="cta-banner">
+    <div class="cta-text">
+      <div class="eyebrow eyebrow-white">Rejoignez-nous</div>
+      <h2>Votre avenir commence ici</h2>
+      <p>Recevez nos actualités, les dates d'admission et les opportunités de bourses.</p>
+    </div>
+    <div class="cta-actions">
+      <div class="cta-input-wrap">
+        <input class="cta-input" type="email" placeholder="Votre adresse e-mail" />
+        <button class="btn-subscribe">S'abonner</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <span class="f-logo">INSITEC <span>·</span></span>
+        <p>Institut Supérieur de l'Innovation et de Technologie — incubateur d'emploi depuis 2020 à Yaoundé, Cameroun.<br>Agrément N°&nbsp;20-00386/MINESUP.</p>
+        <div class="footer-socials">
+          <a href="https://web.facebook.com/profile.php?id=100071743021082" class="social-icon" target="_blank">f</a>
+          <a href="#" class="social-icon">▶</a>
+          <a href="#" class="social-icon">𝕏</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Formations</h4>
+        <ul>
+          <li><a href="#">BTS Génie Civil</a></li>
+          <li><a href="#">BTS Génie Électrique</a></li>
+          <li><a href="#">BTS Génie Informatique</a></li>
+          <li><a href="#">Licence Professionnelle</a></li>
+          <li><a href="#">Formations Gratuites</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>L'Institut</h4>
+        <ul>
+          <li><a href="#">À Propos</a></li>
+          <li><a href="#">La Direction</a></li>
+          <li><a href="#">Partenaires</a></li>
+          <li><a href="#">Conditions d'Admission</a></li>
+          <li><a href="#">Actualités</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Nous Contacter</h4>
+        <p style="font-size:13px; line-height:1.9; color:rgba(255,255,255,0.55);">
+          Maetur Nkomo, 500 m du<br>Lycée Technique d'Ekounou<br>
+          Yaoundé, Cameroun<br><br>
+          📞 674 44 60 07<br>
+          📞 699 98 05 67<br>
+          💬 WhatsApp : 658 42 99 48<br>
+          ✉️ contact@insitec.cm
+        </p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2024 INSITEC. Tous droits réservés.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Politique de confidentialité</a>
+        <a href="#">Mentions légales</a>
+        <a href="#">Plan du site</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════
+       SLIDER LOGIC
+  ═══════════════════════════════════════ -->
+  <script>
+    const SLIDES_DATA = [
+      {
+        eyebrow: { text: "Bienvenue à l'INSITEC", cls: "" },
+        title: "Une formation <em>bien pensée</em><br>pour votre avenir",
+        desc: "L'Institut Supérieur de l'Innovation et de Technologie forme les techniciens et ingénieurs de demain à Yaoundé depuis 2020. Une pédagogie tournée vers le métier, une insertion garantie.",
+        btn1: { label: "Me préinscrire", color: "#1a5c2a", text: "#fff" },
+        btn2: { label: "Découvrir nos formations", icon: true },
+        card: {
+          icon: "🏛️", iconBg: "rgba(45,138,78,.20)",
+          title: "INSITEC · Yaoundé",
+          sub: "Institut supérieur agréé MINESUP",
+          rows: [
+            { key: "Fondé en",   val: "2020" },
+            { key: "Cycles",     val: "BTS · Licence · Master" },
+            { key: "Campus",     val: "Nkomo, Ekounou" },
+            { key: "Agrément",   val: "N° 20-00386/MINESUP" },
+          ],
+          badge: { label: "Établissement officiel", bg: "rgba(45,138,78,.18)", color: "#a8e6ba", border: "rgba(45,138,78,.28)" }
+        }
+      },
+      {
+        eyebrow: { text: "Génie Informatique · BTS & Licence", cls: "eyebrow-blue" },
+        title: "Devenez <em>développeur</em><br>ou administrateur réseaux",
+        desc: "Programmation, développement web et mobile, cybersécurité, réseaux — maîtrisez les outils du numérique en 2 ans de formation intensive avec 40% de travaux pratiques.",
+        btn1: { label: "Voir la formation", color: "#1d4ed8", text: "#fff" },
+        btn2: { label: "Déposer ma candidature", icon: true },
+        card: {
+          icon: "💻", iconBg: "rgba(37,99,235,.22)",
+          title: "BTS Génie Informatique",
+          sub: "Formation · 2 ans · Bac+2",
+          rows: [
+            { key: "Durée",     val: "4 semestres" },
+            { key: "TP & Projets", val: "40% des heures" },
+            { key: "Stage",     val: "100% garanti" },
+            { key: "Débouchés", val: "Dev, Réseaux, Sécu" },
+          ],
+          badge: { label: "Inscriptions ouvertes", bg: "rgba(37,99,235,.16)", color: "#93c5fd", border: "rgba(37,99,235,.26)" }
+        }
+      },
+      {
+        eyebrow: { text: "Génie Électrique & Thermique", cls: "eyebrow-gold" },
+        title: "Maîtrisez l'énergie<br>de <em>demain</em>",
+        desc: "Électrotechnique, installations photovoltaïques, automatisme industriel — l'INSITEC vous prépare aux métiers de l'énergie et de l'électricité en pleine croissance en Afrique.",
+        btn1: { label: "Voir la formation", color: "#b8862a", text: "#fff" },
+        btn2: { label: "Formation gratuite disponible", icon: false },
+        card: {
+          icon: "☀️", iconBg: "rgba(200,146,42,.22)",
+          title: "BTS Génie Électrique",
+          sub: "Formation · 2 ans · Bac+2",
+          rows: [
+            { key: "Spécialité", val: "Photovoltaïque & Auto." },
+            { key: "Ateliers",   val: "Matériel professionnel" },
+            { key: "Stage",      val: "En entreprise partenaire" },
+            { key: "Poursuite",  val: "Licence Pro. disponible" },
+          ],
+          badge: { label: "Génie Électrique", bg: "rgba(200,146,42,.16)", color: "#e8b84b", border: "rgba(200,146,42,.26)" }
+        }
+      },
+      {
+        eyebrow: { text: "Mobilité Internationale · Bourse disponible", cls: "" },
+        title: "Votre diplôme ouvre<br>des portes <em>partout</em>",
+        desc: "Les meilleurs diplômés de l'INSITEC bénéficient d'une bourse pour poursuivre leurs études à l'École Supérieure Polytechnique de Sfax en Tunisie.",
+        btn1: { label: "En savoir plus", color: "#1a5c2a", text: "#fff" },
+        btn2: { label: "Voir les conditions", icon: true },
+        card: {
+          icon: "🌍", iconBg: "rgba(255,255,255,.14)",
+          title: "Bourse Internationale",
+          sub: "ESP Sfax · Tunisie",
+          rows: [
+            { key: "Partenaire", val: "École Sup. Polytechnique" },
+            { key: "Pays",       val: "Sfax, Tunisie 🇹🇳" },
+            { key: "Niveau",     val: "Post-BTS → Licence" },
+            { key: "Condition",  val: "Mérite académique" },
+          ],
+          badge: { label: "Mobilité internationale", bg: "rgba(255,255,255,.10)", color: "rgba(255,255,255,.80)", border: "rgba(255,255,255,.18)" }
+        }
+      }
+    ];
+
+    const DURATION = 6000;
+    let current = 0, playing = true, timer = null;
+    const total = SLIDES_DATA.length;
+
+    /* DOM refs */
+    const slidesEl   = document.getElementById("slides");
+    const progBar    = document.getElementById("slideProgress");
+    const dotsNav    = document.getElementById("heroDots");
+    const eyebrowEl  = document.getElementById("hero-eyebrow");
+    const titleEl    = document.getElementById("hero-title");
+    const descEl     = document.getElementById("hero-desc");
+    const btnsEl     = document.getElementById("hero-btns");
+    const cardEl     = document.getElementById("hero-card");
+    const cardIcon   = document.getElementById("card-icon");
+    const cardTitle  = document.getElementById("card-title");
+    const cardSub    = document.getElementById("card-sub");
+    const cardRows   = document.getElementById("card-rows");
+    const cardBadge  = document.getElementById("card-badge");
+    const btnPrev    = document.getElementById("btn-prev");
+    const btnNext    = document.getElementById("btn-next");
+    const btnPause   = document.getElementById("btn-pause");
+
+    /* Build progress segments + dots */
+    for (let i = 0; i < total; i++) {
+      const seg = document.createElement("div");
+      seg.className = "progress-seg";
+      const fill = document.createElement("div");
+      fill.className = "progress-seg-fill";
+      seg.appendChild(fill);
+      progBar.appendChild(seg);
+
+      const dot = document.createElement("div");
+      dot.className = "dot-nav" + (i === 0 ? " active" : "");
+      dot.addEventListener("click", () => goTo(i, true));
+      dotsNav.appendChild(dot);
+    }
+
+    function getSegs()  { return progBar.querySelectorAll(".progress-seg-fill"); }
+    function getDots()  { return dotsNav.querySelectorAll(".dot-nav"); }
+    function getSlides(){ return slidesEl.querySelectorAll(".slide"); }
+
+    function hideContent() {
+      eyebrowEl.classList.remove("show");
+      titleEl.classList.remove("show");
+      descEl.classList.remove("show");
+      btnsEl.classList.remove("show");
+      cardEl.classList.remove("show");
+    }
+    function showContent() {
+      setTimeout(() => eyebrowEl.classList.add("show"), 20);
+      setTimeout(() => titleEl.classList.add("show"), 60);
+      setTimeout(() => descEl.classList.add("show"), 100);
+      setTimeout(() => btnsEl.classList.add("show"), 140);
+      setTimeout(() => cardEl.classList.add("show"), 80);
+    }
+
+    function render(idx) {
+      const s = SLIDES_DATA[idx];
+      eyebrowEl.className = "hero-eyebrow " + (s.eyebrow.cls || "");
+      eyebrowEl.textContent = s.eyebrow.text;
+      titleEl.innerHTML = s.title;
+      descEl.textContent = s.desc;
+
+      btnsEl.innerHTML = "";
+      const b1 = document.createElement("button");
+      b1.className = "btn-hero-primary";
+      b1.style.background = s.btn1.color;
+      b1.style.color = s.btn1.text;
+      b1.innerHTML = s.btn1.label + `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`;
+      btnsEl.appendChild(b1);
+
+      const b2 = document.createElement("button");
+      b2.className = "btn-hero-secondary";
+      b2.innerHTML = s.btn2.label + (s.btn2.icon ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>` : "");
+      btnsEl.appendChild(b2);
+
+      cardIcon.textContent = s.card.icon;
+      cardIcon.style.background = s.card.iconBg;
+      cardTitle.textContent = s.card.title;
+      cardSub.textContent = s.card.sub;
+      cardRows.innerHTML = s.card.rows.map(r =>
+        `<div class="card-row"><span class="card-key">${r.key}</span><span class="card-val">${r.val}</span></div>`
+      ).join("");
+      cardBadge.textContent = s.card.badge.label;
+      cardBadge.style.background = s.card.badge.bg;
+      cardBadge.style.color = s.card.badge.color;
+      cardBadge.style.border = "1px solid " + s.card.badge.border;
+    }
+
+    function startProgress(idx) {
+      const segs = getSegs();
+      segs.forEach((s, i) => {
+        if (i < idx) {
+          s.style.transitionDuration = "0ms"; s.style.width = "100%";
+        } else if (i > idx) {
+          s.style.transitionDuration = "0ms"; s.style.width = "0%";
+        } else {
+          s.style.transitionDuration = "0ms"; s.style.width = "0%";
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            s.style.transitionDuration = DURATION + "ms";
+            s.style.width = "100%";
+          }));
+        }
+      });
+    }
+
+    function goTo(idx, userAction = false) {
+      hideContent();
+      clearTimeout(timer);
+      setTimeout(() => {
+        current = (idx + total) % total;
+        getSlides().forEach((s, i) => s.classList.toggle("active", i === current));
+        getDots().forEach((d, i) => d.classList.toggle("active", i === current));
+        render(current);
+        showContent();
+        startProgress(current);
+        if (playing) timer = setTimeout(() => goTo(current + 1), DURATION);
+      }, 80);
+    }
+
+    function togglePause() {
+      playing = !playing;
+      btnPause.textContent = playing ? "⏸" : "▶";
+      if (playing) { goTo(current); }
+      else {
+        clearTimeout(timer);
+        const segs = getSegs();
+        const fill = segs[current];
+        const w = (fill.getBoundingClientRect().width / fill.parentElement.getBoundingClientRect().width) * 100;
+        fill.style.transitionDuration = "0ms";
+        fill.style.width = w + "%";
+      }
+    }
+
+    btnNext.addEventListener("click", () => goTo(current + 1, true));
+    btnPrev.addEventListener("click", () => goTo(current - 1, true));
+    btnPause.addEventListener("click", togglePause);
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") goTo(current + 1, true);
+      if (e.key === "ArrowLeft")  goTo(current - 1, true);
+      if (e.key === " ") { e.preventDefault(); togglePause(); }
+    });
+
+    let touchStartX = 0;
+    document.querySelector(".hero").addEventListener("touchstart", e => { touchStartX = e.touches[0].clientX; });
+    document.querySelector(".hero").addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 50) dx < 0 ? goTo(current + 1, true) : goTo(current - 1, true);
+    });
+
+    /* Init */
+    render(0);
+    showContent();
+    startProgress(0);
+    timer = setTimeout(() => goTo(1), DURATION);
+  </script>
+
+</body>
+</html>

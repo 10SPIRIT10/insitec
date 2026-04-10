@@ -1,0 +1,545 @@
+/* ══════════════════════════════════
+   HERO SLIDER
+══════════════════════════════════ */
+.hero {
+  position: relative;
+  height: 98vh;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--gold) 25%,
+    var(--gold) 75%,
+    transparent 100%
+  );
+  z-index: 20;
+}
+
+/* ── SLIDES IMAGES ── */
+.slides {
+  position: absolute;
+  inset: 0;
+}
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.slide.active {
+  opacity: 1;
+}
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+  transition: transform 7s ease-out;
+}
+.slide.active img {
+  transform: scale(1);
+}
+
+/* ── OVERLAYS ── */
+.slide-overlay {
+  position: absolute;
+  inset: 0;
+}
+/* Chaque slide a son overlay custom */
+.slide:nth-child(1) .slide-overlay {
+  background: linear-gradient(
+    105deg,
+    rgba(10, 26, 15, 0.92) 0%,
+    rgba(10, 26, 15, 0.65) 45%,
+    rgba(10, 26, 15, 0.15) 100%
+  );
+}
+.slide:nth-child(2) .slide-overlay {
+  background: linear-gradient(
+    105deg,
+    rgba(10, 20, 40, 0.92) 0%,
+    rgba(10, 20, 40, 0.65) 45%,
+    rgba(10, 20, 40, 0.1) 100%
+  );
+}
+.slide:nth-child(3) .slide-overlay {
+  background: linear-gradient(
+    105deg,
+    rgba(30, 16, 6, 0.9) 0%,
+    rgba(30, 16, 6, 0.6) 45%,
+    rgba(30, 16, 6, 0.1) 100%
+  );
+}
+.slide:nth-child(4) .slide-overlay {
+  background: linear-gradient(
+    105deg,
+    rgba(10, 26, 15, 0.92) 0%,
+    rgba(10, 26, 15, 0.65) 45%,
+    rgba(10, 26, 15, 0.12) 100%
+  );
+}
+
+/* Dot grid texture */
+.hero-dots {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.032) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+}
+
+/* ── CONTENT LAYER ── */
+.hero-content {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 52px 110px;
+}
+
+/* ── SLIDE COUNTER + PROGRESS ── */
+.slide-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  gap: 4px;
+  padding: 0;
+}
+.progress-seg {
+  flex: 1;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+.progress-seg-fill {
+  height: 100%;
+  background: var(--green-l);
+  width: 0%;
+  transition: width linear;
+}
+.progress-seg-fill.filled {
+  width: 100%;
+  transition: none;
+}
+.progress-seg-fill.active {
+  width: 100%;
+}
+
+/* ── MAIN TEXT BLOCK ── */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 48px;
+  align-items: flex-end;
+}
+
+.text-block {
+}
+
+/* Eyebrow animée */
+.slide-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.5s 0.1s,
+    transform 0.5s 0.1s;
+}
+.slide-eyebrow.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Couleur eyebrow par slide */
+.eyebrow-green {
+  color: var(--green-xl);
+}
+.eyebrow-blue {
+  color: #93c5fd;
+}
+.eyebrow-gold {
+  color: var(--gold-l);
+}
+.eyebrow-white {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.slide-eyebrow-dot {
+  width: 24px;
+  height: 1px;
+  flex-shrink: 0;
+}
+.dot-green {
+  background: var(--green-l);
+}
+.dot-blue {
+  background: #60a5fa;
+}
+.dot-gold {
+  background: var(--gold-l);
+}
+.dot-white {
+  background: var(--white);
+}
+
+/* Titre principal animé */
+.slide-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.08;
+  margin-bottom: 18px;
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.6s 0.22s,
+    transform 0.6s 0.22s;
+}
+.slide-title.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.slide-title em {
+  font-style: italic;
+  color: #e8b84b;
+}
+
+/* Description */
+.slide-desc {
+  font-size: 15.5px;
+  color: var(--muted);
+  line-height: 1.78;
+  font-weight: 600;
+  max-width: 560px;
+  margin-bottom: 32px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s 0.34s,
+    transform 0.6s 0.34s;
+}
+.slide-desc.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Boutons — animés + contenu change */
+.slide-btns {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.55s 0.46s,
+    transform 0.55s 0.46s;
+}
+.slide-btns.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.btn-primary-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 28px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  transition:
+    filter 0.2s,
+    transform 0.15s;
+}
+.btn-primary-hero:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+.btn-primary-hero svg {
+  width: 15px;
+  height: 15px;
+}
+
+.btn-secondary-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border-radius: 8px;
+  padding: 13px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.82);
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.btn-secondary-hero:hover {
+  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.08);
+}
+.btn-secondary-hero svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ── RIGHT PANEL: Info card animée ── */
+.info-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 26px 24px;
+  opacity: 0;
+  transform: translateX(20px);
+  transition:
+    opacity 0.6s 0.3s,
+    transform 0.6s 0.3s;
+
+  position: absolute;
+  top: 150px;
+  right: 61px;
+  width: 280px;
+}
+
+.info-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 20px;
+  right: 20px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  opacity: 0.6;
+}
+
+.info-card.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+.info-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.info-card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+.info-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+}
+.info-card-sub {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 2px;
+}
+.info-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.info-row:last-child {
+  border-bottom: none;
+}
+.info-row-key {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.48);
+}
+.info-row-val {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+}
+.info-card-badge {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 5px;
+  padding: 6px 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+/* ── SLIDE NUMBER ── */
+.slide-counter {
+  position: absolute;
+  bottom: 88px;
+  right: 60px;
+  z-index: 15;
+  font-family: "Playfair Display", serif;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.38);
+  letter-spacing: 0.08em;
+}
+.slide-counter .current {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1;
+}
+
+/* ── CONTROLS ── */
+.hero-controls {
+  position: absolute;
+  bottom: 100px;
+  right: 140px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ctrl-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--white);
+  font-size: 10px;
+  transition: background 0.2s;
+  backdrop-filter: blur(8px);
+}
+.ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+.ctrl-pause {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--white);
+  font-size: 13px;
+  transition: background 0.2s;
+  backdrop-filter: blur(8px);
+}
+.ctrl-pause:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ── DOTS NAV ── */
+.dots-nav {
+  position: absolute;
+  bottom: 44px;
+  left: 52px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dot-nav {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.dot-nav.active {
+  width: 28px;
+  border-radius: 4px;
+  background: var(--green-l);
+}
+
+/* ── SCROLL HINT ── */
+.scroll-hint {
+  position: absolute;
+  bottom: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+.scroll-line::after {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--green-l);
+  animation: scrollDown 2s ease-in-out infinite;
+}
+@keyframes scrollDown {
+  0% {
+    top: -100%;
+  }
+  100% {
+    top: 200%;
+  }
+}
+.scroll-hint span {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+}

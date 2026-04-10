@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BTS Génie Informatique — INSITEC</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:    #0f1e3d;
+  --navy-m:  #1a2d5a;
+  --blue:    #2563eb;
+  --blue-l:  #3b82f6;
+  --gold:    #c8922a;
+  --gold-l:  #e8b84b;
+  --white:   #ffffff;
+  --cream:   #faf8f5;
+  --light:   #f4f6fa;
+  --text:    #0f1117;
+  --muted:   #6b7280;
+  --border:  #e2e8f0;
+  --green:   #16a34a;
+  --radius:  10px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text); background: var(--white); }
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+
+/* ═══ NAV ═══ */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--navy);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 56px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Playfair Display', serif;
+  color: var(--white); font-size: 16px; font-weight: 700;
+}
+.nav-badge {
+  background: var(--gold); color: var(--white);
+  font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
+  padding: 3px 9px; border-radius: 4px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.nav-links { display: flex; gap: 24px; list-style: none; }
+.nav-links a { color: rgba(255,255,255,0.75); font-size: 13px; font-weight: 500; transition: color .2s; }
+.nav-links a:hover { color: var(--white); }
+.nav-right { display: flex; gap: 12px; }
+.btn-nav-outline {
+  border: 1.5px solid rgba(255,255,255,0.35); background: none;
+  color: var(--white); border-radius: 6px; padding: 7px 16px;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif; transition: border-color .2s, background .2s;
+}
+.btn-nav-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.07); }
+.btn-nav-cta {
+  background: var(--blue); color: var(--white);
+  border: none; border-radius: 6px; padding: 7px 18px;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif; transition: background .2s;
+}
+.btn-nav-cta:hover { background: #1d4ed8; }
+
+/* ═══ HERO ═══ */
+.hero {
+  background: var(--navy);
+  position: relative; overflow: hidden;
+  padding: 0;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=1400&q=80');
+  background-size: cover; background-position: center;
+  opacity: 0.14;
+}
+/* Dot grid */
+.hero-dots {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.055) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+/* Diagonal accent */
+.hero-diagonal {
+  position: absolute; right: 0; top: 0; bottom: 0; width: 38%;
+  background: linear-gradient(to bottom-left, rgba(37,99,235,0.12) 0%, transparent 70%);
+}
+.hero-inner {
+  position: relative; z-index: 2;
+  padding: 52px 48px 0;
+  display: grid; grid-template-columns: 1fr 400px;
+  gap: 48px; align-items: end;
+}
+/* Breadcrumb */
+.breadcrumb {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: rgba(255,255,255,0.45);
+  margin-bottom: 20px;
+}
+.breadcrumb a { color: rgba(255,255,255,0.55); transition: color .2s; }
+.breadcrumb a:hover { color: var(--white); }
+.breadcrumb .sep { font-size: 10px; }
+.breadcrumb .current { color: rgba(255,255,255,0.80); font-weight: 500; }
+
+.hero-left { padding-bottom: 52px; }
+.hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  border-radius: 20px; padding: 5px 12px; font-size: 11.5px; font-weight: 600;
+}
+.tag-cycle { background: rgba(200,146,42,0.18); border: 1px solid rgba(200,146,42,0.30); color: var(--gold-l); }
+.tag-domaine { background: rgba(37,99,235,0.18); border: 1px solid rgba(37,99,235,0.30); color: #93c5fd; }
+.tag-status { background: rgba(22,163,74,0.18); border: 1px solid rgba(22,163,74,0.30); color: #86efac; }
+
+.hero-left h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 44px; font-weight: 700; color: var(--white);
+  line-height: 1.12; margin-bottom: 14px;
+}
+.hero-left h1 em { font-style: italic; color: #60a5fa; }
+.hero-left p {
+  font-size: 15px; color: rgba(255,255,255,0.68);
+  line-height: 1.75; max-width: 540px; margin-bottom: 28px;
+}
+.hero-meta {
+  display: flex; gap: 28px; flex-wrap: wrap;
+}
+.hero-meta-item {
+  display: flex; align-items: center; gap: 9px;
+}
+.hm-icon {
+  width: 34px; height: 34px; border-radius: 8px;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+  display: flex; align-items: center; justify-content: center; font-size: 15px;
+}
+.hm-label { font-size: 10px; color: rgba(255,255,255,0.42); text-transform: uppercase; letter-spacing: 0.09em; }
+.hm-val { font-size: 14px; font-weight: 700; color: var(--white); margin-top: 1px; }
+
+/* Hero card */
+.hero-card {
+  background: var(--white); border-radius: 16px 16px 0 0;
+  padding: 28px 28px 0; align-self: end;
+  box-shadow: 0 -8px 40px rgba(0,0,0,0.18);
+}
+.hero-card-img {
+  border-radius: 10px; overflow: hidden; height: 170px; margin-bottom: 22px;
+}
+.hero-card-img img { width: 100%; height: 100%; object-fit: cover; }
+.hero-card-price {
+  display: flex; align-items: baseline; gap: 6px; margin-bottom: 8px;
+}
+.hcp-label { font-size: 12px; color: var(--muted); }
+.hcp-amount {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 700; color: var(--navy);
+}
+.hcp-period { font-size: 12px; color: var(--muted); }
+.hero-card-note { font-size: 12px; color: var(--green); font-weight: 600; margin-bottom: 20px; }
+.btn-inscrit {
+  width: 100%; background: var(--navy); color: var(--white);
+  border: none; border-radius: 8px; padding: 14px;
+  font-size: 14px; font-weight: 800; cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: background .2s; margin-bottom: 12px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-inscrit:hover { background: #1a3470; }
+.btn-brochure {
+  width: 100%; background: none; color: var(--navy);
+  border: 1.5px solid var(--border); border-radius: 8px; padding: 12px;
+  font-size: 13.5px; font-weight: 600; cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: border-color .2s; margin-bottom: 20px;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+}
+.btn-brochure:hover { border-color: var(--navy); }
+.hero-card-features { display: flex; flex-direction: column; gap: 9px; padding-bottom: 24px; }
+.hcf-row {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; color: var(--muted);
+}
+.hcf-check {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: #dcfce7; color: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 800; flex-shrink: 0;
+}
+
+/* ═══ TABS NAV ═══ */
+.tabs-nav {
+  position: sticky; top: 56px; z-index: 90;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 48px;
+  display: flex; gap: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.tab-link {
+  padding: 0 20px; height: 48px;
+  display: flex; align-items: center;
+  font-size: 13.5px; font-weight: 500; color: var(--muted);
+  border-bottom: 3px solid transparent;
+  cursor: pointer; transition: color .18s;
+  white-space: nowrap; text-decoration: none;
+}
+.tab-link:hover { color: var(--navy); }
+.tab-link.active { color: var(--blue); border-bottom-color: var(--blue); font-weight: 700; }
+
+/* ═══ BODY LAYOUT ═══ */
+.body-layout {
+  display: grid; grid-template-columns: 1fr 360px;
+  gap: 0; max-width: 1200px; margin: 0 auto;
+  padding: 0 48px;
+}
+
+/* ═══ MAIN CONTENT ═══ */
+.main-content { padding: 56px 48px 56px 0; border-right: 1px solid var(--border); }
+
+.content-section { margin-bottom: 56px; }
+.section-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-label::after { content: ''; flex: 0 0 32px; height: 2px; background: var(--gold); border-radius: 2px; }
+.content-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 700; margin-bottom: 16px; line-height: 1.25;
+}
+.content-section p {
+  font-size: 14.5px; color: var(--muted); line-height: 1.8; margin-bottom: 14px;
+}
+
+/* Objectifs list */
+.obj-list { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.obj-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 14px 16px; border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  transition: border-color .18s, background .18s;
+}
+.obj-item:hover { border-color: #bcd0f5; background: #f8faff; }
+.obj-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--navy); color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 800; flex-shrink: 0;
+}
+.obj-text { font-size: 14px; line-height: 1.6; padding-top: 3px; }
+
+/* ═══ PROGRAMME ACCORDION ═══ */
+.programme-tabs { display: flex; gap: 8px; margin-bottom: 24px; }
+.prog-tab {
+  padding: 8px 18px; border-radius: 20px;
+  border: 1.5px solid var(--border); font-size: 13px; font-weight: 600;
+  color: var(--muted); cursor: pointer; background: var(--white);
+  transition: all .18s;
+}
+.prog-tab.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+
+.prog-pane { display: none; }
+.prog-pane.active { display: block; }
+
+.accordion { display: flex; flex-direction: column; gap: 8px; }
+.acc-item {
+  border: 1.5px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; transition: border-color .18s;
+}
+.acc-item.open { border-color: var(--blue); }
+.acc-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px; cursor: pointer;
+  background: var(--white); transition: background .15s;
+}
+.acc-head:hover { background: var(--light); }
+.acc-head-left { display: flex; align-items: center; gap: 12px; }
+.acc-sem {
+  background: var(--navy); color: var(--white);
+  font-size: 10px; font-weight: 800; letter-spacing: 0.08em;
+  padding: 3px 9px; border-radius: 4px; flex-shrink: 0;
+}
+.acc-title { font-size: 14.5px; font-weight: 700; }
+.acc-hours { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.acc-chevron {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--light); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: var(--muted);
+  transition: transform .25s, background .18s;
+  flex-shrink: 0;
+}
+.acc-item.open .acc-chevron { transform: rotate(180deg); background: var(--blue); color: var(--white); border-color: var(--blue); }
+.acc-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height .35s cubic-bezier(.4,0,.2,1);
+}
+.acc-item.open .acc-body { max-height: 600px; }
+.acc-body-inner { padding: 0 20px 20px; border-top: 1px solid var(--border); }
+.module-list { display: flex; flex-direction: column; gap: 0; margin-top: 14px; }
+.module-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+  gap: 12px;
+}
+.module-row:last-child { border-bottom: none; }
+.module-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--blue); flex-shrink: 0;
+}
+.module-name { font-size: 13.5px; flex: 1; }
+.module-coef {
+  font-size: 11.5px; color: var(--muted);
+  background: var(--light); border-radius: 4px; padding: 2px 8px;
+  white-space: nowrap;
+}
+.module-type {
+  font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 4px;
+  white-space: nowrap;
+}
+.type-cm { background: #dbeafe; color: #1d4ed8; }
+.type-td { background: #dcfce7; color: #15803d; }
+.type-tp { background: #fef9c3; color: #854d0e; }
+
+/* ═══ DÉBOUCHÉS ═══ */
+.metiers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.metier-card {
+  border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: 18px 16px; display: flex; align-items: flex-start; gap: 12px;
+  transition: border-color .18s, box-shadow .18s, transform .18s;
+}
+.metier-card:hover { border-color: #bcd0f5; box-shadow: 0 4px 16px rgba(37,99,235,0.08); transform: translateY(-2px); }
+.metier-icon {
+  width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0;
+  background: var(--light); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+}
+.metier-name { font-size: 13.5px; font-weight: 700; margin-bottom: 3px; }
+.metier-sector { font-size: 12px; color: var(--muted); }
+
+/* ═══ STATS SECTION ═══ */
+.stats-row {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 16px; margin-top: 24px;
+}
+.stat-box {
+  background: var(--navy); border-radius: var(--radius);
+  padding: 22px 18px; text-align: center;
+}
+.stat-box-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px; font-weight: 700; color: var(--white);
+  line-height: 1; margin-bottom: 6px;
+}
+.stat-box-val span { font-size: 18px; color: var(--gold-l); }
+.stat-box-label { font-size: 12px; color: rgba(255,255,255,0.50); line-height: 1.4; }
+
+/* ═══ TEMOIGNAGES ═══ */
+.testi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.testi-card {
+  background: var(--cream); border-radius: var(--radius);
+  padding: 22px 20px; border: 1.5px solid var(--border);
+}
+.testi-quote { font-size: 28px; color: var(--blue); opacity: 0.35; line-height: 1; margin-bottom: 10px; }
+.testi-text { font-size: 13.5px; line-height: 1.7; margin-bottom: 16px; }
+.testi-author { display: flex; align-items: center; gap: 10px; }
+.testi-avatar {
+  width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+}
+.testi-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.testi-name { font-size: 13px; font-weight: 700; }
+.testi-promo { font-size: 11.5px; color: var(--muted); }
+
+/* ═══ SIDEBAR ═══ */
+.sidebar { padding: 40px 0 56px 40px; }
+
+/* Sticky wrapper */
+.sidebar-sticky { position: sticky; top: 116px; display: flex; flex-direction: column; gap: 20px; }
+
+.sidebar-card {
+  border: 1.5px solid var(--border); border-radius: var(--radius);
+  overflow: hidden;
+}
+.sidebar-card-head {
+  background: var(--navy); padding: 14px 18px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(255,255,255,0.75);
+}
+.sidebar-card-body { padding: 18px; }
+
+/* Infos clés */
+.info-rows { display: flex; flex-direction: column; gap: 0; }
+.info-row {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  padding: 11px 0; border-bottom: 1px solid var(--border); gap: 12px;
+}
+.info-row:last-child { border-bottom: none; }
+.info-key {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12.5px; color: var(--muted);
+}
+.info-key .ik { font-size: 15px; }
+.info-val { font-size: 13px; font-weight: 700; text-align: right; }
+
+/* Conditions */
+.cond-list { display: flex; flex-direction: column; gap: 8px; }
+.cond-item {
+  display: flex; align-items: flex-start; gap: 9px;
+  font-size: 13px; line-height: 1.55;
+}
+.cond-icon {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: #dcfce7; color: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 800; flex-shrink: 0; margin-top: 1px;
+}
+
+/* Contacts */
+.contact-rows { display: flex; flex-direction: column; gap: 10px; }
+.contact-row {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px;
+}
+.contact-row .cr-icon { font-size: 16px; flex-shrink: 0; }
+.contact-row a { color: var(--blue); font-weight: 500; }
+
+/* CTA sidebar */
+.sidebar-cta {
+  background: linear-gradient(135deg, var(--navy) 0%, #1d4ed8 100%);
+  border-radius: var(--radius); padding: 24px 20px; text-align: center;
+}
+.sidebar-cta h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--white); font-size: 18px; font-weight: 700; margin-bottom: 8px;
+}
+.sidebar-cta p { color: rgba(255,255,255,0.65); font-size: 13px; line-height: 1.6; margin-bottom: 18px; }
+.btn-cta-sidebar {
+  width: 100%; background: var(--white); color: var(--navy);
+  border: none; border-radius: 7px; padding: 12px;
+  font-size: 13.5px; font-weight: 800; cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif; transition: background .2s;
+  margin-bottom: 10px;
+}
+.btn-cta-sidebar:hover { background: #f0f5ff; }
+.btn-cta-outline {
+  width: 100%; background: transparent; color: rgba(255,255,255,0.80);
+  border: 1.5px solid rgba(255,255,255,0.30); border-radius: 7px; padding: 10px;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif; transition: border-color .2s;
+}
+.btn-cta-outline:hover { border-color: rgba(255,255,255,0.70); }
+
+/* Autres formations */
+.other-list { display: flex; flex-direction: column; gap: 0; }
+.other-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 0; border-bottom: 1px solid var(--border);
+  cursor: pointer; transition: background .15s; border-radius: 6px;
+}
+.other-item:last-child { border-bottom: none; }
+.other-item:hover { background: var(--light); padding-left: 6px; }
+.other-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: var(--light); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0;
+}
+.other-name { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+.other-cycle { font-size: 11.5px; color: var(--muted); }
+.other-arrow { margin-left: auto; color: var(--muted); font-size: 16px; }
+
+/* ═══ PARTENAIRES BANNER ═══ */
+.partners-banner {
+  background: var(--light); border-top: 1px solid var(--border);
+  padding: 32px 48px;
+  display: flex; align-items: center; gap: 32px;
+}
+.partners-banner h4 {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--muted); flex-shrink: 0;
+}
+.partners-logos { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+.partner-logo-pill {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: 8px; padding: 8px 18px;
+  font-size: 13px; font-weight: 700; color: var(--navy);
+  display: flex; align-items: center; gap: 8px;
+  transition: border-color .18s, box-shadow .18s;
+}
+.partner-logo-pill:hover { border-color: #bcd0f5; box-shadow: 0 2px 10px rgba(37,99,235,0.08); }
+
+/* ═══ CTA BANNER (identique home) ═══ */
+.cta-banner {
+  background: linear-gradient(135deg, var(--navy) 0%, #2563eb 100%);
+  padding: 52px 48px;
+  display: flex; align-items: center; justify-content: space-between; gap: 40px;
+}
+.cta-banner h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--white); font-size: 30px; margin-bottom: 8px;
+}
+.cta-banner p { color: rgba(255,255,255,0.70); font-size: 14.5px; line-height: 1.6; max-width: 480px; }
+.cta-btns { display: flex; gap: 12px; flex-shrink: 0; }
+.btn-cta-white {
+  background: var(--white); color: var(--navy);
+  border: none; border-radius: 8px; padding: 13px 28px;
+  font-size: 14px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: background .2s;
+}
+.btn-cta-white:hover { background: #f0f5ff; }
+.btn-cta-ghost {
+  background: transparent; color: var(--white);
+  border: 1.5px solid rgba(255,255,255,0.40); border-radius: 8px; padding: 13px 24px;
+  font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: border-color .2s;
+}
+.btn-cta-ghost:hover { border-color: rgba(255,255,255,0.80); }
+
+/* ═══ FOOTER ═══ */
+footer {
+  background: #0a1020; color: rgba(255,255,255,0.65);
+  padding: 48px 48px 28px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px;
+  padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 24px;
+}
+.f-logo {
+  font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700;
+  color: var(--white); display: flex; align-items: center; gap: 9px; margin-bottom: 14px;
+}
+.footer-brand p { font-size: 13px; line-height: 1.7; max-width: 230px; margin-bottom: 18px; }
+.footer-socials { display: flex; gap: 8px; }
+.social-pill {
+  border: 1px solid rgba(255,255,255,0.14); border-radius: 6px;
+  padding: 6px 12px; font-size: 12px; font-weight: 600;
+  color: rgba(255,255,255,0.60); cursor: pointer; transition: all .18s;
+}
+.social-pill:hover { border-color: rgba(255,255,255,0.40); color: var(--white); }
+.footer-col h4 { color: var(--white); font-size: 13px; font-weight: 700; margin-bottom: 14px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.footer-col li a { font-size: 12.5px; color: rgba(255,255,255,0.55); transition: color .2s; }
+.footer-col li a:hover { color: var(--white); }
+.footer-bottom { display: flex; justify-content: space-between; font-size: 11.5px; color: rgba(255,255,255,0.35); }
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-tags   { animation: fadeUp .6s .05s ease both; }
+.hero-left h1{ animation: fadeUp .7s .12s ease both; }
+.hero-left p { animation: fadeUp .7s .22s ease both; }
+.hero-meta   { animation: fadeUp .7s .30s ease both; }
+.hero-card   { animation: fadeUp .7s .10s ease both; }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="nav-logo">
+    <span class="nav-badge">INSITEC</span>
+    Institut de l'Innovation &amp; Technologie
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Accueil</a></li>
+    <li><a href="#">Formations</a></li>
+    <li><a href="#">À Propos</a></li>
+    <li><a href="#">Admissions</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-nav-outline">Se connecter</button>
+    <button class="btn-nav-cta">Candidater →</button>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-diagonal"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="breadcrumb">
+        <a href="#">Accueil</a>
+        <span class="sep">›</span>
+        <a href="#">Formations</a>
+        <span class="sep">›</span>
+        <a href="#">Cycle BTS</a>
+        <span class="sep">›</span>
+        <span class="current">Génie Informatique</span>
+      </div>
+
+      <div class="hero-tags">
+        <span class="hero-tag tag-cycle">🎓 BTS — Bac+2</span>
+        <span class="hero-tag tag-domaine">💻 Génie Informatique</span>
+        <span class="hero-tag tag-status">✓ Inscriptions ouvertes</span>
+      </div>
+
+      <h1>BTS <em>Génie</em><br>Informatique</h1>
+      <p>Une formation intensive de deux ans alliant théorie solide et pratique intensive, pour faire de vous un technicien supérieur opérationnel dans les métiers du numérique et des systèmes d'information.</p>
+
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <div class="hm-icon">⏱️</div>
+          <div>
+            <div class="hm-label">Durée</div>
+            <div class="hm-val">2 ans</div>
+          </div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hm-icon">🗓️</div>
+          <div>
+            <div class="hm-label">Rentrée</div>
+            <div class="hm-val">Oct. 2025</div>
+          </div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hm-icon">🏛️</div>
+          <div>
+            <div class="hm-label">Format</div>
+            <div class="hm-val">Présentiel</div>
+          </div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hm-icon">📍</div>
+          <div>
+            <div class="hm-label">Lieu</div>
+            <div class="hm-val">Yaoundé, Nkomo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD -->
+    <div class="hero-card">
+      <div class="hero-card-img">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500&q=80" alt="BTS Génie Informatique" loading="lazy">
+      </div>
+      <div class="hero-card-price">
+        <span class="hcp-label">Frais de scolarité</span>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:4px;">
+        <span class="hcp-amount">Sur demande</span>
+      </div>
+      <div class="hero-card-note">✓ Facilités de paiement disponibles</div>
+      <button class="btn-inscrit" onclick="window.location.href='preinscription.html'">
+        🎓 Déposer ma préinscription
+      </button>
+      <button class="btn-brochure">
+        📥 Télécharger la plaquette
+      </button>
+      <div class="hero-card-features">
+        <div class="hcf-row"><div class="hcf-check">✓</div>Stage garanti en entreprise</div>
+        <div class="hcf-row"><div class="hcf-check">✓</div>Diplôme reconnu par le MINESUP</div>
+        <div class="hcf-row"><div class="hcf-check">✓</div>Cours pratiques en salle informatique</div>
+        <div class="hcf-row"><div class="hcf-check">✓</div>Réseau de partenaires entreprises</div>
+        <div class="hcf-row"><div class="hcf-check">✓</div>Poursuite en Licence Pro possible</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TABS ═══ -->
+<div class="tabs-nav" id="tabsNav">
+  <a href="#apercu" class="tab-link active" onclick="setTab(this)">Aperçu</a>
+  <a href="#programme" class="tab-link" onclick="setTab(this)">Programme</a>
+  <a href="#debouches" class="tab-link" onclick="setTab(this)">Débouchés</a>
+  <a href="#admission" class="tab-link" onclick="setTab(this)">Admission</a>
+  <a href="#temoignages" class="tab-link" onclick="setTab(this)">Témoignages</a>
+</div>
+
+<!-- ═══ BODY ═══ -->
+<div class="body-layout">
+
+  <!-- MAIN -->
+  <div class="main-content">
+
+    <!-- APERÇU -->
+    <div class="content-section" id="apercu">
+      <div class="section-label">Présentation</div>
+      <h2>Une formation qui vous rend opérationnel dès la sortie</h2>
+      <p>Le BTS Génie Informatique de l'INSITEC est une formation professionnelle de haut niveau conçue pour répondre aux besoins réels des entreprises camerounaises et africaines en pleine transformation numérique. En deux ans, vous acquérez les compétences techniques fondamentales du développement logiciel, de l'administration réseaux et de la maintenance systèmes.</p>
+      <p>Notre approche pédagogique met l'accent sur la pratique : plus de 40% des heures de formation sont consacrées aux travaux pratiques en salle informatique et aux projets tutorés en collaboration avec nos entreprises partenaires.</p>
+
+      <div class="obj-list">
+        <div class="obj-item">
+          <div class="obj-num">01</div>
+          <div class="obj-text">Maîtriser les langages de programmation fondamentaux (Python, C, Java, PHP, JavaScript) et les frameworks modernes.</div>
+        </div>
+        <div class="obj-item">
+          <div class="obj-num">02</div>
+          <div class="obj-text">Concevoir, développer et déployer des applications web et mobiles répondant aux besoins des entreprises.</div>
+        </div>
+        <div class="obj-item">
+          <div class="obj-num">03</div>
+          <div class="obj-text">Administrer des réseaux locaux et des systèmes informatiques en entreprise avec rigueur et méthode.</div>
+        </div>
+        <div class="obj-item">
+          <div class="obj-num">04</div>
+          <div class="obj-text">Gérer des bases de données relationnelles (MySQL, PostgreSQL) et assurer la sécurité des systèmes d'information.</div>
+        </div>
+        <div class="obj-item">
+          <div class="obj-num">05</div>
+          <div class="obj-text">Conduire un projet informatique de bout en bout selon les méthodes agiles, en autonomie ou en équipe.</div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-box-val">100<span>%</span></div>
+          <div class="stat-box-label">Stages garantis dans nos entreprises partenaires</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-val">40<span>%</span></div>
+          <div class="stat-box-label">Des heures en travaux pratiques et projets</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-val">2<span>ans</span></div>
+          <div class="stat-box-label">Pour devenir technicien supérieur reconnu</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRAMME -->
+    <div class="content-section" id="programme">
+      <div class="section-label">Curriculum</div>
+      <h2>Programme détaillé de la formation</h2>
+      <p>La formation est organisée en 4 semestres progressifs, du fondamental vers la spécialisation. Chaque semestre combine cours magistraux, travaux dirigés et travaux pratiques intensifs.</p>
+
+      <div class="programme-tabs">
+        <div class="prog-tab active" onclick="switchProg(this, 'an1')">1ère Année</div>
+        <div class="prog-tab" onclick="switchProg(this, 'an2')">2ème Année</div>
+      </div>
+
+      <!-- Année 1 -->
+      <div class="prog-pane active" id="prog-an1">
+        <div class="accordion">
+
+          <div class="acc-item" onclick="toggleAcc(this)">
+            <div class="acc-head">
+              <div class="acc-head-left">
+                <span class="acc-sem">S1</span>
+                <div>
+                  <div class="acc-title">Fondamentaux de l'Informatique</div>
+                  <div class="acc-hours">280h · Semestre 1</div>
+                </div>
+              </div>
+              <div class="acc-chevron">▾</div>
+            </div>
+            <div class="acc-body">
+              <div class="acc-body-inner">
+                <div class="module-list">
+                  <div class="module-row"><div class="module-dot"></div><span class="module-name">Algorithmique et structures de données</span><span class="module-type type-cm">CM</span><span class="module-coef">Coeff. 4</span></div>
+                  <div class="module-row"><div class="module-dot"></div><span class="module-name">Programmation en C</span><span class="module-type type-tp">TP</span><span class="module-coef">Coeff. 4</span></div>
+                  <div class="module-row"><div class="module-dot"></div><span class="module-name">Systèmes d'exploitation Linux</span><span class="module-type type-td">TD</span><span class="module-coef">Coeff. 3</span></div>
+                  <div class="module-row"><div class="module-dot"></div><span class="module-name">Mathématiques pour l'informatique</span><span class="module-type type-cm">CM</span><span class="module-coef">Coeff. 3</span></div>
+                  <div class="module-row"><div class="module-dot"></div><span class="module-name">Architecture des ordinateurs</span><span class="module-type type-cm">CM</span><span class="module-coef">Coeff. 2</span></div>
+                  <div class="module-row"><div class="module-dot"></div><span class="module-name">Expression & Communication professionnelle</span><span class="module-type type-td">TD</span><span class="module-coef">Coeff. 2</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item" onclick="toggleAcc(this)">
+            <div class="acc-head">
+              <div class="acc-head-left">
+                <span class="acc-sem">S2</span>
+                <div>
+                  <div class="acc-title">Développement Web & Bases de données</div>
+                  <div class="acc-hours">300h · Semestre 2</div>
+                </div>
+              </div>
+              <div class="acc-chevron">▾</div>
+            </div>
+            <div class="acc-body">
+              <div class="acc-body-inner">
+                <div class="module-list">
+                  <div class="module-row"><div class="module-dot"></div><span class="module-name">HTML5, CSS3 & JavaScript</span><span class="module-type type-tp">TP</span><span class="module-coef">Coeff. 4</span></div>
+                  <div class="module-row"><div class="module-dot"></div><span class="module-name">PHP & Développement dynamique</span><span class="module-type type-tp">TP</span><span class="module-coef">Coeff. 4</span></div>
+                  <div class="module-row"><div class="module-dot"></div><span class="module-name">Bases de données MySQL</span><span class="module-type type-tp">TP</span><span class="module-coef">Coeff. 4</span></div>
+                  <div class="module-row"><div class="module-dot"></div><span class="module-name">Réseaux informatiques fondamentaux</span><span class="module-type type-td">TD</span><span class="module-coef">Coeff. 3</span></div>
+                  <div class="module-row"><div class="module-dot"></div><span class="module-name">Projet tuteuré S2</span><span class="module-type type-tp">TP</span><span class="module-coef">Coeff. 3</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Année 2 -->
+      <div class="prog-pane" id="prog-an2">
+        <div class="accordion">
+
+          <div class="acc-item" onclick="toggleAcc(this)">
+            <div class="acc-head">
+              <div class="acc-head-left">
+                <span class="acc-sem">S3</span>
+                <div>
+                  <div class="acc-title">Spécialisation & Développement avancé</div>
+                  <div class="acc-hours">320h · Semestre 3</div>
+                </div>
+              </div>
+              <div class="acc-chevron">▾</div>
+            </div>
+            <div class="acc-body">
+              <div class="acc-body-inner">
+                <div class="module-list">
+                  <div class="module-row"><div class="module-dot"></div><span class="module-name">Développement mobile (Android / Flutter)</span><span class="module-type type-tp">TP</span><span class="module-coef">Coeff. 5</span></div>
+                  <div class="module-row"><div class="module-dot"></div><span class="module-name">Frameworks web modernes (Laravel / React)</span><span class="module-type type-tp">TP</span><span class="module-coef">Coeff. 4</span></div>
+                  <div class="module-row"><div class="module-dot"></div><span class="module-name">Sécurité informatique & Cybersécurité</span><span class="module-type type-td">TD</span><span class="module-coef">Coeff. 4</span></div>
+                  <div class="module-row"><div class="module-dot"></div><span class="module-name">Administration systèmes & serveurs</span><span class="module-type type-tp">TP</span><span class="module-coef">Coeff. 3</span></div>
+                  <div class="module-row"><div class="module-dot"></div><span class="module-name">Gestion de projet informatique (Méthodes Agiles)</span><span class="module-type type-cm">CM</span><span class="module-coef">Coeff. 3</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item" onclick="toggleAcc(this)">
+            <div class="acc-head">
+              <div class="acc-head-left">
+                <span class="acc-sem">S4</span>
+                <div>
+                  <div class="acc-title">Stage professionnel & Projet de fin d'études</div>
+                  <div class="acc-hours">16 semaines · Semestre 4</div>
+                </div>
+              </div>
+              <div class="acc-chevron">▾</div>
+            </div>
+            <div class="acc-body">
+              <div class="acc-body-inner">
+                <div class="module-list">
+                  <div class="module-row"><div class="module-dot"></div><span class="module-name">Stage en entreprise partenaire (12 semaines)</span><span class="module-type type-tp">Stage</span><span class="module-coef">Coeff. 8</span></div>
+                  <div class="module-row"><div class="module-dot"></div><span class="module-name">Rapport de stage & Soutenance orale</span><span class="module-type type-td">Rapport</span><span class="module-coef">Coeff. 5</span></div>
+                  <div class="module-row"><div class="module-dot"></div><span class="module-name">Projet de fin d'études (application complète)</span><span class="module-type type-tp">Projet</span><span class="module-coef">Coeff. 5</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- DÉBOUCHÉS -->
+    <div class="content-section" id="debouches">
+      <div class="section-label">Métiers & Carrières</div>
+      <h2>Que ferez-vous après votre BTS ?</h2>
+      <p>Les diplômés du BTS Génie Informatique de l'INSITEC intègrent des entreprises de toutes tailles — startups, PME, grandes entreprises publiques ou privées — ou poursuivent leurs études en Licence Professionnelle.</p>
+
+      <div class="metiers-grid">
+        <div class="metier-card">
+          <div class="metier-icon">💻</div>
+          <div>
+            <div class="metier-name">Développeur Web / Mobile</div>
+            <div class="metier-sector">Startups · Agences · Entreprises</div>
+          </div>
+        </div>
+        <div class="metier-card">
+          <div class="metier-icon">🔧</div>
+          <div>
+            <div class="metier-name">Technicien Support Informatique</div>
+            <div class="metier-sector">DSI · Sociétés de services</div>
+          </div>
+        </div>
+        <div class="metier-card">
+          <div class="metier-icon">🌐</div>
+          <div>
+            <div class="metier-name">Administrateur Réseaux</div>
+            <div class="metier-sector">Banques · Télécoms · Administrations</div>
+          </div>
+        </div>
+        <div class="metier-card">
+          <div class="metier-icon">🗄️</div>
+          <div>
+            <div class="metier-name">Administrateur de Bases de Données</div>
+            <div class="metier-sector">Entreprises · Hôpitaux · Banques</div>
+          </div>
+        </div>
+        <div class="metier-card">
+          <div class="metier-icon">🛡️</div>
+          <div>
+            <div class="metier-name">Technicien en Cybersécurité</div>
+            <div class="metier-sector">Secteur financier · État · Grands groupes</div>
+          </div>
+        </div>
+        <div class="metier-card">
+          <div class="metier-icon">🚀</div>
+          <div>
+            <div class="metier-name">Entrepreneur Tech</div>
+            <div class="metier-sector">Création de startup · Auto-emploi</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:24px;padding:18px 20px;background:var(--light);border-radius:var(--radius);border:1.5px solid var(--border);display:flex;align-items:center;gap:14px;">
+        <div style="font-size:24px;">🎓</div>
+        <div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:3px;">Poursuite d'études possible</div>
+          <div style="font-size:13px;color:var(--muted);">Les meilleurs diplômés peuvent intégrer notre <strong>Licence Professionnelle</strong> ou bénéficier d'une bourse pour l'<strong>École Supérieure Polytechnique de Sfax (Tunisie)</strong>.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMISSION -->
+    <div class="content-section" id="admission">
+      <div class="section-label">Conditions d'accès</div>
+      <h2>Comment intégrer le BTS Génie Informatique ?</h2>
+      <p>L'admission se fait sur dossier de candidature, avec une sélection basée sur le parcours scolaire et la motivation. Aucune connaissance préalable en programmation n'est requise.</p>
+
+      <div class="obj-list">
+        <div class="obj-item">
+          <div class="obj-num">📋</div>
+          <div class="obj-text"><strong>Niveau requis :</strong> Titulaire du Baccalauréat (toutes séries), du GCE A-Level, ou d'un diplôme équivalent reconnu par le MINESUP.</div>
+        </div>
+        <div class="obj-item">
+          <div class="obj-num">📄</div>
+          <div class="obj-text"><strong>Dossier de candidature :</strong> Copie du BAC ou attestation de résultats, photo d'identité, acte de naissance, lettre de motivation manuscrite.</div>
+        </div>
+        <div class="obj-item">
+          <div class="obj-num">📝</div>
+          <div class="obj-text"><strong>Test de sélection :</strong> Un test de logique et de culture générale est organisé pour les candidats retenus sur dossier.</div>
+        </div>
+        <div class="obj-item">
+          <div class="obj-num">📅</div>
+          <div class="obj-text"><strong>Dépôt des dossiers :</strong> Les inscriptions sont ouvertes de juin à septembre pour la rentrée d'octobre. Les préinscriptions sont acceptées en ligne.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TÉMOIGNAGES -->
+    <div class="content-section" id="temoignages">
+      <div class="section-label">Ils en parlent</div>
+      <h2>Ce que disent nos anciens étudiants</h2>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <p class="testi-text">L'INSITEC m'a appris à coder, mais surtout à penser comme un développeur. Dès ma première semaine de stage, mon encadreur a été impressionné par mon niveau pratique.</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="https://i.pravatar.cc/80?img=15" alt="Kevin"></div>
+            <div>
+              <div class="testi-name">Kévin Mbarga</div>
+              <div class="testi-promo">BTS GI · Promo 2023 · CCA Bank</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <p class="testi-text">Grâce à la bourse partenaire, j'ai pu poursuivre en Licence à Sfax. L'INSITEC m'a vraiment ouvert des portes que je n'imaginais pas accessibles.</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="https://i.pravatar.cc/80?img=47" alt="Danielle"></div>
+            <div>
+              <div class="testi-name">Danielle Essomba</div>
+              <div class="testi-promo">BTS GI · Promo 2022 · Licence à Sfax</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <p class="testi-text">Les projets tutorés m'ont permis de construire un vrai portfolio. J'ai trouvé mon premier emploi deux semaines après ma soutenance de BTS.</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="https://i.pravatar.cc/80?img=33" alt="Rodrigue"></div>
+            <div>
+              <div class="testi-name">Rodrigue Nkolo</div>
+              <div class="testi-promo">BTS GI · Promo 2023 · Dev Web freelance</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <p class="testi-text">Les enseignants sont disponibles et passionnés. L'ambiance est sérieuse mais bienveillante. Je recommande l'INSITEC à tous ceux qui veulent vraiment travailler dans l'informatique.</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="https://i.pravatar.cc/80?img=25" alt="Carine"></div>
+            <div>
+              <div class="testi-name">Carine Fouda</div>
+              <div class="testi-promo">BTS GI · Promo 2024 · En cours</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main-content -->
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <div class="sidebar">
+    <div class="sidebar-sticky">
+
+      <!-- Infos clés -->
+      <div class="sidebar-card">
+        <div class="sidebar-card-head">📌 Informations clés</div>
+        <div class="sidebar-card-body">
+          <div class="info-rows">
+            <div class="info-row">
+              <div class="info-key"><span class="ik">🎓</span> Diplôme</div>
+              <div class="info-val">BTS d'État</div>
+            </div>
+            <div class="info-row">
+              <div class="info-key"><span class="ik">⏱️</span> Durée</div>
+              <div class="info-val">2 ans (4 semestres)</div>
+            </div>
+            <div class="info-row">
+              <div class="info-key"><span class="ik">🗓️</span> Rentrée</div>
+              <div class="info-val">Octobre 2025</div>
+            </div>
+            <div class="info-row">
+              <div class="info-key"><span class="ik">🏛️</span> Format</div>
+              <div class="info-val">Présentiel — Temps plein</div>
+            </div>
+            <div class="info-row">
+              <div class="info-key"><span class="ik">📍</span> Campus</div>
+              <div class="info-val">Nkomo, Yaoundé</div>
+            </div>
+            <div class="info-row">
+              <div class="info-key"><span class="ik">🌐</span> Langue</div>
+              <div class="info-val">Français</div>
+            </div>
+            <div class="info-row">
+              <div class="info-key"><span class="ik">📋</span> Agrément</div>
+              <div class="info-val">MINESUP 2020</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conditions d'accès -->
+      <div class="sidebar-card">
+        <div class="sidebar-card-head">✅ Conditions d'accès</div>
+        <div class="sidebar-card-body">
+          <div class="cond-list">
+            <div class="cond-item">
+              <div class="cond-icon">✓</div>
+              BAC toutes séries ou équivalent
+            </div>
+            <div class="cond-item">
+              <div class="cond-icon">✓</div>
+              Dossier scolaire complet
+            </div>
+            <div class="cond-item">
+              <div class="cond-icon">✓</div>
+              Lettre de motivation
+            </div>
+            <div class="cond-item">
+              <div class="cond-icon">✓</div>
+              Test de logique (sur dossier)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="sidebar-cta">
+        <h3>Intéressé(e) ?</h3>
+        <p>Déposez votre préinscription en ligne en 5 minutes. Notre équipe vous contacte sous 48h.</p>
+        <button class="btn-cta-sidebar">🎓 Me préinscrire maintenant</button>
+        <button class="btn-cta-outline">📥 Télécharger la plaquette</button>
+      </div>
+
+      <!-- Contact -->
+      <div class="sidebar-card">
+        <div class="sidebar-card-head">📞 Nous contacter</div>
+        <div class="sidebar-card-body">
+          <div class="contact-rows">
+            <div class="contact-row"><span class="cr-icon">📞</span> <a href="tel:+237674446007">674 44 60 07</a></div>
+            <div class="contact-row"><span class="cr-icon">📞</span> <a href="tel:+237699980567">699 98 05 67</a></div>
+            <div class="contact-row"><span class="cr-icon">💬</span> WhatsApp : <a href="#">658 42 99 48</a></div>
+            <div class="contact-row"><span class="cr-icon">✉️</span> <a href="mailto:insitec21@gmail.com">insitec21@gmail.com</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Autres formations -->
+      <div class="sidebar-card">
+        <div class="sidebar-card-head">🔗 Autres formations</div>
+        <div class="sidebar-card-body">
+          <div class="other-list">
+            <div class="other-item">
+              <div class="other-icon">⚡</div>
+              <div>
+                <div class="other-name">BTS Génie Électrique</div>
+                <div class="other-cycle">Cycle BTS · 2 ans</div>
+              </div>
+              <span class="other-arrow">›</span>
+            </div>
+            <div class="other-item">
+              <div class="other-icon">💻</div>
+              <div>
+                <div class="other-name">Licence Pro. GI</div>
+                <div class="other-cycle">Bac+3 · 1 an post-BTS</div>
+              </div>
+              <span class="other-arrow">›</span>
+            </div>
+            <div class="other-item">
+              <div class="other-icon">🏆</div>
+              <div>
+                <div class="other-name">Master Pro. GI</div>
+                <div class="other-cycle">Bac+5 · 2 ans post-Licence</div>
+              </div>
+              <span class="other-arrow">›</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /sidebar -->
+</div><!-- /body-layout -->
+
+<!-- ═══ PARTENAIRES ═══ -->
+<div class="partners-banner">
+  <h4>Entreprises partenaires</h4>
+  <div class="partners-logos">
+    <div class="partner-logo-pill">🏦 CCA Bank</div>
+    <div class="partner-logo-pill">🚢 Alain Mani Cargo</div>
+    <div class="partner-logo-pill">💼 Afri Conseils</div>
+    <div class="partner-logo-pill">🌍 ESP Sfax · Tunisie</div>
+  </div>
+</div>
+
+<!-- ═══ CTA BANNER ═══ -->
+<div class="cta-banner">
+  <div>
+    <h2>Prêt à rejoindre le BTS Génie Informatique ?</h2>
+    <p>Les places sont limitées. Déposez votre préinscription dès maintenant et recevez une réponse sous 48 heures ouvrées de notre équipe pédagogique.</p>
+  </div>
+  <div class="cta-btns">
+    <button class="btn-cta-white">🎓 Déposer ma candidature</button>
+    <button class="btn-cta-ghost">Nous contacter</button>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="f-logo">
+        <span class="nav-badge" style="font-size:10px;">INSITEC</span>
+        Institut de l'Innovation &amp; Technologie
+      </div>
+      <p>Incubateur d'emploi depuis 2020 à Yaoundé, Cameroun. Arrêté MINESUP N° 20-00386.</p>
+      <div class="footer-socials">
+        <span class="social-pill">Facebook</span>
+        <span class="social-pill">YouTube</span>
+        <span class="social-pill">WhatsApp</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Formations</h4>
+      <ul>
+        <li><a href="#">BTS Génie Informatique</a></li>
+        <li><a href="#">BTS Génie Électrique</a></li>
+        <li><a href="#">Licence Professionnelle</a></li>
+        <li><a href="#">Master Professionnel</a></li>
+        <li><a href="#">Formations gratuites</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>L'Institut</h4>
+      <ul>
+        <li><a href="#">À Propos</a></li>
+        <li><a href="#">La Direction</a></li>
+        <li><a href="#">Partenaires</a></li>
+        <li><a href="#">Admissions</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">Nkomo, Yaoundé</a></li>
+        <li><a href="tel:+237674446007">674 44 60 07</a></li>
+        <li><a href="tel:+237699980567">699 98 05 67</a></li>
+        <li><a href="mailto:insitec21@gmail.com">insitec21@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 INSITEC · Tous droits réservés</span>
+    <span>Arrêté N° 20-00386/MINESUP/SG/DDES/ESUP · 18 mai 2020</span>
+  </div>
+</footer>
+
+<script>
+  // Tab navigation
+  function setTab(el) {
+    document.querySelectorAll('.tab-link').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // Accordion
+  function toggleAcc(el) {
+    const isOpen = el.classList.contains('open');
+    el.closest('.accordion').querySelectorAll('.acc-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) el.classList.add('open');
+  }
+
+  // Programme tabs
+  function switchProg(el, id) {
+    document.querySelectorAll('.prog-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.prog-pane').forEach(p => p.classList.remove('active'));
+    document.getElementById('prog-' + id).classList.add('active');
+  }
+
+  // Scroll spy for tabs
+  const sections = ['apercu','programme','debouches','admission','temoignages'];
+  const tabLinks = document.querySelectorAll('.tab-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 130) current = id;
+    });
+    tabLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+</body>
+</html>

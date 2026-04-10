@@ -1,0 +1,51 @@
+/* ===== CTA BANNER ===== */
+.cta-banner {
+  background: linear-gradient(135deg, var(--primary) 0%, #127e03 100%);
+  padding: 52px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+.cta-banner h2 {
+  font-family: "Playfair Display", serif;
+  color: var(--white);
+  font-size: 30px;
+  margin-bottom: 6px;
+}
+.cta-banner p {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 14px;
+}
+.cta-form {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.cta-input {
+  background: var(--white);
+  border: none;
+  border-radius: 5px;
+  padding: 12px 18px;
+  font-size: 14px;
+  width: 240px;
+  outline: none;
+  font-family: "DM Sans", sans-serif;
+}
+.btn-subscribe {
+  color: var(--primary);
+  border: none;
+  border-radius: 5px;
+  border: solid 0.5px var(--primary);
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease-in-out;
+}
+.btn-subscribe:hover {
+  background: var(--primary);
+  color: var(--white);
+  border: solid 0.5px var(--white);
+}

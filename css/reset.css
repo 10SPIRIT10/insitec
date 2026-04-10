@@ -1,0 +1,69 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --forest: #0f2318;
+  --forest-m: #1a3d28;
+  --forest-l: #2d6645;
+  --sage: #4a8c5c;
+  --mint: #7dba8e;
+
+  --radius: 10px;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Outfit", system-ui, sans-serif;
+
+  --navy: #020f01;
+  --second: #0c6a06;
+  --second-op: #0d6a0694;
+  --primary: #020f01;
+
+  --radius: 8px;
+  --family-jakarata: "Plus Jakarta Sans", sans-serif;
+  --family-play: "Playfair Display", serif;
+  --transi02s: all 0.2s ease-in-out;
+
+  --green: #1a5c2a;
+  --green-m: #2d8a4e;
+  --green-l: #4cb86e;
+  --green-xl: #a8e6ba;
+  --dark: #0a1a0f;
+
+  --gold: #b8882a;
+  --gold-l: #d4a84b;
+  --gold-xl: #f0cc7a;
+
+  --light: #f4f6fa;
+  --text: #1c1c2e;
+  --cream: #faf8f3;
+  --white: #ffffff;
+  --ink: #0f1a14;
+  --muted: #6b7a72;
+  --border: #e2e8f0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: "DM Sans", sans-serif;
+  color: var(--text);
+  font-family: system-ui;
+
+  background: var(--white) url(../logo-op.png) center center/ cover;
+  background-size: 600px;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+img {
+  display: block;
+  width: 100%;
+}

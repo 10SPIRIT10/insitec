@@ -1,0 +1,55 @@
+      /* ═══════════════════════════
+       TOP BAR
+    ═══════════════════════════ */
+      .topbar {
+        background: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 60px;
+        height: 36px;
+      }
+      .topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      .topbar-item {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.55);
+        font-weight: 400;
+        letter-spacing: 0.04em;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .topbar-item svg {
+        width: 11px;
+        height: 11px;
+        opacity: 0.6;
+      }
+      .topbar-divider {
+        width: 1px;
+        height: 14px;
+        background: rgba(255, 255, 255, 0.15);
+      }
+      .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .topbar-lang {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.5);
+        padding: 3px 10px;
+        border-radius: 3px;
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+      .topbar-lang:hover {
+        color: rgba(255, 255, 255, 0.85);
+      }
+      .topbar-lang.active {
+        color: var(--gold-l);
+        font-weight: 600;
+      }

@@ -1,0 +1,2753 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>INSITEC — Institut Supérieur de Technologie</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --forest: #0f2318;
+        --forest-m: #1a3d28;
+        --forest-l: #2d6645;
+        --sage: #4a8c5c;
+        --mint: #7dba8e;
+        --gold: #b8882a;
+        --gold-l: #d4a84b;
+        --gold-xl: #f0cc7a;
+        --cream: #faf8f3;
+        --white: #ffffff;
+        --ink: #0f1a14;
+        --muted: #6b7a72;
+        --border: #e4ebe6;
+        --radius: 10px;
+        --serif: "Cormorant Garamond", Georgia, serif;
+        --sans: "Outfit", system-ui, sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--sans);
+        color: var(--ink);
+        background: var(--white);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      img {
+        display: block;
+        width: 100%;
+      }
+
+      /* ═══════════════════════════
+       TOP BAR
+    ═══════════════════════════ */
+      .topbar {
+        background: var(--forest);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 60px;
+        height: 36px;
+      }
+      .topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      .topbar-item {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.55);
+        font-weight: 400;
+        letter-spacing: 0.04em;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .topbar-item svg {
+        width: 11px;
+        height: 11px;
+        opacity: 0.6;
+      }
+      .topbar-divider {
+        width: 1px;
+        height: 14px;
+        background: rgba(255, 255, 255, 0.15);
+      }
+      .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .topbar-lang {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.5);
+        padding: 3px 10px;
+        border-radius: 3px;
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+      .topbar-lang:hover {
+        color: rgba(255, 255, 255, 0.85);
+      }
+      .topbar-lang.active {
+        color: var(--gold-l);
+        font-weight: 600;
+      }
+
+      /* ═══════════════════════════
+       NAV
+    ═══════════════════════════ */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 200;
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 60px;
+        height: 68px;
+        box-shadow: 0 1px 20px rgba(15, 35, 24, 0.06);
+      }
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+      }
+      .logo-mark {
+        width: 40px;
+        height: 40px;
+        background: var(--forest);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .logo-mark svg {
+        width: 24px;
+        height: 24px;
+        fill: var(--gold-l);
+      }
+      .logo-text .l-name {
+        font-family: var(--serif);
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--forest);
+        letter-spacing: 0.05em;
+        line-height: 1;
+      }
+      .logo-text .l-sub {
+        font-size: 9px;
+        font-weight: 500;
+        color: var(--muted);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        line-height: 1;
+        margin-top: 3px;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 4px;
+        height: 100%;
+        align-items: center;
+      }
+      .nav-links li a {
+        display: flex;
+        align-items: center;
+        height: 68px;
+        padding: 0 16px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink);
+        letter-spacing: 0.01em;
+        border-bottom: 3px solid transparent;
+        transition: all 0.2s;
+      }
+      .nav-links li a:hover {
+        color: var(--forest);
+        border-bottom-color: var(--gold);
+      }
+      .nav-links li.active a {
+        color: var(--forest);
+        font-weight: 600;
+        border-bottom-color: var(--forest);
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .nav-search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #f5f7f5;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 8px 14px;
+        width: 190px;
+        transition: all 0.2s;
+      }
+      .nav-search:focus-within {
+        border-color: var(--forest);
+        box-shadow: 0 0 0 3px rgba(15, 35, 24, 0.07);
+      }
+      .nav-search svg {
+        width: 14px;
+        height: 14px;
+        color: var(--muted);
+        flex-shrink: 0;
+      }
+      .nav-search input {
+        border: none;
+        background: none;
+        outline: none;
+        font-size: 13px;
+        color: var(--ink);
+        width: 100%;
+        font-family: var(--sans);
+      }
+      .nav-search input::placeholder {
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+
+      .btn-candidater {
+        background: var(--forest);
+        color: var(--white);
+        border: none;
+        border-radius: 6px;
+        padding: 10px 22px;
+        font-size: 13px;
+        font-weight: 600;
+        font-family: var(--sans);
+        cursor: pointer;
+        letter-spacing: 0.02em;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn-candidater:hover {
+        background: var(--forest-l);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 16px rgba(15, 35, 24, 0.25);
+      }
+      .btn-candidater svg {
+        width: 13px;
+        height: 13px;
+      }
+
+      /* ═══════════════════════════
+       HERO SLIDER
+    ═══════════════════════════ */
+      .hero {
+        position: relative;
+        height: calc(100vh - 104px);
+        min-height: 560px;
+        overflow: hidden;
+      }
+
+      .slides {
+        position: absolute;
+        inset: 0;
+      }
+      .slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .slide.active {
+        opacity: 1;
+      }
+      .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.07);
+        transition: transform 8s ease-out;
+      }
+      .slide.active img {
+        transform: scale(1);
+      }
+
+      /* Per-slide overlays */
+      .slide-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          110deg,
+          rgba(10, 26, 16, 0.9) 0%,
+          rgba(10, 26, 16, 0.55) 50%,
+          rgba(10, 26, 16, 0.1) 100%
+        );
+      }
+
+      /* Gold accent line left edge */
+      .hero::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: linear-gradient(
+          to bottom,
+          transparent 0%,
+          var(--gold) 25%,
+          var(--gold) 75%,
+          transparent 100%
+        );
+        z-index: 20;
+      }
+
+      /* Progress bar */
+      .hero-progress {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 30;
+        display: flex;
+        gap: 3px;
+      }
+      .prog-seg {
+        flex: 1;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.15);
+        overflow: hidden;
+      }
+      .prog-seg-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--gold-l);
+        transition: width linear;
+      }
+
+      /* Hero content */
+      .hero-content {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        display: flex;
+        align-items: flex-end;
+        padding: 0 72px 80px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 48px;
+        align-items: flex-end;
+        width: 100%;
+      }
+
+      /* Eyebrow */
+      .slide-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--gold-xl);
+        margin-bottom: 18px;
+        opacity: 0;
+        transform: translateY(12px);
+        transition:
+          opacity 0.6s 0.1s,
+          transform 0.6s 0.1s;
+      }
+      .slide-eyebrow.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .eyebrow-line {
+        display: block;
+        width: 30px;
+        height: 1px;
+        background: var(--gold);
+      }
+
+      /* Title */
+      .slide-title {
+        font-family: var(--serif);
+        font-size: 58px;
+        font-weight: 700;
+        color: var(--white);
+        line-height: 1.06;
+        margin-bottom: 18px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.7s 0.22s,
+          transform 0.7s 0.22s;
+        max-width: 640px;
+      }
+      .slide-title.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .slide-title em {
+        font-style: italic;
+        color: var(--gold-xl);
+      }
+
+      /* Desc */
+      .slide-desc {
+        font-size: 15px;
+        color: rgba(255, 255, 255, 0.65);
+        line-height: 1.8;
+        max-width: 500px;
+        margin-bottom: 32px;
+        opacity: 0;
+        transform: translateY(16px);
+        transition:
+          opacity 0.6s 0.34s,
+          transform 0.6s 0.34s;
+      }
+      .slide-desc.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Buttons */
+      .slide-btns {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        opacity: 0;
+        transform: translateY(14px);
+        transition:
+          opacity 0.55s 0.46s,
+          transform 0.55s 0.46s;
+      }
+      .slide-btns.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .btn-hero-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--gold);
+        color: var(--forest);
+        border: none;
+        border-radius: 6px;
+        padding: 14px 28px;
+        font-size: 14px;
+        font-weight: 700;
+        font-family: var(--sans);
+        cursor: pointer;
+        letter-spacing: 0.02em;
+        transition: all 0.2s;
+      }
+      .btn-hero-primary:hover {
+        background: var(--gold-l);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(184, 136, 42, 0.4);
+      }
+      .btn-hero-primary svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      .btn-hero-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: transparent;
+        color: rgba(255, 255, 255, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 6px;
+        padding: 13px 24px;
+        font-size: 14px;
+        font-weight: 500;
+        font-family: var(--sans);
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .btn-hero-ghost:hover {
+        border-color: rgba(255, 255, 255, 0.65);
+        background: rgba(255, 255, 255, 0.07);
+      }
+      .btn-hero-ghost svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      /* Info card */
+      .info-card {
+        background: rgba(10, 26, 16, 0.55);
+        backdrop-filter: blur(24px) saturate(1.5);
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 14px;
+        padding: 26px 24px;
+        opacity: 0;
+        transform: translateX(16px);
+        transition:
+          opacity 0.65s 0.3s,
+          transform 0.65s 0.3s;
+        position: relative;
+      }
+      .info-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 20px;
+        right: 20px;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        opacity: 0.6;
+      }
+      .info-card.show {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .ic-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .ic-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
+      }
+      .ic-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--white);
+      }
+      .ic-sub {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.45);
+        margin-top: 2px;
+      }
+      .ic-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .ic-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      }
+      .ic-row:last-child {
+        border-bottom: none;
+      }
+      .ic-key {
+        font-size: 11.5px;
+        color: rgba(255, 255, 255, 0.4);
+      }
+      .ic-val {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--white);
+      }
+      .ic-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 16px;
+        border-radius: 4px;
+        padding: 6px 12px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      /* Counter */
+      .slide-counter {
+        position: absolute;
+        bottom: 32px;
+        right: 72px;
+        z-index: 15;
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.3);
+        letter-spacing: 0.06em;
+      }
+      .slide-counter .cur {
+        font-family: var(--serif);
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--white);
+        line-height: 1;
+      }
+
+      /* Controls */
+      .hero-controls {
+        position: absolute;
+        bottom: 120px;
+        right: 72px;
+        z-index: 15;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .ctrl-btn,
+      .ctrl-pause {
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: var(--white);
+        backdrop-filter: blur(8px);
+        transition: background 0.2s;
+      }
+      .ctrl-btn {
+        width: 26px;
+        height: 26px;
+        font-size: 11px;
+      }
+      .ctrl-pause {
+        width: 32px;
+        height: 32px;
+        font-size: 13px;
+      }
+      .ctrl-btn:hover,
+      .ctrl-pause:hover {
+        background: rgba(255, 255, 255, 0.18);
+      }
+
+      /* Dots */
+      .hero-dots-nav {
+        position: absolute;
+        bottom: 38px;
+        left: 72px;
+        z-index: 15;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .dot-btn {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.28);
+        cursor: pointer;
+        transition: all 0.3s;
+        border: none;
+      }
+      .dot-btn.active {
+        width: 30px;
+        border-radius: 4px;
+        background: var(--gold);
+      }
+
+      /* Scroll hint */
+      .scroll-hint {
+        position: absolute;
+        bottom: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 15;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+      .scroll-label {
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.3);
+      }
+      .scroll-line {
+        width: 1px;
+        height: 44px;
+        background: rgba(255, 255, 255, 0.15);
+        position: relative;
+        overflow: hidden;
+      }
+      .scroll-line::after {
+        content: "";
+        position: absolute;
+        top: -100%;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--gold);
+        animation: scrollDown 2s ease-in-out infinite;
+      }
+      @keyframes scrollDown {
+        0% {
+          top: -100%;
+        }
+        100% {
+          top: 200%;
+        }
+      }
+
+      /* ═══════════════════════════
+       STATS RIBBON
+    ═══════════════════════════ */
+      .stats-ribbon {
+        background: var(--forest);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .stat-item {
+        padding: 28px 40px;
+        border-right: 1px solid rgba(255, 255, 255, 0.07);
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        transition: background 0.2s;
+      }
+      .stat-item:last-child {
+        border-right: none;
+      }
+      .stat-item:hover {
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .stat-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+      .stat-val {
+        font-family: var(--serif);
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--white);
+        line-height: 1;
+      }
+      .stat-val span {
+        color: var(--gold-l);
+        font-size: 18px;
+      }
+      .stat-lbl {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.45);
+        margin-top: 3px;
+      }
+
+      /* ═══════════════════════════
+       SEARCH SECTION
+    ═══════════════════════════ */
+      .search-section {
+        background: var(--cream);
+        padding: 48px 72px;
+        border-bottom: 1px solid var(--border);
+      }
+      .search-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .search-label::before {
+        content: "";
+        display: block;
+        width: 24px;
+        height: 1.5px;
+        background: var(--gold);
+      }
+      .search-row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .search-input-wrap {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        background: var(--white);
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .search-input-wrap:focus-within {
+        border-color: var(--forest);
+        box-shadow: 0 0 0 3px rgba(15, 35, 24, 0.06);
+      }
+      .search-input-wrap svg {
+        width: 16px;
+        height: 16px;
+        color: var(--muted);
+        margin: 0 14px;
+        flex-shrink: 0;
+      }
+      .search-input-wrap input {
+        flex: 1;
+        border: none;
+        outline: none;
+        padding: 13px 0;
+        font-size: 14px;
+        font-family: var(--sans);
+        color: var(--ink);
+      }
+      .search-input-wrap input::placeholder {
+        color: var(--muted);
+      }
+      .btn-search {
+        background: var(--forest);
+        color: var(--white);
+        border: none;
+        padding: 13px 24px;
+        font-size: 13px;
+        font-weight: 600;
+        font-family: var(--sans);
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .btn-search:hover {
+        background: var(--forest-l);
+      }
+      .filter-pill {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--white);
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        padding: 11px 18px;
+        font-size: 13px;
+        font-weight: 500;
+        font-family: var(--sans);
+        color: var(--ink);
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.2s;
+      }
+      .filter-pill::after {
+        content: "▾";
+        font-size: 10px;
+        color: var(--muted);
+      }
+      .filter-pill:hover {
+        border-color: var(--forest);
+        color: var(--forest);
+      }
+
+      /* ═══════════════════════════
+       SECTION SHARED
+    ═══════════════════════════ */
+      .section-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--forest-l);
+        margin-bottom: 12px;
+      }
+      .section-eyebrow span {
+        display: block;
+        width: 28px;
+        height: 1.5px;
+        background: var(--gold);
+      }
+
+      /* ═══════════════════════════
+       À PROPOS / MOT DU DIRECTEUR
+    ═══════════════════════════ */
+      .about-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 580px;
+      }
+
+      .about-visual {
+        position: relative;
+        overflow: hidden;
+        background: var(--forest-m);
+      }
+      .about-visual img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.75;
+        mix-blend-mode: luminosity;
+      }
+      .about-visual-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to right,
+          transparent 40%,
+          var(--white) 100%
+        );
+      }
+      .about-badge {
+        position: absolute;
+        bottom: 48px;
+        left: 48px;
+        background: var(--gold);
+        color: var(--forest);
+        border-radius: 8px;
+        padding: 16px 24px;
+      }
+      .about-badge-val {
+        font-family: var(--serif);
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .about-badge-lbl {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-top: 4px;
+        opacity: 0.8;
+      }
+      .quote-card {
+        position: absolute;
+        top: 48px;
+        right: -20px;
+        background: var(--white);
+        border-radius: 12px;
+        padding: 20px 22px;
+        max-width: 260px;
+        box-shadow: 0 12px 40px rgba(15, 35, 24, 0.18);
+        border-left: 3px solid var(--gold);
+      }
+      .quote-card p {
+        font-family: var(--serif);
+        font-size: 14px;
+        font-style: italic;
+        color: var(--ink);
+        line-height: 1.65;
+        margin-bottom: 10px;
+      }
+      .quote-card cite {
+        font-size: 11px;
+        font-style: normal;
+        font-weight: 600;
+        color: var(--forest);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .about-content {
+        padding: 72px 72px 72px 64px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .about-content h2 {
+        font-family: var(--serif);
+        font-size: 44px;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.1;
+        margin-bottom: 20px;
+      }
+      .about-content h2 em {
+        font-style: italic;
+        color: var(--forest-l);
+      }
+      .about-content > p {
+        font-size: 15px;
+        color: var(--muted);
+        line-height: 1.85;
+        margin-bottom: 36px;
+      }
+      .about-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-bottom: 36px;
+      }
+      .astat {
+        padding: 18px;
+        background: var(--cream);
+        border-radius: 8px;
+        border-top: 2px solid var(--border);
+        transition: border-color 0.2s;
+      }
+      .astat:hover {
+        border-top-color: var(--gold);
+      }
+      .astat-val {
+        font-family: var(--serif);
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--forest);
+        line-height: 1;
+      }
+      .astat-val span {
+        color: var(--gold);
+        font-size: 18px;
+      }
+      .astat-lbl {
+        font-size: 11.5px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .about-btns {
+        display: flex;
+        gap: 12px;
+      }
+      .btn-primary {
+        background: var(--forest);
+        color: var(--white);
+        border: none;
+        border-radius: 6px;
+        padding: 13px 26px;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: var(--sans);
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .btn-primary:hover {
+        background: var(--forest-l);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 16px rgba(15, 35, 24, 0.2);
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--forest);
+        border: 1.5px solid var(--border);
+        border-radius: 6px;
+        padding: 13px 26px;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: var(--sans);
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .btn-ghost:hover {
+        border-color: var(--forest);
+        background: rgba(15, 35, 24, 0.04);
+      }
+
+      /* ═══════════════════════════
+       FORMATIONS
+    ═══════════════════════════ */
+      .formations-section {
+        padding: 80px 72px;
+        background: var(--cream);
+      }
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 40px;
+      }
+      .section-head h2 {
+        font-family: var(--serif);
+        font-size: 38px;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.1;
+      }
+      .section-head p {
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 8px;
+        max-width: 440px;
+      }
+      .view-all {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--forest);
+        transition: gap 0.2s;
+        white-space: nowrap;
+      }
+      .view-all:hover {
+        gap: 14px;
+      }
+      .view-all svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .formations-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .formation-card {
+        border-radius: 12px;
+        overflow: hidden;
+        position: relative;
+        aspect-ratio: 4/5;
+        max-height: 300px;
+        cursor: pointer;
+        box-shadow: 0 4px 24px rgba(15, 35, 24, 0.1);
+        display: block;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .formation-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 48px rgba(15, 35, 24, 0.2);
+      }
+      .formation-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+      .formation-card:hover img {
+        transform: scale(1.04);
+      }
+      .formation-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(10, 26, 16, 0.9) 0%,
+          rgba(10, 26, 16, 0.2) 55%,
+          transparent 100%
+        );
+      }
+      .formation-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 24px;
+      }
+      .formation-tag {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold-xl);
+        margin-bottom: 8px;
+      }
+      .formation-name {
+        font-family: var(--serif);
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--white);
+        line-height: 1.2;
+        margin-bottom: 6px;
+      }
+      .formation-meta {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.55);
+      }
+      .formation-arrow {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        font-size: 16px;
+        transition: background 0.2s;
+      }
+      .formation-card:hover .formation-arrow {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: var(--forest);
+      }
+
+      /* ═══════════════════════════
+       FEATURES BENTO
+    ═══════════════════════════ */
+      .bento-section {
+        padding: 80px 72px;
+        background: var(--white);
+      }
+      .bento-grid {
+        display: grid;
+        grid-template-columns: 1.8fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 18px;
+        max-width: 1200px;
+        margin: 0 auto;
+        height: 420px;
+      }
+      .bento-item {
+        border-radius: 14px;
+        overflow: hidden;
+        position: relative;
+        cursor: pointer;
+        transition: transform 0.25s;
+      }
+      .bento-item:hover {
+        transform: scale(1.008);
+      }
+      .bento-main {
+        grid-row: span 2;
+        background: var(--forest-m);
+      }
+      .bento-main img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.6;
+      }
+      .bento-main-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(10, 26, 16, 0.95) 0%,
+          transparent 60%
+        );
+      }
+      .bento-main-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 32px;
+      }
+      .bento-main-tag {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--gold-l);
+        margin-bottom: 10px;
+      }
+      .bento-main h3 {
+        font-family: var(--serif);
+        font-size: 30px;
+        font-weight: 700;
+        color: var(--white);
+        line-height: 1.2;
+        margin-bottom: 16px;
+      }
+      .btn-bento {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--gold);
+        color: var(--forest);
+        border: none;
+        border-radius: 6px;
+        padding: 11px 22px;
+        font-size: 13px;
+        font-weight: 700;
+        font-family: var(--sans);
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .btn-bento:hover {
+        background: var(--gold-l);
+        transform: translateY(-1px);
+      }
+
+      .bento-small {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 26px;
+        position: relative;
+      }
+      .bento-s1 {
+        background: var(--forest);
+      }
+      .bento-s2 {
+        background: #1c2e4a;
+      }
+      .bento-small-tag {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.4);
+        margin-bottom: 8px;
+      }
+      .bento-small h4 {
+        font-family: var(--serif);
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--white);
+        margin-bottom: 6px;
+      }
+      .bento-small p {
+        font-size: 12.5px;
+        color: rgba(255, 255, 255, 0.55);
+        line-height: 1.6;
+      }
+      .bento-arrow {
+        position: absolute;
+        top: 22px;
+        right: 22px;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 14px;
+        transition: background 0.2s;
+      }
+      .bento-item:hover .bento-arrow {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: var(--forest);
+      }
+
+      /* ═══════════════════════════
+       PARTENARIAT INTERNATIONAL
+    ═══════════════════════════ */
+      .partnership-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: var(--forest);
+        min-height: 480px;
+      }
+      .partner-visual {
+        position: relative;
+        overflow: hidden;
+      }
+      .partner-visual img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.4;
+      }
+      .partner-visual::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to right,
+          rgba(15, 35, 24, 0.2),
+          rgba(15, 35, 24, 0.8)
+        );
+        z-index: 1;
+      }
+      .partner-floating {
+        position: absolute;
+        z-index: 2;
+        background: rgba(255, 255, 255, 0.07);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        padding: 18px 20px;
+      }
+      .pf1 {
+        bottom: 40px;
+        left: 40px;
+        min-width: 200px;
+      }
+      .pf2 {
+        top: 40px;
+        right: -10px;
+        min-width: 180px;
+      }
+      .pf-icon {
+        font-size: 22px;
+        margin-bottom: 8px;
+      }
+      .pf-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--white);
+        margin-bottom: 3px;
+      }
+      .pf-sub {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .pf-badge {
+        display: inline-block;
+        background: rgba(212, 168, 75, 0.2);
+        color: var(--gold-l);
+        border: 1px solid rgba(212, 168, 75, 0.3);
+        border-radius: 3px;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 3px 8px;
+        margin-top: 8px;
+      }
+
+      .partner-content {
+        padding: 72px 64px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .partner-content .section-eyebrow {
+        color: var(--mint);
+      }
+      .partner-content .section-eyebrow span {
+        background: var(--gold);
+      }
+      .partner-content h2 {
+        font-family: var(--serif);
+        font-size: 40px;
+        font-weight: 700;
+        color: var(--white);
+        line-height: 1.1;
+        margin-bottom: 18px;
+      }
+      .partner-content h2 em {
+        font-style: italic;
+        color: var(--gold-xl);
+      }
+      .partner-content > p {
+        font-size: 15px;
+        color: rgba(255, 255, 255, 0.6);
+        line-height: 1.85;
+        margin-bottom: 36px;
+      }
+      .partner-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 36px;
+      }
+      .partner-list-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.75);
+      }
+      .partner-list-item::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--gold);
+        flex-shrink: 0;
+      }
+      .btn-white {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--white);
+        color: var(--forest);
+        border: none;
+        border-radius: 6px;
+        padding: 14px 28px;
+        font-size: 14px;
+        font-weight: 700;
+        font-family: var(--sans);
+        cursor: pointer;
+        transition: all 0.2s;
+        align-self: flex-start;
+      }
+      .btn-white:hover {
+        background: var(--cream);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      /* ═══════════════════════════
+       TÉMOIGNAGES
+    ═══════════════════════════ */
+      .testimonials-section {
+        padding: 80px 72px;
+        background: var(--cream);
+      }
+      .testimonials-section .section-head {
+        margin-bottom: 40px;
+      }
+      .testi-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .testi-card {
+        background: var(--white);
+        border-radius: 12px;
+        padding: 32px 28px;
+        border: 1px solid var(--border);
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+        position: relative;
+      }
+      .testi-card:hover {
+        border-color: rgba(184, 136, 42, 0.3);
+        box-shadow: 0 8px 32px rgba(15, 35, 24, 0.08);
+      }
+      .testi-card::before {
+        content: "\201C";
+        font-family: var(--serif);
+        font-size: 80px;
+        color: var(--gold);
+        opacity: 0.2;
+        line-height: 0.6;
+        position: absolute;
+        top: 24px;
+        left: 24px;
+      }
+      .testi-text {
+        font-family: var(--serif);
+        font-size: 15px;
+        font-style: italic;
+        color: var(--ink);
+        line-height: 1.75;
+        margin-bottom: 24px;
+        padding-top: 12px;
+      }
+      .testi-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+      }
+      .testi-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: var(--forest-m);
+        overflow: hidden;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        color: var(--mint);
+        font-weight: 700;
+        font-family: var(--serif);
+      }
+      .testi-name {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .testi-role {
+        font-size: 11.5px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      /* ═══════════════════════════
+       CTA BANNER
+    ═══════════════════════════ */
+      .cta-banner {
+        background: linear-gradient(
+          135deg,
+          var(--forest) 0%,
+          var(--forest-l) 100%
+        );
+        padding: 64px 72px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 48px;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-banner::before {
+        content: "";
+        position: absolute;
+        right: -80px;
+        top: -80px;
+        width: 360px;
+        height: 360px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .cta-banner::after {
+        content: "";
+        position: absolute;
+        left: 40%;
+        bottom: -60px;
+        width: 240px;
+        height: 240px;
+        border-radius: 50%;
+        background: rgba(212, 168, 75, 0.06);
+      }
+      .cta-eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--gold-l);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .cta-eyebrow span {
+        display: block;
+        width: 24px;
+        height: 1.5px;
+        background: var(--gold);
+      }
+      .cta-banner h2 {
+        font-family: var(--serif);
+        font-size: 36px;
+        font-weight: 700;
+        color: var(--white);
+        margin-bottom: 8px;
+        line-height: 1.1;
+      }
+      .cta-banner p {
+        font-size: 14.5px;
+        color: rgba(255, 255, 255, 0.6);
+      }
+      .cta-form {
+        display: flex;
+        gap: 10px;
+        z-index: 1;
+        flex-shrink: 0;
+      }
+      .cta-input {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 6px;
+        padding: 13px 18px;
+        font-size: 14px;
+        font-family: var(--sans);
+        color: var(--white);
+        outline: none;
+        width: 240px;
+        transition: border-color 0.2s;
+      }
+      .cta-input::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+      }
+      .cta-input:focus {
+        border-color: var(--gold);
+      }
+      .btn-subscribe {
+        background: var(--gold);
+        color: var(--forest);
+        border: none;
+        border-radius: 6px;
+        padding: 13px 24px;
+        font-size: 14px;
+        font-weight: 700;
+        font-family: var(--sans);
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.2s;
+      }
+      .btn-subscribe:hover {
+        background: var(--gold-l);
+        transform: translateY(-1px);
+      }
+
+      /* ═══════════════════════════
+       FOOTER
+    ═══════════════════════════ */
+      footer {
+        background: var(--ink);
+        padding: 60px 72px 32px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.8fr 1fr 1fr 1fr;
+        gap: 48px;
+        padding-bottom: 48px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        margin-bottom: 28px;
+      }
+      .footer-brand .f-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .f-logo-mark {
+        width: 36px;
+        height: 36px;
+        background: var(--forest-l);
+        border-radius: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .f-logo-mark svg {
+        width: 20px;
+        height: 20px;
+        fill: var(--gold-l);
+      }
+      .f-name {
+        font-family: var(--serif);
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--white);
+        letter-spacing: 0.05em;
+      }
+      .footer-brand p {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.45);
+        line-height: 1.75;
+        max-width: 240px;
+        margin-bottom: 20px;
+      }
+      .footer-socials {
+        display: flex;
+        gap: 8px;
+      }
+      .social-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 14px;
+        transition: all 0.2s;
+        cursor: pointer;
+      }
+      .social-btn:hover {
+        background: rgba(255, 255, 255, 0.15);
+        color: var(--white);
+      }
+      .footer-col h4 {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.5);
+        margin-bottom: 20px;
+      }
+      .footer-col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .footer-col ul li a {
+        font-size: 13.5px;
+        color: rgba(255, 255, 255, 0.5);
+        transition: color 0.2s;
+      }
+      .footer-col ul li a:hover {
+        color: rgba(255, 255, 255, 0.85);
+      }
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.3);
+      }
+      .footer-bottom-links {
+        display: flex;
+        gap: 20px;
+      }
+      .footer-bottom-links a {
+        color: rgba(255, 255, 255, 0.3);
+        transition: color 0.2s;
+      }
+      .footer-bottom-links a:hover {
+        color: rgba(255, 255, 255, 0.6);
+      }
+      .footer-gold {
+        color: var(--gold);
+      }
+
+      /* ═══════════════════════════
+       ANIMATIONS
+    ═══════════════════════════ */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Fallback image backgrounds for demo */
+      .slide-1 {
+        background: linear-gradient(135deg, #0f2318, #1a3d28);
+      }
+      .slide-2 {
+        background: linear-gradient(135deg, #0f1e3d, #1a2d52);
+      }
+      .slide-3 {
+        background: linear-gradient(135deg, #2d1a0a, #4d2e0f);
+      }
+      .slide-4 {
+        background: linear-gradient(135deg, #0f2318, #0a1a0f);
+      }
+
+      .demo-img-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+        opacity: 0.15;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-item">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          Brazzaville, Congo
+        </div>
+        <div class="topbar-divider"></div>
+        <div class="topbar-item">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.64a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 10.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+            />
+          </svg>
+          +242 06 000 0000
+        </div>
+        <div class="topbar-divider"></div>
+        <div class="topbar-item">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          contact@insitec.cg
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-lang active">FR</span>
+        <span class="topbar-lang">EN</span>
+      </div>
+    </div>
+
+    <!-- NAV -->
+    <nav>
+      <a href="./" class="nav-logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+          </svg>
+        </div>
+        <div class="logo-text">
+          <div class="l-name">INSITEC</div>
+          <div class="l-sub">Institut Supérieur de Technologie</div>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li class="active"><a href="#">Accueil</a></li>
+        <li><a href="#formations">Formations</a></li>
+        <li><a href="#">Admissions ▾</a></li>
+        <li><a href="#">À Propos</a></li>
+        <li><a href="#">Vie du Campus ▾</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="nav-search">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+          <input type="text" placeholder="Rechercher…" />
+        </div>
+        <button class="btn-candidater">
+          Candidater
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+    <div class="hero">
+      <div class="hero-progress" id="heroProgress"></div>
+
+      <div class="slides" id="heroSlides">
+        <div class="slide active slide-1">
+          <div class="demo-img-placeholder">🎓</div>
+          <img
+            src="./IMG-20230322-WA0031.jpg"
+            alt="Campus INSITEC"
+            onerror="this.style.display = 'none'"
+          />
+          <div class="slide-overlay"></div>
+        </div>
+        <div class="slide slide-2">
+          <div class="demo-img-placeholder">💻</div>
+          <img
+            src="./images/IMG-20230322-WA0016.jpg"
+            alt="Génie Informatique"
+            onerror="this.style.display = 'none'"
+          />
+          <div class="slide-overlay"></div>
+        </div>
+        <div class="slide slide-3">
+          <div class="demo-img-placeholder">⚡</div>
+          <img
+            src="./images/IMG-20230322-WA0008.jpg"
+            alt="Génie Électrique"
+            onerror="this.style.display = 'none'"
+          />
+          <div class="slide-overlay"></div>
+        </div>
+        <div class="slide slide-4">
+          <div class="demo-img-placeholder">🌍</div>
+          <img
+            src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1400&q=80"
+            alt="Étudiants INSITEC"
+            onerror="this.style.display = 'none'"
+          />
+          <div class="slide-overlay"></div>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="hero-content">
+        <div class="hero-grid">
+          <div class="text-block">
+            <div class="slide-eyebrow" id="slideEyebrow">
+              <span class="eyebrow-line"></span>
+              <span id="eyebrowText"></span>
+            </div>
+            <h1 class="slide-title" id="slideTitle"></h1>
+            <p class="slide-desc" id="slideDesc"></p>
+            <div class="slide-btns" id="slideBtns"></div>
+          </div>
+
+          <div class="info-card" id="infoCard">
+            <div class="ic-header">
+              <div class="ic-icon" id="cardIcon"></div>
+              <div>
+                <div class="ic-title" id="cardTitle"></div>
+                <div class="ic-sub" id="cardSub"></div>
+              </div>
+            </div>
+            <div class="ic-rows" id="cardRows"></div>
+            <div class="ic-badge" id="cardBadge"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Counter -->
+      <div class="slide-counter">
+        <span class="cur" id="counterCur">01</span>
+        <span>/ <span id="counterTotal">04</span></span>
+      </div>
+
+      <!-- Controls -->
+      <div class="hero-controls">
+        <button class="ctrl-btn" id="btnPrev">&#8592;</button>
+        <button class="ctrl-pause" id="btnPause">⏸</button>
+        <button class="ctrl-btn" id="btnNext">&#8594;</button>
+      </div>
+
+      <!-- Dots -->
+      <div class="hero-dots-nav" id="heroDotsNav"></div>
+
+      <!-- Scroll hint -->
+      <div class="scroll-hint">
+        <span class="scroll-label">Défiler</span>
+        <div class="scroll-line"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ STATS RIBBON ═══════════════════════════ -->
+    <div class="stats-ribbon">
+      <div class="stat-item">
+        <div class="stat-icon">🎓</div>
+        <div>
+          <div class="stat-val">+850 <span>étudiants</span></div>
+          <div class="stat-lbl">Inscrits cette année</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon">📋</div>
+        <div>
+          <div class="stat-val">6 <span>filières</span></div>
+          <div class="stat-lbl">Formations de qualité</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon">🤝</div>
+        <div>
+          <div class="stat-val">100 <span>%</span></div>
+          <div class="stat-lbl">Stage garanti</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon">🌍</div>
+        <div>
+          <div class="stat-val">1 <span>partenaire</span></div>
+          <div class="stat-lbl">ESP Sfax, Tunisie</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ SEARCH ═══════════════════════════ -->
+    <div class="search-section" id="formations">
+      <div class="search-label">Trouver une formation</div>
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+          <input
+            type="text"
+            placeholder="Rechercher une filière, un diplôme (ex. Génie Informatique…)"
+          />
+          <button class="btn-search">Rechercher</button>
+        </div>
+        <button class="filter-pill">Tous les niveaux</button>
+        <button class="filter-pill">Filières</button>
+        <button class="filter-pill">Durée</button>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ À PROPOS ═══════════════════════════ -->
+    <div class="about-section">
+      <div class="about-visual">
+        <img
+          src="./IMG-20230322-WA0031.jpg"
+          alt="INSITEC Campus"
+          onerror="this.style.background = '#1a3d28'"
+        />
+        <div class="about-visual-overlay"></div>
+        <div class="about-badge">
+          <div class="about-badge-val">2 ans</div>
+          <div class="about-badge-lbl">Pour être opérationnel</div>
+        </div>
+        <div class="quote-card">
+          <p>
+            « Former les techniciens que l'Afrique attend, c'est notre mission
+            quotidienne. »
+          </p>
+          <cite>— Direction Générale, INSITEC</cite>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <div class="section-eyebrow"><span></span>Notre Mission</div>
+        <h2>Devenez le technicien<br />que <em>l'Afrique attend</em></h2>
+        <p>
+          Dans un continent en pleine révolution numérique et énergétique, les
+          compétences techniques sont plus précieuses que jamais. L'INSITEC vous
+          donne les outils, les méthodes et le réseau pour saisir ces
+          opportunités et construire une carrière solide.
+        </p>
+
+        <div class="about-stats">
+          <div class="astat">
+            <div class="astat-val">2 <span>ans</span></div>
+            <div class="astat-lbl">Pour être opérationnel</div>
+          </div>
+          <div class="astat">
+            <div class="astat-val">+40 <span>M</span></div>
+            <div class="astat-lbl">En bourses et aides</div>
+          </div>
+          <div class="astat">
+            <div class="astat-val">100 <span>%</span></div>
+            <div class="astat-lbl">Stage garanti</div>
+          </div>
+        </div>
+
+        <div class="about-btns">
+          <button class="btn-primary">Me préinscrire →</button>
+          <button class="btn-ghost">Voir les programmes</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ FORMATIONS ═══════════════════════════ -->
+    <section class="formations-section">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow"><span></span>Programmes Académiques</div>
+          <h2>Nos Formations</h2>
+          <p>
+            Des cursus orientés terrain, pensés pour répondre aux besoins réels
+            du marché congolais et africain.
+          </p>
+        </div>
+        <a href="./pages/academic-programs.html" class="view-all">
+          Voir toutes nos formations
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="formations-grid">
+        <a href="./pages/formation-bts-gi.html" class="formation-card">
+          <img
+            src="./images/IMG-20230322-WA0021.jpg"
+            alt="Génie Civil"
+            onerror="this.style.background = '#1a3d28'"
+          />
+          <div class="formation-overlay"></div>
+          <div class="formation-arrow">›</div>
+          <div class="formation-content">
+            <div class="formation-tag">BTS · 2 ans</div>
+            <div class="formation-name">Génie Civil</div>
+            <div class="formation-meta">Construction & Infrastructure</div>
+          </div>
+        </a>
+        <a href="./pages/formation-bts-gi.html" class="formation-card">
+          <img
+            src="./images/IMG-20230322-WA0011.jpg"
+            alt="Génie Informatique"
+            onerror="this.style.background = '#1c2e4a'"
+          />
+          <div class="formation-overlay"></div>
+          <div class="formation-arrow">›</div>
+          <div class="formation-content">
+            <div class="formation-tag">BTS · 2 ans</div>
+            <div class="formation-name">Génie Informatique</div>
+            <div class="formation-meta">Développement & Réseaux</div>
+          </div>
+        </a>
+        <a href="./pages/formation-bts-gi.html" class="formation-card">
+          <img
+            src="./images/IMG-20230322-WA0008.jpg"
+            alt="Génie Électrique"
+            onerror="this.style.background = '#2d1a0a'"
+          />
+          <div class="formation-overlay"></div>
+          <div class="formation-arrow">›</div>
+          <div class="formation-content">
+            <div class="formation-tag">BTS · 2 ans</div>
+            <div class="formation-name">Génie Électrique</div>
+            <div class="formation-meta">Énergie & Automatisme</div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ BENTO FEATURES ═══════════════════════════ -->
+    <section class="bento-section">
+      <div class="section-head" style="margin-bottom: 32px">
+        <div>
+          <div class="section-eyebrow"><span></span>Vie à l'INSITEC</div>
+          <h2>Un écosystème pour votre réussite</h2>
+        </div>
+      </div>
+      <div class="bento-grid">
+        <div class="bento-item bento-main">
+          <img
+            src="./IMG-20230322-WA0031.jpg"
+            alt="Campus"
+            onerror="this.style.background = '#1a3d28'"
+          />
+          <div class="bento-main-overlay"></div>
+          <div class="bento-arrow">›</div>
+          <div class="bento-main-content">
+            <div class="bento-main-tag">Campus · Brazzaville</div>
+            <h3>Bienvenue à<br />l'INSITEC</h3>
+            <button class="btn-bento">Candidater maintenant →</button>
+          </div>
+        </div>
+        <div class="bento-item bento-small bento-s1">
+          <div class="bento-arrow">›</div>
+          <div class="bento-small-tag">Académique</div>
+          <h4>Nos Programmes</h4>
+          <p>6 filières technologiques du BTS à la Licence professionnelle.</p>
+        </div>
+        <div class="bento-item bento-small bento-s2">
+          <div class="bento-arrow">›</div>
+          <div class="bento-small-tag">Actualités</div>
+          <h4>Actualités & Événements</h4>
+          <p>Portes ouvertes, conférences et journées d'intégration.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ PARTENARIAT ═══════════════════════════ -->
+    <div class="partnership-section">
+      <div class="partner-visual">
+        <img
+          src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&q=80"
+          alt="Partenariat international"
+          onerror="this.style.background = '#1a3d28'"
+        />
+        <div class="partner-floating pf1">
+          <div class="pf-icon">🌍</div>
+          <div class="pf-title">Réseau International</div>
+          <div class="pf-sub">ESP de Sfax · Tunisie</div>
+          <div class="pf-badge">Bourse disponible</div>
+        </div>
+        <div class="partner-floating pf2">
+          <div class="pf-icon">🏆</div>
+          <div class="pf-title">Mérite Académique</div>
+          <div class="pf-sub">Post-BTS → Licence</div>
+          <div class="pf-badge">Sur dossier</div>
+        </div>
+      </div>
+
+      <div class="partner-content">
+        <div class="section-eyebrow"><span></span>Mobilité Internationale</div>
+        <h2>Votre diplôme ouvre<br />des portes <em>partout</em></h2>
+        <p>
+          Les meilleurs diplômés de l'INSITEC bénéficient d'une bourse pour
+          poursuivre leurs études à l'École Supérieure Polytechnique de Sfax, en
+          Tunisie. Votre excellence mérite une reconnaissance internationale.
+        </p>
+
+        <div class="partner-list">
+          <div class="partner-list-item">
+            Partenaire officiel de l'ESP Sfax, Tunisie
+          </div>
+          <div class="partner-list-item">
+            Bourses réservées aux meilleurs diplômés
+          </div>
+          <div class="partner-list-item">
+            Continuité de Licence après le BTS INSITEC
+          </div>
+          <div class="partner-list-item">
+            Accompagnement administratif complet
+          </div>
+        </div>
+
+        <button class="btn-white">
+          En savoir plus
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            width="14"
+            height="14"
+          >
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ TÉMOIGNAGES ═══════════════════════════ -->
+    <section class="testimonials-section">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow"><span></span>Témoignages</div>
+          <h2>Ce que disent nos étudiants</h2>
+        </div>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <p class="testi-text">
+            L'INSITEC m'a donné les bases solides dont j'avais besoin pour
+            intégrer rapidement le monde professionnel. Les enseignants sont
+            proches des étudiants et les cours sont très pratiques.
+          </p>
+          <div class="testi-author">
+            <div class="testi-avatar">M</div>
+            <div>
+              <div class="testi-name">Marie Koumba</div>
+              <div class="testi-role">BTS Génie Civil · Promo 2023</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <p class="testi-text">
+            Grâce à la bourse internationale, j'ai pu poursuivre mes études à
+            Sfax. Une expérience inoubliable qui a ouvert de nombreuses portes
+            pour ma carrière d'ingénieure en informatique.
+          </p>
+          <div class="testi-author">
+            <div class="testi-avatar">A</div>
+            <div>
+              <div class="testi-name">Alain Mvoula</div>
+              <div class="testi-role">Bourse ESP Sfax · Promo 2022</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <p class="testi-text">
+            Le stage garanti est un vrai avantage. J'ai pu mettre en pratique
+            mes compétences dès la première année, et aujourd'hui je travaille
+            dans une entreprise leader en génie électrique.
+          </p>
+          <div class="testi-author">
+            <div class="testi-avatar">J</div>
+            <div>
+              <div class="testi-name">Jean-Paul Nzinga</div>
+              <div class="testi-role">BTS Génie Électrique · Promo 2022</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="f-logo">
+            <div class="f-logo-mark">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
+                />
+              </svg>
+            </div>
+            <div class="f-name">INSITEC</div>
+          </div>
+          <p>
+            Institut Supérieur de Technologie du Congo. Former les techniciens
+            compétents dont l'Afrique a besoin.
+          </p>
+          <div class="footer-socials">
+            <div class="social-btn">f</div>
+            <div class="social-btn">in</div>
+            <div class="social-btn">𝕏</div>
+            <div class="social-btn">▶</div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Formations</h4>
+          <ul>
+            <li><a href="#">Génie Civil</a></li>
+            <li><a href="#">Génie Informatique</a></li>
+            <li><a href="#">Génie Électrique</a></li>
+            <li><a href="#">Génie Mécanique</a></li>
+            <li><a href="#">Réseaux & Télécoms</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Vie du Campus</h4>
+          <ul>
+            <li><a href="#">Activités étudiantes</a></li>
+            <li><a href="#">Bibliothèque</a></li>
+            <li><a href="#">Sport & Culture</a></li>
+            <li><a href="#">Logement</a></li>
+            <li><a href="#">Associations</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="#">Brazzaville, Congo</a></li>
+            <li><a href="tel:+242060000000">+242 06 000 0000</a></li>
+            <li><a href="mailto:contact@insitec.cg">contact@insitec.cg</a></li>
+            <li><a href="#">Plan du campus</a></li>
+            <li><a href="#">Admissions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span
+          >© 2024 <span class="footer-gold">INSITEC</span> · Tous droits
+          réservés</span
+        >
+        <div class="footer-bottom-links">
+          <a href="#">Mentions légales</a>
+          <a href="#">Politique de confidentialité</a>
+          <a href="#">Accessibilité</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // ═══ HERO SLIDER ═══
+      const SLIDES = [
+        {
+          eyebrow: "Formation d'Excellence · BTS Technologique",
+          title: "Formez-vous pour <em>l'Afrique</em> de demain",
+          desc: "L'INSITEC vous prépare aux métiers techniques qui façonnent le continent. Des programmes rigoureux, des enseignants experts, un stage garanti.",
+          btn1: {
+            label: "Candidater maintenant",
+            color: "#b8882a",
+            text: "#0f2318",
+          },
+          btn2: { label: "Découvrir nos programmes" },
+          card: {
+            icon: "🎓",
+            iconBg: "rgba(184,136,42,0.2)",
+            title: "Rentrée 2024–2025",
+            sub: "Inscriptions ouvertes",
+            rows: [
+              { key: "Début des cours", val: "Octobre 2024" },
+              { key: "Dossiers jusqu'au", val: "30 Sept. 2024" },
+              { key: "Places disponibles", val: "Limitées" },
+              { key: "Niveaux acceptés", val: "BAC & Équivalent" },
+            ],
+            badge: {
+              label: "Inscriptions ouvertes",
+              bg: "rgba(184,136,42,0.2)",
+              color: "#f0cc7a",
+              border: "rgba(184,136,42,0.3)",
+            },
+          },
+        },
+        {
+          eyebrow: "Génie Informatique · Parcours Excellence",
+          title: "Le code, votre <em>passeport</em> vers le futur",
+          desc: "Développement, réseaux, cybersécurité. Maîtrisez les technologies qui transforment le monde et construisez une carrière sans frontières.",
+          btn1: {
+            label: "Voir la formation",
+            color: "#1a3d28",
+            text: "#ffffff",
+          },
+          btn2: { label: "Témoignages étudiants" },
+          card: {
+            icon: "💻",
+            iconBg: "rgba(45,102,69,0.25)",
+            title: "BTS Génie Informatique",
+            sub: "Durée : 2 ans",
+            rows: [
+              { key: "Spécialités", val: "Dev · Réseaux · Sys" },
+              { key: "Stage", val: "Garanti 100%" },
+              { key: "Débouchés", val: "ESN, Banques, Télécoms" },
+              { key: "Partenaires", val: "+15 entreprises" },
+            ],
+            badge: {
+              label: "Stage garanti",
+              bg: "rgba(45,138,78,0.2)",
+              color: "#7dba8e",
+              border: "rgba(45,138,78,0.3)",
+            },
+          },
+        },
+        {
+          eyebrow: "Génie Électrique · Énergie & Automatisme",
+          title: "Électrifiez <em>votre avenir</em>",
+          desc: "Dans un Congo en plein développement, les électriciens et automaticiens sont au cœur de tous les grands chantiers. Soyez-y.",
+          btn1: {
+            label: "Rejoindre la formation",
+            color: "#b8882a",
+            text: "#0f2318",
+          },
+          btn2: { label: "En savoir plus" },
+          card: {
+            icon: "⚡",
+            iconBg: "rgba(184,136,42,0.2)",
+            title: "BTS Génie Électrique",
+            sub: "Durée : 2 ans",
+            rows: [
+              { key: "Spécialités", val: "Industrie · Énergie" },
+              { key: "Débouchés", val: "SNE, SNPC, BTP" },
+              { key: "Stage", val: "Inclus en entreprise" },
+              { key: "Certification", val: "Diplôme d'État" },
+            ],
+            badge: {
+              label: "Très forte demande",
+              bg: "rgba(200,80,42,0.2)",
+              color: "#ffaa7a",
+              border: "rgba(200,80,42,0.3)",
+            },
+          },
+        },
+        {
+          eyebrow: "Mobilité Internationale · Bourse disponible",
+          title: "Votre diplôme ouvre des portes <em>partout</em>",
+          desc: "Les meilleurs diplômés de l'INSITEC bénéficient d'une bourse pour poursuivre leurs études à l'École Supérieure Polytechnique de Sfax en Tunisie.",
+          btn1: { label: "En savoir plus", color: "#1a3d28", text: "#ffffff" },
+          btn2: { label: "Voir les conditions" },
+          card: {
+            icon: "🌍",
+            iconBg: "rgba(255,255,255,0.1)",
+            title: "Bourse Internationale",
+            sub: "ESP Sfax · Tunisie",
+            rows: [
+              { key: "Partenaire", val: "École Sup. Polytechnique" },
+              { key: "Pays", val: "Sfax, Tunisie 🇹🇳" },
+              { key: "Niveau", val: "Post-BTS → Licence" },
+              { key: "Condition", val: "Mérite académique" },
+            ],
+            badge: {
+              label: "Mobilité internationale",
+              bg: "rgba(255,255,255,0.1)",
+              color: "rgba(255,255,255,0.8)",
+              border: "rgba(255,255,255,0.18)",
+            },
+          },
+        },
+      ];
+
+      const DURATION = 6000;
+      let current = 0,
+        playing = true,
+        timer = null;
+
+      const slidesEl = document.getElementById("heroSlides");
+      const progressEl = document.getElementById("heroProgress");
+      const dotsNavEl = document.getElementById("heroDotsNav");
+      const eyebrowEl = document.getElementById("slideEyebrow");
+      const eyebrowText = document.getElementById("eyebrowText");
+      const titleEl = document.getElementById("slideTitle");
+      const descEl = document.getElementById("slideDesc");
+      const btnsEl = document.getElementById("slideBtns");
+      const infoCard = document.getElementById("infoCard");
+      const cardIcon = document.getElementById("cardIcon");
+      const cardTitle = document.getElementById("cardTitle");
+      const cardSub = document.getElementById("cardSub");
+      const cardRows = document.getElementById("cardRows");
+      const cardBadge = document.getElementById("cardBadge");
+      const counterCur = document.getElementById("counterCur");
+      const btnPrev = document.getElementById("btnPrev");
+      const btnNext = document.getElementById("btnNext");
+      const btnPause = document.getElementById("btnPause");
+
+      const total = SLIDES.length;
+      document.getElementById("counterTotal").textContent = String(
+        total,
+      ).padStart(2, "0");
+
+      // Build progress segments & dots
+      for (let i = 0; i < total; i++) {
+        const seg = document.createElement("div");
+        seg.className = "prog-seg";
+        const fill = document.createElement("div");
+        fill.className = "prog-seg-fill";
+        seg.appendChild(fill);
+        progressEl.appendChild(seg);
+
+        const dot = document.createElement("button");
+        dot.className = "dot-btn" + (i === 0 ? " active" : "");
+        dot.addEventListener("click", () => goTo(i, true));
+        dotsNavEl.appendChild(dot);
+      }
+
+      const getSegs = () => progressEl.querySelectorAll(".prog-seg-fill");
+      const getDots = () => dotsNavEl.querySelectorAll(".dot-btn");
+      const getSlides = () => slidesEl.querySelectorAll(".slide");
+
+      function hide() {
+        [eyebrowEl, titleEl, descEl, btnsEl, infoCard].forEach((el) =>
+          el.classList.remove("show"),
+        );
+      }
+      function show() {
+        setTimeout(() => eyebrowEl.classList.add("show"), 20);
+        setTimeout(() => titleEl.classList.add("show"), 80);
+        setTimeout(() => descEl.classList.add("show"), 140);
+        setTimeout(() => btnsEl.classList.add("show"), 200);
+        setTimeout(() => infoCard.classList.add("show"), 100);
+      }
+
+      function render(idx) {
+        const s = SLIDES[idx];
+        eyebrowText.textContent = s.eyebrow;
+        titleEl.innerHTML = s.title;
+        descEl.textContent = s.desc;
+
+        btnsEl.innerHTML = "";
+        const b1 = document.createElement("button");
+        b1.className = "btn-hero-primary";
+        b1.style.background = s.btn1.color;
+        b1.style.color = s.btn1.text;
+        b1.innerHTML =
+          s.btn1.label +
+          `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`;
+        btnsEl.appendChild(b1);
+
+        const b2 = document.createElement("button");
+        b2.className = "btn-hero-ghost";
+        b2.textContent = s.btn2.label;
+        btnsEl.appendChild(b2);
+
+        cardIcon.textContent = s.card.icon;
+        cardIcon.style.background = s.card.iconBg;
+        cardTitle.textContent = s.card.title;
+        cardSub.textContent = s.card.sub;
+        cardRows.innerHTML = s.card.rows
+          .map(
+            (r) => `
+        <div class="ic-row">
+          <span class="ic-key">${r.key}</span>
+          <span class="ic-val">${r.val}</span>
+        </div>`,
+          )
+          .join("");
+        cardBadge.textContent = s.card.badge.label;
+        cardBadge.style.background = s.card.badge.bg;
+        cardBadge.style.color = s.card.badge.color;
+        cardBadge.style.border = "1px solid " + s.card.badge.border;
+      }
+
+      function startProgress(idx) {
+        const segs = getSegs();
+        segs.forEach((s, i) => {
+          if (i < idx) {
+            s.style.transitionDuration = "0ms";
+            s.style.width = "100%";
+          } else if (i > idx) {
+            s.style.transitionDuration = "0ms";
+            s.style.width = "0%";
+          } else {
+            s.style.transitionDuration = "0ms";
+            s.style.width = "0%";
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() => {
+                s.style.transitionDuration = DURATION + "ms";
+                s.style.width = "100%";
+              }),
+            );
+          }
+        });
+      }
+
+      function goTo(idx, userAction = false) {
+        hide();
+        clearTimeout(timer);
+        setTimeout(() => {
+          current = ((idx % total) + total) % total;
+          getSlides().forEach((s, i) =>
+            s.classList.toggle("active", i === current),
+          );
+          getDots().forEach((d, i) =>
+            d.classList.toggle("active", i === current),
+          );
+          counterCur.textContent = String(current + 1).padStart(2, "0");
+          render(current);
+          show();
+          startProgress(current);
+          if (playing) timer = setTimeout(() => goTo(current + 1), DURATION);
+        }, 80);
+      }
+
+      function togglePause() {
+        playing = !playing;
+        btnPause.textContent = playing ? "⏸" : "▶";
+        if (playing) goTo(current);
+        else {
+          clearTimeout(timer);
+          const fill = getSegs()[current];
+          const w =
+            (fill.getBoundingClientRect().width /
+              fill.parentElement.getBoundingClientRect().width) *
+            100;
+          fill.style.transitionDuration = "0ms";
+          fill.style.width = w + "%";
+        }
+      }
+
+      btnNext.addEventListener("click", () => goTo(current + 1, true));
+      btnPrev.addEventListener("click", () => goTo(current - 1, true));
+      btnPause.addEventListener("click", togglePause);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") goTo(current + 1, true);
+        if (e.key === "ArrowLeft") goTo(current - 1, true);
+        if (e.key === " ") togglePause();
+      });
+
+      const hero = document.querySelector(".hero");
+      let tx = 0;
+      hero.addEventListener("touchstart", (e) => {
+        tx = e.touches[0].clientX;
+      });
+      hero.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - tx;
+        if (Math.abs(dx) > 50)
+          dx < 0 ? goTo(current + 1, true) : goTo(current - 1, true);
+      });
+
+      // Init
+      render(0);
+      show();
+      startProgress(0);
+      timer = setTimeout(() => goTo(1), DURATION);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,134 @@
+/* ═══ SECTION COMMON ═══ */
+.section {
+  padding: 64px 60px;
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 36px;
+}
+
+.section-header p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 6px;
+  max-width: 420px;
+}
+.view-all {
+  color: var(--blue);
+  font-size: 13.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.view-all:hover {
+  text-decoration: underline;
+}
+
+/* ═══ CATÉGORIES — grille masonry-like ═══ */
+.life-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 240px 240px;
+  gap: 14px;
+}
+.life-card {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.life-card.large {
+  grid-column: 1 / 3;
+  grid-row: 1 / 3;
+}
+.life-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.life-card:hover img {
+  transform: scale(1.05);
+}
+.life-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 18, 40, 0.8) 0%,
+    transparent 55%
+  );
+  transition: background 0.3s;
+}
+.life-card:hover .life-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(10, 18, 40, 0.88) 0%,
+    rgba(10, 18, 40, 0.15) 60%
+  );
+}
+.life-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px 22px;
+}
+.life-tag {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 3px;
+  margin-bottom: 8px;
+}
+.life-label h3 {
+  font-family: "Playfair Display", serif;
+  color: var(--white);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.life-card.large .life-label h3 {
+  font-size: 26px;
+}
+.life-card:not(.large) .life-label h3 {
+  font-size: 17px;
+}
+.life-label p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  margin-top: 5px;
+  line-height: 1.5;
+}
+.life-arrow {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 15px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+}
+.life-card:hover .life-arrow {
+  opacity: 1;
+  transform: translateY(0);
+}

@@ -1,0 +1,44 @@
+/* ===== STATS BAR ===== */
+.stats-bar {
+  background: var(--navy);
+  display: flex;
+  justify-content: center;
+  gap: 0;
+
+}
+.stat-item {
+  flex: 1;
+  max-width: 220px;
+  text-align: center;
+  padding: 32px 20px;
+  padding-bottom: 16px;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+}
+.stat-item:last-child {
+  border-right: none;
+}
+.stat-value {
+  color: var(--white);
+  font-size: 26px;
+  font-weight: 700;
+  font-family: "Playfair Display", serif;
+}
+.stat-label {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 2px;
+  
+}
+
+#Academics {
+  height: 10px;
+  background: url(../logo-op.png) center center/ cover;
+  background-size: 500px;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}

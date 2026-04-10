@@ -1,0 +1,32 @@
+/* ═══ CLUBS & ASSOCIATIONS ═══ */
+.clubs-section { padding: 64px 60px; background: var(--white); }
+.clubs-scroll {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+}
+.club-card {
+  border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: 22px 20px; text-align: center;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+  cursor: pointer;
+}
+.club-card:hover {
+  border-color: #bcd0f5;
+  box-shadow: 0 6px 24px rgba(37,99,235,0.10);
+  transform: translateY(-2px);
+}
+.club-emoji { font-size: 32px; margin-bottom: 12px; }
+.club-name { font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+.club-members { font-size: 12px; color: var(--muted); }
+.club-tag {
+  display: inline-block; margin-top: 10px;
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 3px 10px; border-radius: 3px;
+}
+.tag-sport   { background: #dcfce7; color: #15803d; }
+.tag-culture { background: #fef9c3; color: #854d0e; }
+.tag-science { background: #dbeafe; color: #1d4ed8; }
+.tag-social  { background: #fce7f3; color: #9d174d; }
+.tag-art     { background: #ede9fe; color: #6d28d9; }
+.tag-tech    { background: #e0f2fe; color: #0369a1; }
+.tag-music   { background: #ffedd5; color: #c2410c; }
+.tag-enviro  { background: #d1fae5; color: #065f46; }

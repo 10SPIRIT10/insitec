@@ -1,0 +1,130 @@
+/* ===== FEATURED GRID ===== */
+.center-featured-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: url(../logo-op.png) center center/ cover;
+  background-size: 600px;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+}
+
+.separator {
+  width: 80%;
+  height: 8px;
+  border-radius: 100%;
+  background: var(--primary);
+  margin-bottom: 10px;
+}
+.featured-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 30vh 30vh;
+  gap: 0;
+  background: #111827;
+  /* width: 97%; */
+  overflow: hidden;
+  border-radius: 8px;
+}
+.feat-main {
+  grid-column: 1 / 3;
+  grid-row: 1 / 3;
+  position: relative;
+  min-height: 320px;
+  overflow: hidden;
+}
+.feat-main-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("../images/vue.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.5);
+}
+.feat-main-content {
+  position: relative;
+  z-index: 2;
+  padding: 40px 36px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.feat-tag {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.feat-main-content h2 {
+  font-family: "Playfair Display", serif;
+  color: var(--white);
+  font-size: 34px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.btn-gold {
+  background: #906301;
+  color: var(--white);
+  border: none;
+  border-radius: 4px;
+  padding: 10px 22px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background 0.2s;
+  border: solid 1px var(--gold);
+  transition: all 0.2s ease-in-out;
+}
+.btn-gold:hover {
+  transform: translateX(5px);
+  border: solid 1px #906301;
+  color: #f8c600;
+  background: transparent;
+}
+.feat-card {
+  padding: 28px 24px;
+  background: #742103;
+  cursor: pointer;
+  transition: background 0.2s;
+  position: relative;
+}
+.feat-card:nth-child(1) {
+  background-color: rgb(4, 99, 125);
+}
+.feat-card:nth-child(3) {
+  background-color: #906301;
+}
+.feat-card:nth-child(2) {
+  background-color: var(--primary);
+}
+.feat-card:hover {
+  background: #202637;
+}
+.feat-card .feat-tag {
+  color: rgba(255, 255, 255, 0.4);
+}
+.feat-card h3 {
+  color: var(--white);
+  font-size: 17px;
+  font-weight: 600;
+  margin: 8px 0;
+}
+.feat-card p {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.feat-arrow {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 18px;
+}

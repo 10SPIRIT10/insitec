@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vie sur le Campus — Université Mondiale</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:   #1a2d5a;
+  --blue:   #2563eb;
+  --gold:   #c8922a;
+  --light:  #f4f6fa;
+  --text:   #1c1c2e;
+  --muted:  #6b7280;
+  --white:  #ffffff;
+  --border: #e2e8f0;
+  --radius: 8px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); }
+a { text-decoration: none; color: inherit; }
+img { display: block; width: 100%; }
+
+/* ═══ NAV (identique home) ═══ */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--navy);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 56px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  color: var(--white); font-size: 18px; font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { color: rgba(255,255,255,0.82); font-size: 13.5px; font-weight: 400; transition: color .2s; }
+.nav-links a:hover { color: var(--white); }
+.nav-links a.active { color: var(--white); font-weight: 600; }
+.nav-right { display: flex; align-items: center; gap: 16px; }
+.nav-search {
+  background: rgba(255,255,255,0.1); border: none; border-radius: 20px;
+  padding: 6px 14px; color: rgba(255,255,255,0.7); font-size: 13px;
+  outline: none; width: 140px; font-family: 'DM Sans', sans-serif;
+}
+.nav-search::placeholder { color: rgba(255,255,255,0.5); }
+.btn-apply {
+  background: var(--blue); color: var(--white);
+  border: none; border-radius: 4px; padding: 8px 20px;
+  font-size: 13px; font-weight: 600; cursor: pointer; transition: background .2s;
+}
+.btn-apply:hover { background: #1d4ed8; }
+
+/* ═══ HERO ═══ */
+.hero {
+  position: relative; height: 480px; overflow: hidden;
+  background: linear-gradient(135deg, #1a2d5a 0%, #2a3f72 60%, #3b5998 100%);
+  display: flex; align-items: flex-end;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1400&q=80');
+  background-size: cover; background-position: center 30%;
+  opacity: 0.42;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,18,40,0.85) 0%, rgba(10,18,40,0.20) 60%, transparent 100%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 0 60px 52px;
+  width: 100%;
+  display: flex; align-items: flex-end; justify-content: space-between;
+}
+.hero-left h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 50px; font-weight: 700; color: var(--white);
+  line-height: 1.1; margin-bottom: 14px;
+}
+.hero-left h1 span { color: #60a5fa; }
+.hero-left p {
+  color: rgba(255,255,255,0.75); font-size: 15px;
+  line-height: 1.7; max-width: 460px; margin-bottom: 28px;
+}
+.hero-btns { display: flex; gap: 12px; }
+.btn-primary {
+  background: var(--blue); color: var(--white);
+  border: none; border-radius: 5px; padding: 11px 24px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 7px;
+  transition: background .2s, transform .15s;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+.btn-outline-w {
+  background: transparent; color: var(--white);
+  border: 1.5px solid rgba(255,255,255,0.50); border-radius: 5px;
+  padding: 11px 24px; font-size: 14px; font-weight: 500;
+  cursor: pointer; transition: border-color .2s, background .2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-outline-w:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+/* Stats flottants hero */
+.hero-stats {
+  display: flex; flex-direction: column; gap: 10px;
+  align-self: flex-end;
+}
+.hero-stat {
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.18);
+  backdrop-filter: blur(12px);
+  border-radius: 10px; padding: 12px 20px;
+  text-align: center; min-width: 130px;
+}
+.hero-stat-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 700; color: var(--white);
+}
+.hero-stat-label {
+  font-size: 11px; color: rgba(255,255,255,0.55);
+  text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px;
+}
+
+/* ═══ STATS BAR (identique home) ═══ */
+.stats-bar {
+  background: var(--navy);
+  display: flex; justify-content: center;
+}
+.stat-item {
+  flex: 1; max-width: 240px;
+  text-align: center; padding: 18px 20px;
+  border-right: 1px solid rgba(255,255,255,0.12);
+}
+.stat-item:last-child { border-right: none; }
+.stat-value {
+  color: var(--white); font-size: 26px; font-weight: 700;
+  font-family: 'Playfair Display', serif;
+}
+.stat-label {
+  color: rgba(255,255,255,0.55); font-size: 10.5px;
+  letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px;
+}
+
+/* ═══ SECTION COMMON ═══ */
+.section { padding: 64px 60px; }
+.section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 36px; }
+.section-header h2 { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; }
+.section-header p { color: var(--muted); font-size: 14px; margin-top: 6px; max-width: 420px; }
+.view-all { color: var(--blue); font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.view-all:hover { text-decoration: underline; }
+
+/* ═══ CATÉGORIES — grille masonry-like ═══ */
+.life-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 240px 240px;
+  gap: 14px;
+}
+.life-card {
+  position: relative; border-radius: 10px; overflow: hidden;
+  cursor: pointer;
+}
+.life-card.large { grid-column: 1 / 3; grid-row: 1 / 3; }
+.life-card img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .4s ease;
+}
+.life-card:hover img { transform: scale(1.05); }
+.life-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,18,40,0.80) 0%, transparent 55%);
+  transition: background .3s;
+}
+.life-card:hover .life-overlay {
+  background: linear-gradient(to top, rgba(10,18,40,0.88) 0%, rgba(10,18,40,0.15) 60%);
+}
+.life-label {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 20px 22px;
+}
+.life-tag {
+  display: inline-block; background: var(--gold); color: var(--white);
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 3px 10px; border-radius: 3px;
+  margin-bottom: 8px;
+}
+.life-label h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--white); font-weight: 700; line-height: 1.25;
+}
+.life-card.large .life-label h3 { font-size: 26px; }
+.life-card:not(.large) .life-label h3 { font-size: 17px; }
+.life-label p { color: rgba(255,255,255,0.70); font-size: 13px; margin-top: 5px; line-height: 1.5; }
+.life-arrow {
+  position: absolute; top: 18px; right: 18px;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--white); font-size: 15px;
+  opacity: 0; transform: translateY(-4px);
+  transition: opacity .25s, transform .25s;
+}
+.life-card:hover .life-arrow { opacity: 1; transform: translateY(0); }
+
+/* ═══ LOGEMENT & RESTAURATION ═══ */
+.housing-section {
+  background: var(--light);
+  padding: 64px 60px;
+}
+.housing-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.housing-card {
+  background: var(--white); border-radius: 10px;
+  overflow: hidden; border: 1.5px solid var(--border);
+  transition: box-shadow .2s, transform .2s;
+}
+.housing-card:hover { box-shadow: 0 10px 36px rgba(26,45,90,0.11); transform: translateY(-3px); }
+.housing-img { height: 200px; overflow: hidden; }
+.housing-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.housing-card:hover .housing-img img { transform: scale(1.04); }
+.housing-body { padding: 22px 24px; }
+.housing-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--blue);
+  background: #dbeafe; padding: 4px 10px; border-radius: 4px;
+  margin-bottom: 12px;
+}
+.housing-body h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700; margin-bottom: 8px;
+}
+.housing-body p { font-size: 13.5px; color: var(--muted); line-height: 1.65; margin-bottom: 16px; }
+.housing-features { display: flex; flex-wrap: wrap; gap: 8px; }
+.feat-chip {
+  background: var(--light); border: 1px solid var(--border);
+  border-radius: 20px; padding: 4px 12px;
+  font-size: 12px; font-weight: 500; color: var(--muted);
+}
+
+/* ═══ CLUBS & ASSOCIATIONS ═══ */
+.clubs-section { padding: 64px 60px; background: var(--white); }
+.clubs-scroll {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+}
+.club-card {
+  border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: 22px 20px; text-align: center;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+  cursor: pointer;
+}
+.club-card:hover {
+  border-color: #bcd0f5;
+  box-shadow: 0 6px 24px rgba(37,99,235,0.10);
+  transform: translateY(-2px);
+}
+.club-emoji { font-size: 32px; margin-bottom: 12px; }
+.club-name { font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+.club-members { font-size: 12px; color: var(--muted); }
+.club-tag {
+  display: inline-block; margin-top: 10px;
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 3px 10px; border-radius: 3px;
+}
+.tag-sport   { background: #dcfce7; color: #15803d; }
+.tag-culture { background: #fef9c3; color: #854d0e; }
+.tag-science { background: #dbeafe; color: #1d4ed8; }
+.tag-social  { background: #fce7f3; color: #9d174d; }
+.tag-art     { background: #ede9fe; color: #6d28d9; }
+.tag-tech    { background: #e0f2fe; color: #0369a1; }
+.tag-music   { background: #ffedd5; color: #c2410c; }
+.tag-enviro  { background: #d1fae5; color: #065f46; }
+
+/* ═══ EVENTS (comme news home) ═══ */
+.events-section { padding: 64px 60px; background: var(--light); }
+.events-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.event-card {
+  background: var(--white); border-radius: var(--radius);
+  overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  transition: box-shadow .2s, transform .2s;
+}
+.event-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.12); transform: translateY(-2px); }
+.event-img { height: 160px; overflow: hidden; position: relative; }
+.event-img img { width: 100%; height: 100%; object-fit: cover; }
+.event-date-badge {
+  position: absolute; top: 12px; left: 12px;
+  background: var(--navy); color: var(--white);
+  border-radius: 7px; padding: 6px 10px; text-align: center; min-width: 48px;
+}
+.event-date-badge .day { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; line-height: 1; }
+.event-date-badge .month { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.8; }
+.event-body { padding: 20px; }
+.event-tag {
+  display: inline-block; padding: 3px 10px; border-radius: 3px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.05em;
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.tag-festival { background: #fef9c3; color: #854d0e; }
+.tag-sport2   { background: #dcfce7; color: #15803d; }
+.tag-culture2 { background: #ede9fe; color: #6d28d9; }
+.event-body h3 { font-size: 15.5px; font-weight: 700; margin-bottom: 7px; line-height: 1.4; }
+.event-body p { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 14px; }
+.event-meta { display: flex; align-items: center; gap: 14px; font-size: 12px; color: var(--muted); }
+.event-meta span { display: flex; align-items: center; gap: 4px; }
+.btn-event {
+  margin-left: auto; background: var(--blue); color: var(--white);
+  border: none; border-radius: 4px; padding: 6px 14px;
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ═══ TÉMOIGNAGES (identique home) ═══ */
+.testi-section {
+  padding: 64px 60px; background: var(--white);
+}
+.testi-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px; text-align: center; margin-bottom: 40px;
+}
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.testi-card {
+  background: var(--light); border-radius: var(--radius);
+  padding: 28px 24px;
+}
+.testi-quote { font-size: 32px; color: var(--blue); opacity: 0.4; line-height: 1; margin-bottom: 12px; }
+.testi-card p { font-size: 13.5px; line-height: 1.7; margin-bottom: 20px; }
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; flex-shrink: 0; }
+.testi-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.testi-name { font-size: 14px; font-weight: 600; }
+.testi-role { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* ═══ FACILITIES (identique home) ═══ */
+.facilities-section {
+  padding: 64px 60px; background: var(--light);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+}
+.facilities-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fac-img { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/3; background: #dde4f0; }
+.fac-img img { width: 100%; height: 100%; object-fit: cover; }
+.facilities-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px; margin-bottom: 14px; line-height: 1.3;
+}
+.facilities-content p { color: var(--muted); font-size: 14.5px; line-height: 1.7; margin-bottom: 28px; }
+.fac-list { list-style: none; margin-bottom: 32px; display: flex; flex-direction: column; gap: 14px; }
+.fac-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; }
+.fac-icon {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: #eff6ff; border: 1px solid #bfdbfe;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.fac-text strong { display: block; font-size: 14px; font-weight: 600; }
+.fac-text span { color: var(--muted); font-size: 12.5px; }
+.btn-explore {
+  background: var(--navy); color: var(--white);
+  border: none; border-radius: 5px; padding: 12px 26px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; transition: background .2s;
+}
+.btn-explore:hover { background: #243465; }
+
+/* ═══ CTA BANNER (identique home) ═══ */
+.cta-banner {
+  background: linear-gradient(135deg, #1a2d5a 0%, #2563eb 100%);
+  padding: 52px 60px;
+  display: flex; align-items: center; justify-content: space-between; gap: 40px;
+}
+.cta-banner h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--white); font-size: 30px; margin-bottom: 6px;
+}
+.cta-banner p { color: rgba(255,255,255,0.72); font-size: 14px; }
+.cta-form { display: flex; gap: 10px; flex-shrink: 0; }
+.cta-input {
+  background: var(--white); border: none; border-radius: 5px;
+  padding: 12px 18px; font-size: 14px; width: 240px;
+  outline: none; font-family: 'DM Sans', sans-serif;
+}
+.btn-subscribe {
+  background: #1d4ed8; color: var(--white);
+  border: none; border-radius: 5px; padding: 12px 22px;
+  font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-subscribe:hover { background: #1e40af; }
+
+/* ═══ FOOTER (identique home) ═══ */
+footer {
+  background: #111827; color: rgba(255,255,255,0.7);
+  padding: 52px 60px 30px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 48px;
+  padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 28px;
+}
+.footer-brand .f-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 700; color: var(--white);
+  letter-spacing: 0.04em; display: block; margin-bottom: 14px;
+}
+.footer-brand p { font-size: 13px; line-height: 1.7; max-width: 240px; margin-bottom: 20px; }
+.footer-socials { display: flex; gap: 10px; }
+.social-icon {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; color: rgba(255,255,255,0.7); transition: background .2s;
+}
+.social-icon:hover { background: rgba(255,255,255,0.2); }
+.footer-col h4 { color: var(--white); font-size: 13.5px; font-weight: 600; margin-bottom: 16px; letter-spacing: 0.02em; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.footer-col ul li a { color: rgba(255,255,255,0.6); font-size: 13px; transition: color .2s; }
+.footer-col ul li a:hover { color: var(--white); }
+.footer-contact-info { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; color: rgba(255,255,255,0.4);
+}
+.footer-bottom-links { display: flex; gap: 20px; }
+.footer-bottom-links a { color: rgba(255,255,255,0.4); transition: color .2s; }
+.footer-bottom-links a:hover { color: rgba(255,255,255,0.7); }
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-left h1 { animation: fadeUp .75s ease both; }
+.hero-left p  { animation: fadeUp .75s .15s ease both; }
+.hero-btns    { animation: fadeUp .75s .28s ease both; }
+.hero-stat    { animation: fadeUp .6s ease both; }
+.hero-stat:nth-child(1){animation-delay:.10s}
+.hero-stat:nth-child(2){animation-delay:.20s}
+.hero-stat:nth-child(3){animation-delay:.30s}
+
+.life-card { animation: fadeUp .5s ease both; }
+.life-card:nth-child(1){animation-delay:.05s}
+.life-card:nth-child(2){animation-delay:.12s}
+.life-card:nth-child(3){animation-delay:.19s}
+.life-card:nth-child(4){animation-delay:.26s}
+
+.club-card { animation: fadeUp .4s ease both; }
+.club-card:nth-child(1){animation-delay:.04s}
+.club-card:nth-child(2){animation-delay:.09s}
+.club-card:nth-child(3){animation-delay:.14s}
+.club-card:nth-child(4){animation-delay:.19s}
+.club-card:nth-child(5){animation-delay:.24s}
+.club-card:nth-child(6){animation-delay:.29s}
+.club-card:nth-child(7){animation-delay:.34s}
+.club-card:nth-child(8){animation-delay:.39s}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ NAV ══════════════════ -->
+<nav>
+  <span class="nav-logo">⊞ UNIVERSITÉ</span>
+  <ul class="nav-links">
+    <li><a href="#">Accueil</a></li>
+    <li><a href="#">Programmes</a></li>
+    <li><a href="#">Admissions</a></li>
+    <li><a href="#">Recherche</a></li>
+    <li><a href="#" class="active">Vie sur le Campus</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <input class="nav-search" type="text" placeholder="Rechercher…">
+    <button class="btn-apply">Candidater</button>
+  </div>
+</nav>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <h1>La Vie sur le <span>Campus</span></h1>
+      <p>Bien plus qu'un diplôme — une communauté vibrante, des expériences inoubliables et des amitiés qui durent toute une vie.</p>
+      <div class="hero-btns">
+        <button class="btn-primary">Découvrir le campus →</button>
+        <button class="btn-outline-w">Visite virtuelle</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-val">200+</div>
+        <div class="hero-stat-label">Clubs & Assos</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">32</div>
+        <div class="hero-stat-label">Sports proposés</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">7</div>
+        <div class="hero-stat-label">Restaurants</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ STATS BAR ══════════════════ -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-value">15 000+</div>
+    <div class="stat-label">Étudiants</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-value">98%</div>
+    <div class="stat-label">Satisfaction campus</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-value">12</div>
+    <div class="stat-label">Résidences</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-value">40M€</div>
+    <div class="stat-label">Bourses attribuées</div>
+  </div>
+</div>
+
+<!-- ══════════════════ GRILLE VIE CAMPUS ══════════════════ -->
+<section class="section" style="background: var(--white);">
+  <div class="section-header">
+    <div>
+      <h2>Explorer la Vie Étudiante</h2>
+      <p>Du logement aux sports, de la culture aux associations — tout ce qui fait du campus un lieu unique.</p>
+    </div>
+    <a href="#" class="view-all">Tout explorer →</a>
+  </div>
+  <div class="life-grid">
+
+    <!-- Grande carte -->
+    <div class="life-card large">
+      <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=900&q=80" alt="Campus" loading="lazy">
+      <div class="life-overlay"></div>
+      <div class="life-label">
+        <div class="life-tag">À la une</div>
+        <h3>Un campus vivant, au cœur de Paris</h3>
+        <p>Espaces verts, cafés étudiants, bibliothèques 24h/24 — le campus est conçu pour votre bien-être.</p>
+      </div>
+      <div class="life-arrow">›</div>
+    </div>
+
+    <!-- Petite 1 -->
+    <div class="life-card">
+      <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=500&q=80" alt="Sport" loading="lazy">
+      <div class="life-overlay"></div>
+      <div class="life-label">
+        <div class="life-tag">Sport</div>
+        <h3>Installations Sportives</h3>
+        <p>Salle de sport, piscine, terrains extérieurs.</p>
+      </div>
+      <div class="life-arrow">›</div>
+    </div>
+
+    <!-- Petite 2 -->
+    <div class="life-card">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80" alt="Dining" loading="lazy">
+      <div class="life-overlay"></div>
+      <div class="life-label">
+        <div class="life-tag">Restauration</div>
+        <h3>Bien Manger sur le Campus</h3>
+        <p>7 restaurants, menus bio et locaux.</p>
+      </div>
+      <div class="life-arrow">›</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════ LOGEMENT & RESTAURATION ══════════════════ -->
+<section class="housing-section">
+  <div class="section-header">
+    <div>
+      <h2>Logement &amp; Restauration</h2>
+      <p>Des résidences modernes et des espaces de restauration variés pour vous sentir chez vous.</p>
+    </div>
+    <a href="#" class="view-all">Voir les résidences →</a>
+  </div>
+  <div class="housing-grid">
+
+    <div class="housing-card">
+      <div class="housing-img">
+        <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=600&q=80" alt="Résidence" loading="lazy">
+      </div>
+      <div class="housing-body">
+        <div class="housing-badge">🏠 Logement</div>
+        <h3>Résidences Universitaires</h3>
+        <p>12 résidences modernes sur le campus, avec chambres individuelles, studios et appartements partagés. WiFi haut débit, espaces communs et sécurité 24h/24.</p>
+        <div class="housing-features">
+          <span class="feat-chip">WiFi inclus</span>
+          <span class="feat-chip">Sécurisé 24h</span>
+          <span class="feat-chip">Espaces communs</span>
+          <span class="feat-chip">Laverie</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="housing-card">
+      <div class="housing-img">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Restaurant" loading="lazy">
+      </div>
+      <div class="housing-body">
+        <div class="housing-badge">🍽️ Restauration</div>
+        <h3>Restaurants &amp; Cafétérias</h3>
+        <p>7 espaces de restauration répartis sur le campus avec des menus variés, bio et locaux. Formules étudiantes à partir de 3,30 € grâce au CROUS.</p>
+        <div class="housing-features">
+          <span class="feat-chip">Menu bio</span>
+          <span class="feat-chip">Tarif CROUS</span>
+          <span class="feat-chip">Options véganes</span>
+          <span class="feat-chip">7j/7</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════ CLUBS & ASSOCIATIONS ══════════════════ -->
+<section class="clubs-section">
+  <div class="section-header">
+    <div>
+      <h2>Clubs &amp; Associations</h2>
+      <p>Plus de 200 clubs pour trouver votre communauté, développer vos passions et créer des liens durables.</p>
+    </div>
+    <a href="#" class="view-all">Voir tous les clubs →</a>
+  </div>
+  <div class="clubs-scroll">
+    <div class="club-card">
+      <div class="club-emoji">⚽</div>
+      <div class="club-name">Club de Football</div>
+      <div class="club-members">340 membres</div>
+      <div class="club-tag tag-sport">Sport</div>
+    </div>
+    <div class="club-card">
+      <div class="club-emoji">🎭</div>
+      <div class="club-name">Théâtre Universitaire</div>
+      <div class="club-members">120 membres</div>
+      <div class="club-tag tag-art">Art</div>
+    </div>
+    <div class="club-card">
+      <div class="club-emoji">🤖</div>
+      <div class="club-name">Club Robotique</div>
+      <div class="club-members">95 membres</div>
+      <div class="club-tag tag-tech">Technologie</div>
+    </div>
+    <div class="club-card">
+      <div class="club-emoji">🎵</div>
+      <div class="club-name">Orchestre du Campus</div>
+      <div class="club-members">80 membres</div>
+      <div class="club-tag tag-music">Musique</div>
+    </div>
+    <div class="club-card">
+      <div class="club-emoji">🌱</div>
+      <div class="club-name">Campus Vert</div>
+      <div class="club-members">210 membres</div>
+      <div class="club-tag tag-enviro">Environnement</div>
+    </div>
+    <div class="club-card">
+      <div class="club-emoji">📸</div>
+      <div class="club-name">Club Photo</div>
+      <div class="club-members">155 membres</div>
+      <div class="club-tag tag-culture">Culture</div>
+    </div>
+    <div class="club-card">
+      <div class="club-emoji">🔬</div>
+      <div class="club-name">Cercle Sciences</div>
+      <div class="club-members">68 membres</div>
+      <div class="club-tag tag-science">Science</div>
+    </div>
+    <div class="club-card">
+      <div class="club-emoji">🌍</div>
+      <div class="club-name">Association Internationale</div>
+      <div class="club-members">290 membres</div>
+      <div class="club-tag tag-social">Social</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ ÉVÉNEMENTS ══════════════════ -->
+<section class="events-section">
+  <div class="section-header">
+    <div>
+      <h2>Événements à Venir</h2>
+      <p>Des moments forts tout au long de l'année pour vivre pleinement votre expérience étudiante.</p>
+    </div>
+    <a href="#" class="view-all">Voir le calendrier →</a>
+  </div>
+  <div class="events-grid">
+
+    <div class="event-card">
+      <div class="event-img">
+        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=500&q=80" alt="Festival" loading="lazy">
+        <div class="event-date-badge">
+          <div class="day">22</div>
+          <div class="month">Avr</div>
+        </div>
+      </div>
+      <div class="event-body">
+        <span class="event-tag tag-festival">Festival</span>
+        <h3>Festival de Printemps &amp; Concert en Plein Air</h3>
+        <p>Une journée de musique, d'art et de partage sur la Grande Pelouse du campus. Entrée gratuite pour les étudiants.</p>
+        <div class="event-meta">
+          <span>📍 Grande Pelouse</span>
+          <span>🕑 14h – 22h</span>
+          <button class="btn-event">S'inscrire</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-img">
+        <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=500&q=80" alt="Tournoi" loading="lazy">
+        <div class="event-date-badge">
+          <div class="day">05</div>
+          <div class="month">Mai</div>
+        </div>
+      </div>
+      <div class="event-body">
+        <span class="event-tag tag-sport2">Sport</span>
+        <h3>Tournoi Inter-Universitaire de Football</h3>
+        <p>12 universités s'affrontent lors du grand tournoi annuel. Venez encourager l'équipe du campus !</p>
+        <div class="event-meta">
+          <span>📍 Stade principal</span>
+          <span>🕑 9h – 18h</span>
+          <button class="btn-event">En savoir +</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-img">
+        <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=500&q=80" alt="Culture" loading="lazy">
+        <div class="event-date-badge">
+          <div class="day">18</div>
+          <div class="month">Mai</div>
+        </div>
+      </div>
+      <div class="event-body">
+        <span class="event-tag tag-culture2">Culture</span>
+        <h3>Nuit des Arts &amp; Performances Étudiantes</h3>
+        <p>Une soirée dédiée aux talents artistiques du campus : musique, danse, théâtre et arts visuels.</p>
+        <div class="event-meta">
+          <span>📍 Grand Amphithéâtre</span>
+          <span>🕑 19h – 23h</span>
+          <button class="btn-event">Réserver</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════ TÉMOIGNAGES ══════════════════ -->
+<section class="testi-section">
+  <h2>Ce que Disent nos Étudiants</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p>La vie sur le campus, c'est bien plus que les cours. J'ai trouvé mes meilleurs amis au club de randonnée dès ma première semaine !</p>
+      <div class="testi-author">
+        <div class="testi-avatar"><img src="https://i.pravatar.cc/80?img=47" alt="Camille"></div>
+        <div>
+          <div class="testi-name">Camille Bernard</div>
+          <div class="testi-role">Psychologie, L3</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p>Les équipements sportifs sont excellents. L'équipe de foot m'a aidé à garder l'équilibre pendant les périodes de partiels.</p>
+      <div class="testi-author">
+        <div class="testi-avatar"><img src="https://i.pravatar.cc/80?img=12" alt="Alexandre"></div>
+        <div>
+          <div class="testi-name">Alexandre Moreau</div>
+          <div class="testi-role">Génie Civil, M1</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p>La diversité du campus est incroyable. Chaque jour j'apprends quelque chose de nouveau auprès d'étudiants du monde entier.</p>
+      <div class="testi-author">
+        <div class="testi-avatar"><img src="https://i.pravatar.cc/80?img=32" alt="Sarah"></div>
+        <div>
+          <div class="testi-name">Sarah Williams</div>
+          <div class="testi-role">Relations Internationales, M2</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ INSTALLATIONS ══════════════════ -->
+<div class="facilities-section">
+  <div class="facilities-imgs">
+    <div class="fac-img"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Bibliothèque" loading="lazy"></div>
+    <div class="fac-img"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=400&q=80" alt="Sport" loading="lazy"></div>
+    <div class="fac-img"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=400&q=80" alt="Labo" loading="lazy"></div>
+    <div class="fac-img"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80" alt="Restau" loading="lazy"></div>
+  </div>
+  <div class="facilities-content">
+    <h2>Des Installations de Niveau Mondial</h2>
+    <p>Nous investissons dans votre quotidien avec des espaces modernes, confortables et adaptés à tous les besoins de la vie étudiante.</p>
+    <ul class="fac-list">
+      <li>
+        <div class="fac-icon">📚</div>
+        <div class="fac-text">
+          <strong>Bibliothèque 24h/24</strong>
+          <span>500 000 ouvrages, salles de travail, accès numérique.</span>
+        </div>
+      </li>
+      <li>
+        <div class="fac-icon">🏋️</div>
+        <div class="fac-text">
+          <strong>Centre Sportif</strong>
+          <span>Salle de musculation, piscine olympique, courts de tennis.</span>
+        </div>
+      </li>
+      <li>
+        <div class="fac-icon">🎨</div>
+        <div class="fac-text">
+          <strong>Espace Culturel</strong>
+          <span>Galerie d'art, salle de spectacle, studios de création.</span>
+        </div>
+      </li>
+    </ul>
+    <button class="btn-explore">Explorer le Campus</button>
+  </div>
+</div>
+
+<!-- ══════════════════ CTA ══════════════════ -->
+<div class="cta-banner">
+  <div>
+    <h2>Prêt à vivre l'expérience campus ?</h2>
+    <p>Recevez le programme des événements et les actualités étudiantes.</p>
+  </div>
+  <div class="cta-form">
+    <input class="cta-input" type="email" placeholder="Votre adresse e-mail">
+    <button class="btn-subscribe">S'inscrire</button>
+  </div>
+</div>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="f-logo">⊞ UNIVERSITÉ</span>
+      <p>Dédiée à l'excellence académique et à la responsabilité sociale depuis 1892. Leader en recherche et en éducation internationale.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-icon">f</a>
+        <a href="#" class="social-icon">𝕏</a>
+        <a href="#" class="social-icon">in</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Liens Rapides</h4>
+      <ul>
+        <li><a href="#">Calendrier Universitaire</a></li>
+        <li><a href="#">Bibliothèque</a></li>
+        <li><a href="#">Centre de Carrières</a></li>
+        <li><a href="#">Réseau Alumni</a></li>
+        <li><a href="#">Aide Financière</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Informations</h4>
+      <ul>
+        <li><a href="#">Futurs Étudiants</a></li>
+        <li><a href="#">Étudiants Actuels</a></li>
+        <li><a href="#">Corps Enseignant</a></li>
+        <li><a href="#">Parents &amp; Familles</a></li>
+        <li><a href="#">Partenaires</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Nous Contacter</h4>
+      <p class="footer-contact-info">
+        123 Avenue de l'Université<br>
+        75005 Paris, France<br><br>
+        +33 1 44 27 00 00<br>
+        contact@universite.fr
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 UNIVERSITÉ. TOUS DROITS RÉSERVÉS.</span>
+    <div class="footer-bottom-links">
+      <a href="#">Politique de confidentialité</a>
+      <a href="#">Mentions légales</a>
+      <a href="#">Accessibilité</a>
+      <a href="#">Plan du site</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

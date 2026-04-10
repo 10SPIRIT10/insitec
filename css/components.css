@@ -1,0 +1,56 @@
+/* is for first of the section */
+.fs {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fs-p {
+  color: var(--second);
+}
+.fs::before {
+  content: "";
+  display: block;
+  width: 35px;
+  height: 1.5px;
+  background: var(--gold);
+}
+
+/* for title of header */
+.st {
+  font-size: 38px;
+  font-family: var(--serif);
+  font-weight: bold;
+  max-width: 600px;
+}
+
+.st-20 {
+  font-size: 28px;
+}
+
+.st em {
+  font-style: italic;
+  color: var(--green-l);
+}
+
+/* for all sub-title */
+
+.sub-t {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.4;
+  margin: 15px 0px;
+  max-width: 500px;
+}
+
+.sub-t-gold {
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 20px;
+}

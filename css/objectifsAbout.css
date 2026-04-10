@@ -1,0 +1,74 @@
+/* ═══ OBJECTIFS (featured-grid style home) ═══ */
+.objectifs-section {
+  background: var(--primary);
+  padding: 0;
+}
+.objectifs-header {
+  padding: 52px 60px 36px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.objectifs-header h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--white);
+}
+.objectifs-header p {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 14px;
+  margin-top: 6px;
+  max-width: 380px;
+}
+.objectifs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #222;
+  padding: 60px;
+}
+.obj-card {
+  border-right: 1px solid #222;
+  padding: 30px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: default;
+  transition: background 0.2s;
+  position: relative;
+}
+.obj-card:last-child {
+  border-right: none;
+}
+.obj-card:hover {
+  background: #1a1f2e;
+}
+.obj-num {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.8;
+}
+.obj-icon {
+  font-size: 28px;
+}
+.obj-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.3;
+}
+.obj-card p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.65;
+}
+.obj-arrow {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 18px;
+}

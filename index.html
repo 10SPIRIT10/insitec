@@ -1,0 +1,1260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>INSITEC — Institut de l'innovation et de technologie</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- modal menu -->
+    <!-- ══════════════════════════════════════
+       VARIANTE 3
+  ══════════════════════════════════════ -->
+    <div class="v3-menu" id="v3-menu">
+      <!-- Profils -->
+      <div class="v3-profil-col">
+        <div class="v3-col-header">
+          <div class="v3-col-eyebrow">Votre situation</div>
+          <div class="v3-col-title">Quel est votre profil ?</div>
+        </div>
+
+        <div class="panel-dialogue">
+          <div class="v3-col-title">Quel est votre dernier Diplôme ?</div>
+          <div class="v3-filiere" onclick="filiereAction('BACC')">
+            <span class="v3-filiere-dot"></span>BACC<span
+              class="v3-filiere-arrow"
+              >›</span
+            >
+          </div>
+          <div class="v3-filiere" onclick="filiereAction('BTS')">
+            <span class="v3-filiere-dot"></span>BTS<span
+              class="v3-filiere-arrow"
+              >›</span
+            >
+          </div>
+          <div class="v3-filiere" onclick="filiereAction('Licence')">
+            <span class="v3-filiere-dot"></span>Licence<span
+              class="v3-filiere-arrow"
+              >›</span
+            >
+          </div>
+        </div>
+
+        <div
+          class="v3-profile-item active"
+          onclick="v3Switch(this, 'premiere')"
+        >
+          <div class="v3-pi-top">
+            <span class="v3-pi-emoji">🎓</span>
+            <span class="v3-pi-name">Ma première université</span>
+          </div>
+          <div class="v3-pi-desc">
+            Je sors du lycée avec mon BAC et intègre l'INSITEC pour la première
+            fois.
+          </div>
+          <span class="v3-pi-tag">BAC requis</span>
+        </div>
+
+        <div class="v3-profile-item" onclick="v3Switch(this, 'ailleurs')">
+          <div class="v3-pi-top">
+            <span class="v3-pi-emoji">🔁</span>
+            <span class="v3-pi-name">Je viens d'ailleurs</span>
+          </div>
+          <div class="v3-pi-desc">
+            J'ai déjà un parcours académique et je souhaite continuer ou me
+            réorienter.
+          </div>
+          <span class="v3-pi-tag">Validation d'acquis</span>
+        </div>
+
+        <div class="v3-profile-item" onclick="v3Switch(this, 'etranger')">
+          <div class="v3-pi-top">
+            <span class="v3-pi-emoji">✈️</span>
+            <span class="v3-pi-name">Étudiant étranger</span>
+          </div>
+          <div class="v3-pi-desc">
+            Je réside hors du Congo. Je cherche une formation de qualité en
+            Afrique.
+          </div>
+          <span class="v3-pi-tag">Visa étudiant</span>
+        </div>
+
+        <div class="v3-col-footer">
+          <p>
+            Besoin d'aide pour choisir ? Nos conseillers répondent du lundi au
+            vendredi, 8h–17h.
+          </p>
+          <button class="btn-sm-forest">Nous contacter →</button>
+        </div>
+      </div>
+
+      <!-- Parcours -->
+      <div class="v3-parcours-col">
+        <div class="v3-parcours-header">
+          <div class="v3-ph-left">
+            <div class="v3-col-eyebrow">Niveaux disponibles</div>
+            <div class="v3-col-title" id="v3LevelTitle">
+              Choisissez votre niveau d'entrée
+            </div>
+          </div>
+          <div class="v3-profile-indicator">
+            <div class="v3-pi-dot"></div>
+            <div class="v3-pi-label" id="v3ProfileLabel">
+              Ma première université
+            </div>
+          </div>
+          <div class="v3-profile-indicator">
+            <div class="v3-pi-dot"></div>
+            <div class="v3-pi-label" id="filiereLabel">j'ai un Bacclauréat</div>
+          </div>
+        </div>
+
+        <div class="v3-levels-grid">
+          <!-- BTS -->
+          <div class="v3-level-col showLevel BTS" id="BTS">
+            <div class="v3-level-header">
+              <div class="v3-level-abbr">BTS <small>recommandé</small></div>
+              <div class="v3-level-fullname">
+                Brevet de Technicien Supérieur
+              </div>
+              <div class="v3-level-duration">2 ans · Diplôme d'État</div>
+            </div>
+            <div class="v3-level-body">
+              <div class="v3-filieres-title">Filières disponibles</div>
+              <div class="v3-filieres">
+                <div class="v3-filiere">
+                  <span class="v3-filiere-dot"></span>Génie Civil<span
+                    class="v3-filiere-arrow"
+                    >›</span
+                  >
+                </div>
+                <div class="v3-filiere">
+                  <span class="v3-filiere-dot"></span>Génie Informatique<span
+                    class="v3-filiere-arrow"
+                    >›</span
+                  >
+                </div>
+                <div class="v3-filiere">
+                  <span class="v3-filiere-dot"></span>Génie Électrique<span
+                    class="v3-filiere-arrow"
+                    >›</span
+                  >
+                </div>
+                <div class="v3-filiere">
+                  <span class="v3-filiere-dot"></span>Génie Mécanique<span
+                    class="v3-filiere-arrow"
+                    >›</span
+                  >
+                </div>
+                <div class="v3-filiere">
+                  <span class="v3-filiere-dot"></span>Réseaux & Télécoms<span
+                    class="v3-filiere-arrow"
+                    >›</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="v3-level-footer">
+              <div class="v3-level-cta">
+                Voir les BTS
+                <div class="v3-level-cta-arrow">›</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Licence -->
+          <div class="v3-level-col Licence" id="Licence">
+            <div class="v3-level-header">
+              <div class="v3-level-abbr">Licence</div>
+              <div class="v3-level-fullname">Licence Professionnelle</div>
+              <div class="v3-level-duration">1 an après BTS</div>
+            </div>
+            <div class="v3-level-body">
+              <div class="v3-filieres-title">Spécialités</div>
+              <div class="v3-filieres">
+                <div class="v3-filiere">
+                  <span class="v3-filiere-dot"></span>Génie Informatique<span
+                    class="v3-filiere-arrow"
+                    >›</span
+                  >
+                </div>
+                <div class="v3-filiere">
+                  <span class="v3-filiere-dot"></span>Génie Électrique<span
+                    class="v3-filiere-arrow"
+                    >›</span
+                  >
+                </div>
+                <div
+                  class="v3-filiere"
+                  style="opacity: 0.4; pointer-events: none"
+                >
+                  <span
+                    class="v3-filiere-dot"
+                    style="background: var(--border)"
+                  ></span
+                  ><em style="font-size: 11px">+ bientôt d'autres</em>
+                </div>
+              </div>
+              <div
+                style="
+                  margin-top: 14px;
+                  font-size: 11.5px;
+                  color: var(--muted);
+                  line-height: 1.6;
+                "
+              >
+                🌍 Possibilité de bourse internationale à l'ESP de Sfax,
+                Tunisie.
+              </div>
+            </div>
+            <div class="v3-level-footer">
+              <div class="v3-level-cta">
+                Voir les Licences
+                <div class="v3-level-cta-arrow">›</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Master -->
+          <div class="v3-level-col Master" id="Master">
+            <div class="v3-level-header">
+              <div class="v3-level-abbr">
+                Master
+                <small
+                  style="
+                    background: rgba(184, 136, 42, 0.1);
+                    color: var(--gold);
+                    border-radius: 3px;
+                    padding: 2px 6px;
+                    font-size: 10px;
+                  "
+                  >Bientôt</small
+                >
+              </div>
+              <div class="v3-level-fullname">Master Spécialisé</div>
+              <div class="v3-level-duration">2 ans · En développement</div>
+            </div>
+            <div class="v3-level-body">
+              <div class="v3-filieres-title">En préparation</div>
+              <div
+                style="font-size: 12.5px; color: var(--muted); line-height: 1.7"
+              >
+                Programme en cours de développement avec nos partenaires
+                internationaux. Inscrivez-vous pour être informé en priorité.
+              </div>
+              <button class="btn-sm-forest" style="margin-top: 16px">
+                M'alerter →
+              </button>
+            </div>
+            <div class="v3-level-footer">
+              <div class="v3-level-cta" style="color: var(--muted)">
+                En préparation
+                <div class="v3-level-cta-arrow" style="opacity: 0.4">›</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="v3-bottom-bar">
+          <div class="v3-bottom-info">
+            📅 Prochaine rentrée : <strong>Octobre 2024</strong> · Dossiers
+            jusqu'au <strong>30 septembre</strong>
+          </div>
+          <div class="v3-bottom-actions">
+            <button class="btn-ghost-sm">📋 Guide d'admission</button>
+            <button class="btn-gold-sm">Candidater maintenant →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-item">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          Brazzaville, Congo
+        </div>
+        <div class="topbar-divider"></div>
+        <div class="topbar-item">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.64a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 10.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+            />
+          </svg>
+          +242 06 000 0000
+        </div>
+        <div class="topbar-divider"></div>
+        <div class="topbar-item">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          contact@insitec.cg
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-lang active">FR</span>
+        <span class="topbar-lang">EN</span>
+      </div>
+      <!--  <div class="nii">
+        <a href="./pages/admissions-menu.html" class="hv-item">menu</a>
+        <a href="./other/sections-futur.html" class="hv-item">futur 1</a>
+        <a href="./other/sections-futur-v2.html" class="hv-item">futur 2</a>
+        <a href="./accueil-v2.html" class="hv-item">acceuil</a>
+        <a href="./acceuil-redesign.html" class="hv-item">Newacceuil</a>
+        <a href="./newindex.html" class="hv-item">newIndex</a>
+        <a href="./newindex.html" class="hv-item">Acceuil</a>
+        <a href="./newindex.html" class="hv-item">Contact</a>
+        <a href="./newindex.html" class="hv-item">Academic</a>
+      </div> -->
+    </div>
+
+    <nav>
+      <a href="./" class="nav-logo">
+        <div class="logo"><img src="./11111.png" alt="" /></div>
+        <div class="text-logo">
+          <h3>INSITEC</h3>
+          <p>Institut Supérieur de<br />l'Innovation & Technologie</p>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li class="nav-li active-l" onclick="activeLink(this)">
+          <a href="#">Acceuil</a>
+        </li>
+        <li class="nav-li" onclick="activeLink(this)">
+          <a href="#Academics">Academics</a>
+        </li>
+        <!-- (photo, event, projet d'avenir) -->
+        <li class="nav-li" onclick="activeLink(this)">
+          <a href="#" id="btnAdm">Admissions ▾</a>
+        </li>
+        <li class="nav-li" onclick="activeLink(this)">
+          <a href="./about-insitec.html">À Propos</a>
+        </li>
+        <li class="nav-li" onclick="activeLink(this)">
+          <a href="./campus-life.html">Vie du Campus ▾ </a>
+        </li>
+        <!-- (activité, communauté,etc) -->
+        <li class="nav-li" onclick="activeLink(this)">
+          <a href="./contact.html">Contact</a>
+        </li>
+      </ul>
+      <div class="nav-right">
+        <a
+          href="#formations"
+          for="formations"
+          class="nav-search"
+          onclick="focusOn"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+          <input type="text" placeholder="Rechercher…" />
+        </a>
+        <a href="./pages/preinscription.html"
+          ><button class="btn-apply">
+            Candidater
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg></button
+        ></a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero">
+      <!-- PROGRESS BAR -->
+      <div class="slide-progress" id="slideProgress"></div>
+
+      <!-- DOT GRID -->
+      <div class="hero-dots"></div>
+
+      <!-- SLIDES IMAGES -->
+      <div class="slides" id="slides">
+        <div class="slide active">
+          <img src="./IMG-20230322-WA0031.jpg" alt="Campus INSITEC" />
+          <div class="slide-overlay"></div>
+        </div>
+        <div class="slide">
+          <img
+            src="./images/IMG-20230322-WA0016.jpg"
+            alt="Génie Informatique"
+          />
+          <div class="slide-overlay"></div>
+        </div>
+        <div class="slide">
+          <img src="./images/IMG-20230322-WA0008.jpg" alt="Génie Électrique" />
+          <div class="slide-overlay"></div>
+        </div>
+        <div class="slide">
+          <img
+            src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1400&q=80"
+            alt="Étudiants INSITEC"
+          />
+          <div class="slide-overlay"></div>
+        </div>
+      </div>
+
+      <!-- CONTENT -->
+      <div class="hero-content">
+        <div class="content-grid">
+          <!-- LEFT TEXT -->
+          <div class="text-block">
+            <div class="slide-eyebrow" id="eyebrow">
+              <div class="slide-eyebrow-dot" id="eyebrow-dot"></div>
+              <span id="eyebrow-text"></span>
+            </div>
+            <h1 class="slide-title" id="slide-title"></h1>
+            <p class="slide-desc" id="slide-desc"></p>
+            <div class="slide-btns" id="slide-btns"></div>
+          </div>
+
+          <!-- RIGHT CARD -->
+          <div class="info-card" id="info-card">
+            <div class="info-card-header">
+              <div class="info-card-icon" id="card-icon"></div>
+              <div>
+                <div class="info-card-title" id="card-title"></div>
+                <div class="info-card-sub" id="card-sub"></div>
+              </div>
+            </div>
+            <div class="info-rows" id="card-rows"></div>
+            <div class="info-card-badge" id="card-badge"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE COUNTER -->
+      <div class="slide-counter">
+        <div class="current" id="counter-current">01</div>
+        <div>/ <span id="counter-total">04</span></div>
+      </div>
+
+      <!-- CONTROLS -->
+      <div class="hero-controls">
+        <button class="ctrl-btn" id="btn-prev" title="Précédent">
+          &#8592;
+        </button>
+        <button class="ctrl-pause" id="btn-pause" title="Pause">⏸</button>
+        <button class="ctrl-btn" id="btn-next" title="Suivant">&#8594;</button>
+      </div>
+
+      <!-- DOTS NAV -->
+      <div class="dots-nav" id="dotsNav"></div>
+
+      <!-- SCROLL HINT -->
+      <div class="scroll-hint">
+        <span>Défiler</span>
+        <div class="scroll-line"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ STATS RIBBON ═══════════════════════════ -->
+    <div class="stats-ribbon">
+      <div class="stat-item">
+        <div>
+          <div class="stat-val">+850 <span>étudiants</span></div>
+          <div class="stat-lbl">Inscrits cette année</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div>
+          <div class="stat-val">6 <span>filières</span></div>
+          <div class="stat-lbl">Formations de qualité</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div>
+          <div class="stat-val">100 <span>%</span></div>
+          <div class="stat-lbl">Stage garanti</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div>
+          <div class="stat-val">1 <span>partenaire</span></div>
+          <div class="stat-lbl">ESP Sfax, Tunisie</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ SEARCH ═══════════════════════════ -->
+    <div class="result-section" id="formations">
+      <div class="fs">Trouver une formation</div>
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+          <input
+            type="search"
+            placeholder="Rechercher une filière, un diplôme (ex. Génie Informatique…)"
+            id="focusSearch"
+            onfocus="findValue(this.value)"
+            onkeypress="findValue(this.value)"
+          />
+          <button class="btn-search">Rechercher</button>
+        </div>
+        <button class="filter-pill">Tous les niveaux</button>
+        <button class="filter-pill">Filières</button>
+        <button class="filter-pill">Durée</button>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ RESULT ═══════════════════════════ -->
+    <div class="result-section" id="formations" style="display: none">
+      <!-- ===== PROGRAMS GRID ===== -->
+      <section class="programs-section">
+        <div class="programs-grid">
+          <!-- 1. Engineering -->
+          <div class="prog-card">
+            <div class="prog-card-img">
+              <img
+                src="./logo-op.png"
+                alt="Faculty of Engineering"
+                loading="lazy"
+              />
+              <div class="prog-card-icon">⚙️</div>
+            </div>
+            <div class="prog-card-body">
+              <h3>Faculty of Engineering</h3>
+              <p>
+                Building tomorrow's infrastructure with sustainable technology,
+                robotics, and advanced software systems.
+              </p>
+              <span class="learn-more">Learn More</span>
+            </div>
+          </div>
+
+          <!-- 2. Arts & Sciences -->
+          <div class="prog-card">
+            <div class="prog-card-img">
+              <img src="./logo-op.png" alt="Arts & Sciences" loading="lazy" />
+              <div class="prog-card-icon">🔬</div>
+            </div>
+            <div class="prog-card-body">
+              <h3>Arts &amp; Sciences</h3>
+              <p>
+                Explore the depths of human history, biological sciences, and
+                the creative expressions that define our world.
+              </p>
+              <span class="learn-more">Learn More</span>
+            </div>
+          </div>
+
+          <!-- 3. Business -->
+          <div class="prog-card">
+            <div class="prog-card-img">
+              <img
+                src="./logo-op.png"
+                alt="School of Business"
+                loading="lazy"
+              />
+              <div class="prog-card-icon">📊</div>
+            </div>
+            <div class="prog-card-body">
+              <h3>School of Business</h3>
+              <p>
+                Developing leadership skills, financial acumen, and
+                entrepreneurial spirit for the global marketplace.
+              </p>
+              <span class="learn-more">Learn More</span>
+            </div>
+          </div>
+
+          <!-- 4. Law -->
+          <div class="prog-card">
+            <div class="prog-card-img">
+              <img src="./logo-op.png" alt="Faculty of Law" loading="lazy" />
+              <div class="prog-card-icon">⚖️</div>
+            </div>
+            <div class="prog-card-body">
+              <h3>Faculty of Law</h3>
+              <p>
+                Committed to the pursuit of justice and excellence in legal
+                scholarship, practice, and ethics.
+              </p>
+              <span class="learn-more">Learn More</span>
+            </div>
+          </div>
+
+          <!-- 5. Medicine -->
+          <div class="prog-card">
+            <div class="prog-card-img">
+              <img src="./11111.png" alt="Faculty of Medicine" loading="lazy" />
+              <div class="prog-card-icon">🏥</div>
+            </div>
+            <div class="prog-card-body">
+              <h3>Faculty of Medicine</h3>
+              <p>
+                Pioneering research and training the next generation of
+                healthcare leaders and medical experts.
+              </p>
+              <span class="learn-more">Learn More</span>
+            </div>
+          </div>
+
+          <!-- 6. Architecture -->
+          <div class="prog-card">
+            <div class="prog-card-img">
+              <img
+                src="./11111.png"
+                alt="Architecture & Design"
+                loading="lazy"
+              />
+              <div class="prog-card-icon">🏛️</div>
+            </div>
+            <div class="prog-card-body">
+              <h3>Architecture &amp; Design</h3>
+              <p>
+                Merging aesthetics with functionality to create sustainable and
+                beautiful spaces for future living.
+              </p>
+              <span class="learn-more">Learn More</span>
+            </div>
+          </div>
+
+          <!-- 7. Social Sciences -->
+          <div class="prog-card">
+            <div class="prog-card-img">
+              <img src="./logo-op.png" alt="Social Sciences" loading="lazy" />
+              <div class="prog-card-icon">🌍</div>
+            </div>
+            <div class="prog-card-body">
+              <h3>Social Sciences</h3>
+              <p>
+                Understanding complex social behaviors, global politics, and
+                human relationships in the modern era.
+              </p>
+              <span class="learn-more">Learn More</span>
+            </div>
+          </div>
+
+          <!-- 8. Education -->
+          <div class="prog-card">
+            <div class="prog-card-img">
+              <img
+                src="./logo-op.png"
+                alt="Faculty of Education"
+                loading="lazy"
+              />
+              <div class="prog-card-icon">📚</div>
+            </div>
+            <div class="prog-card-body">
+              <h3>Faculty of Education</h3>
+              <p>
+                Inspiring the educators of tomorrow with innovative pedagogical
+                methods and inclusive learning strategies.
+              </p>
+              <span class="learn-more">Learn More</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ══ MODÈLE 2 ══ -->
+    <div class="m2">
+      <div class="v5-deco-num">MISSION</div>
+      <div class="m2-inner">
+        <div class="m2-img-wrap">
+          <img src="./IMG-20230322-WA0031.jpg" alt="Étudiants INSITEC" />
+          <div class="m2-card m2CardFirst">
+            <div class="m2-card-title">Réseau International</div>
+            <div class="m2-card-sub">
+              Partenaire de l'ESP de Sfax,<br />Tunisie — Bourses disponibles
+            </div>
+            <div class="m2-card-badge">Bourse disponible</div>
+          </div>
+          <div class="m2-card m2CardLast">
+            <div class="m2-card-title">2 Réseau International</div>
+            <div class="m2-card-sub">
+              Partenaire de l'ESP de Sfax,<br />Tunisie — Bourses disponibles
+            </div>
+            <div class="m2-card-badge">Bourse disponible</div>
+          </div>
+        </div>
+
+        <div class="m2-text">
+          <div class="fs fs-p">Votre Futur est la priorité</div>
+          <h2 class="st">
+            Devenez le technicien<br />que<em> l'Afrique attend</em>
+          </h2>
+          <p class="sub-t">
+            Dans un continent en pleine révolution numérique et énergétique, les
+            compétences techniques sont plus précieuses que jamais. L'INSITEC
+            vous donne les outils pour saisir ces opportunités.
+          </p>
+          <div class="m2-stats">
+            <div class="m2-stat-item">
+              <div class="m2-stat-val">2 <span>ans</span></div>
+              <div class="m2-stat-lbl">Pour être opérationnel</div>
+            </div>
+            <div class="m2-stat-item">
+              <div class="m2-stat-val">+40 <span>M€</span></div>
+              <div class="m2-stat-lbl">En bourses et aides</div>
+            </div>
+            <div class="m2-stat-item">
+              <div class="m2-stat-val">100 <span>%</span></div>
+              <div class="m2-stat-lbl">Stage garanti</div>
+            </div>
+          </div>
+          <div class="m2-btns">
+            <button class="btn-green-solid">Me préinscrire →</button>
+            <button class="btn-ghost-w">Voir les programmes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OUR PROGRAMS -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <div class="fs fs-p">quelle sera votre parcourt ?</div>
+          <h2 class="st">Nos Formations</h2>
+          <p class="sub-t">
+            Explore a wide range of undergraduate and graduate programs designed
+            to prepare you for the challenges of a changing world.
+          </p>
+        </div>
+        <a href="./pages/academic-programs.html" class="view-all"
+          >Voir Toute Nos Formations →</a
+        >
+      </div>
+      <div class="programs-grid">
+        <a href="./pages/formation-bts-gi.html" class="program-card">
+          <img
+            src="./images/IMG-20230322-WA0021.jpg"
+            alt="Undergraduate Studies"
+            loading="lazy"
+          />
+          <div class="program-overlay"></div>
+          <div class="program-label">
+            <div>
+              <span>GENIE CIVIL</span>
+              <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                Corrupti ipsa quis ipsum Animi, error consequatur.
+              </p>
+            </div>
+            <div class="program-arrow">›</div>
+          </div>
+        </a>
+        <a href="./pages/formation-bts-gi.html" class="program-card">
+          <img
+            src="./images/IMG-20230322-WA0011.jpg"
+            alt="Graduate Programs"
+            loading="lazy"
+          />
+          <div class="program-overlay"></div>
+          <div class="program-label">
+            <div>
+              <span>GENIE ELECTRIQUE</span>
+              <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                Corrupti ipsa quis ipsum Animi, error consequatur.
+              </p>
+            </div>
+            <div class="program-arrow">›</div>
+          </div>
+        </a>
+        <a href="./pages/formation-bts-gi.html" class="program-card">
+          <img
+            src="./images/IMG-20230322-WA0016.jpg"
+            alt="Online Learning"
+            loading="lazy"
+          />
+          <div class="program-overlay"></div>
+          <div class="program-label">
+            <div>
+              <span>GENIE INFORMATIQUE</span>
+              <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                Corrupti ipsa quis ipsum Animi, error consequatur.
+              </p>
+            </div>
+            <div class="program-arrow">›</div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Bento Grid Section -->
+    <section class="bento-section" id="Academics">
+      <div class="Academics"></div>
+      <div class="separator-for-academic"></div>
+      <div>
+        <div class="fs fs-p">que ce passe t'il à linsitec ?</div>
+        <h2 class="st">Tout ce qu'il faut savoir</h2>
+        <p class="sub-t">
+          Explore a wide range of undergraduate and graduate programs designed
+          to prepare you for the challenges of a changing world.
+        </p>
+      </div>
+      <div class="bento-grid">
+        <div class="bento-item bento-large">
+          <div class="bento-item-content">
+            <div class="bento-tag">Universityland</div>
+            <h3>Welcome to<br />[University Name]</h3>
+            <button class="btn-gold">
+              Apply Now <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+        <div class="bento-item bento-small-1">
+          <i class="fas fa-chevron-right arrow-icon"></i>
+          <div class="bento-tag">CAMP</div>
+          <h4>Opty Cart</h4>
+          <p>
+            Lore ming masconsect leeger-detch dolorisit, vis might youl en ietl
+            th deppy biverts.
+          </p>
+        </div>
+        <div class="bento-item bento-small-2">
+          <i class="fas fa-chevron-right arrow-icon"></i>
+          <div class="bento-tag">LIVE</div>
+          <h4>Student Life</h4>
+          <p>
+            Lore ming masconsect and arrolect dolorisit, vis anisated seycut
+            with juvio are fruit juvied.
+          </p>
+        </div>
+      </div>
+      <div class="bento-bottom">
+        <div class="bento-card accent">
+          <i class="fas fa-chevron-right card-arrow"></i>
+          <div class="bento-tag">ACADEMICS</div>
+          <h4>Our Programs</h4>
+          <p>
+            Lore ming reseitrict ty scunditating programis areis chinisect and
+            recid to trellerd srian.
+          </p>
+        </div>
+        <div class="bento-card dark">
+          <i class="fas fa-chevron-right card-arrow"></i>
+          <div class="bento-tag" style="color: #9ca3af">ANNOUNCE</div>
+          <h4>News & Events</h4>
+          <p style="color: #9ca3af">
+            Lore ming masovias b deusing ortareem, o opperas, bri de siming
+            programes.
+          </p>
+        </div>
+        <div class="bento-card gold">
+          <i class="fas fa-chevron-right card-arrow"></i>
+          <div class="bento-tag" style="color: rgba(255, 255, 255, 0.7)">
+            CAMPUS
+          </div>
+          <h4>Student Life</h4>
+          <p style="color: rgba(255, 255, 255, 0.8)">
+            Lore ming masconsect ardecto cognety pivitodit valers, nead periter
+            flet comsprects.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ VERSION 5 ══════════ -->
+    <div class="v5">
+      <div class="v5-deco-num">INSITEC</div>
+      <div class="v5-text">
+        <div class="fs fs-p">Notre Engagement</div>
+        <h2 class="st">
+          Une formation <br />
+          bien pensée
+          <em
+            >Pour une <br />
+            meilleure insertion</em
+          >
+        </h2>
+        <p class="sub-t sub-t-gold">
+          dans les corps de métier — depuis 2020 à Yaoundé.
+        </p>
+        <p class="sub-t">
+          Chaque programme de l'INSITEC est construit autour d'un objectif
+          clair&nbsp;: vous intégrer durablement dans votre corps de métier. Pas
+          juste un diplôme — une carrière.
+        </p>
+        <div class="v5-stats">
+          <div class="v5-stat">
+            <div class="v5-stat-val">100<span>%</span></div>
+            <div class="v5-stat-lbl">Stage garanti</div>
+          </div>
+          <div class="v5-stat">
+            <div class="v5-stat-val">3<span></span></div>
+            <div class="v5-stat-lbl">Cycles de formation</div>
+          </div>
+          <div class="v5-stat">
+            <div class="v5-stat-val">98<span>%</span></div>
+            <div class="v5-stat-lbl">Taux d'insertion</div>
+          </div>
+        </div>
+        <button class="btn-v5">Rejoindre l'INSITEC →</button>
+      </div>
+
+      <div class="mot-recteur">
+        <div class="recteur">
+          <p>
+            «&nbsp;Nous ne formons pas des diplômés, nous formons des
+            professionnels. Chaque heure de cours a été pensée avec un seul
+            objectif&nbsp;: vous placer durablement dans le corps de métier de
+            votre choix.&nbsp;»
+          </p>
+          <cite>— La Direction de l'INSITEC</cite>
+        </div>
+
+        <div class="img-mot im-first">
+          <img src="./IMG-20230322-WA0031.jpg" alt="" />
+        </div>
+        <div class="img-mot im-last">
+          <img src="./IMG-20230322-WA0031.jpg" alt="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials-section">
+      <div class="fs">écoutons les</div>
+      <h2 class="st">Ils ont laissé des messages</h2>
+      <div class="testimonials-grid">
+        <div class="testi-card">
+          <p class="testi-text">
+            L'INSITEC m'a donné les bases solides dont j'avais besoin pour
+            intégrer rapidement le monde professionnel. Les enseignants sont
+            proches des étudiants et les cours sont très pratiques.
+          </p>
+          <div class="testi-author">
+            <div class="testi-avatar">M</div>
+            <div>
+              <div class="testi-name">Marie Koumba</div>
+              <div class="testi-role">BTS Génie Civil · Promo 2023</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <p class="testi-text">
+            Grâce à la bourse internationale, j'ai pu poursuivre mes études à
+            Sfax. Une expérience inoubliable qui a ouvert de nombreuses portes
+            pour ma carrière d'ingénieure en informatique.
+          </p>
+          <div class="testi-author">
+            <div class="testi-avatar">A</div>
+            <div>
+              <div class="testi-name">Alain Mvoula</div>
+              <div class="testi-role">Bourse ESP Sfax · Promo 2022</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <p class="testi-text">
+            Le stage garanti est un vrai avantage. J'ai pu mettre en pratique
+            mes compétences dès la première année, et aujourd'hui je travaille
+            dans une entreprise leader en génie électrique.
+          </p>
+          <div class="testi-author">
+            <div class="testi-avatar">J</div>
+            <div>
+              <div class="testi-name">Jean-Paul Nzinga</div>
+              <div class="testi-role">BTS Génie Électrique · Promo 2022</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWS & EVENTS -->
+    <section class="news-section">
+      <div class="section-header">
+        <div>
+          <div class="fs">à retrnir</div>
+          <h2 class="st st-20"><em>Nouvelles &amp; Evènnements</em> à venir</h2>
+        </div>
+      </div>
+      <div class="news-grid">
+        <div class="news-card">
+          <div class="news-img">
+            <img
+              src="./images/IMG-20230322-WA0008.jpg"
+              alt="Research"
+              loading="lazy"
+            />
+          </div>
+          <div class="news-body">
+            <span class="news-tag tag-research">Research</span>
+            <div class="news-meta">Aug 20, 2023</div>
+            <h3>Breakthrough in Sustainable Energy Systems</h3>
+            <p>
+              University engineering department has unveiled a new prototype
+              that increases solar panel efficiency by 25%.
+            </p>
+            <a href="#" class="read-more">Read More →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-img">
+            <img
+              src="./images/IMG-20230322-WA0001.jpg"
+              alt="Event"
+              loading="lazy"
+            />
+          </div>
+          <div class="news-body">
+            <span class="news-tag tag-event">Event</span>
+            <div class="news-meta">Sep 6, 2023</div>
+            <h3>Global Leadership Summit 2023</h3>
+            <p>
+              Join world-renowned leaders and thinkers for a three-day summit
+              focused on the future of international relations.
+            </p>
+            <a href="#" class="read-more">Register Now →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-img">
+            <img
+              src="./images/IMG-20230322-WA0004.jpg"
+              alt="Admission"
+              loading="lazy"
+            />
+          </div>
+          <div class="news-body">
+            <span class="news-tag tag-admission">Admission</span>
+            <div class="news-meta">Aug 12, 2023</div>
+            <h3>Early Action Deadline Approaches</h3>
+            <p>
+              Reminder to all prospective students: the early action application
+              deadline is fast approaching. Submit your materials by…
+            </p>
+            <a href="#" class="read-more">Apply Info →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- ═══════════════════════════ CTA BANNER ═══════════════════════════ -->
+    <div class="cta-banner">
+      <div>
+        <dis class="fs">toujours à votre écoute</dis>
+        <h2 class="st st-20">
+          <em>Rejoignez l'INSITEC.</em><br />Construisez votre avenir.
+        </h2>
+        <p>
+          Recevez les dernières actualités et informations sur les admissions
+          directement dans votre boîte mail.
+        </p>
+      </div>
+      <form class="cta-form">
+        <input
+          type="email"
+          class="cta-input"
+          placeholder="Votre adresse e-mail"
+        />
+        <button class="btn-subscribe">S'inscrire</button>
+      </form>
+    </div>
+
+    <!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="f-logo">
+            <div class="f-logo-mark">
+              <img src="./11111.png" alt="" />
+            </div>
+            <div class="f-name">INSITEC</div>
+          </div>
+          <p>
+            Institut Supérieur de l'innovation et de Technologie. Former les
+            techniciens compétents dont l'Afrique a besoin.
+          </p>
+          <div class="footer-socials">
+            <div class="social-btn">f</div>
+            <div class="social-btn">in</div>
+            <div class="social-btn">𝕏</div>
+            <div class="social-btn">▶</div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Formations</h4>
+          <ul>
+            <li><a href="#">Génie Civil</a></li>
+            <li><a href="#">Génie Informatique</a></li>
+            <li><a href="#">Génie Électrique</a></li>
+            <li><a href="#">Génie Mécanique</a></li>
+            <li><a href="#">Réseaux & Télécoms</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Vie du Campus</h4>
+          <ul>
+            <li><a href="#">Activités étudiantes</a></li>
+            <li><a href="#">Bibliothèque</a></li>
+            <li><a href="#">Sport & Culture</a></li>
+            <li><a href="#">Logement</a></li>
+            <li><a href="#">Associations</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="#">Brazzaville, Congo</a></li>
+            <li><a href="tel:+242060000000">+242 06 000 0000</a></li>
+            <li><a href="mailto:contact@insitec.cg">contact@insitec.cg</a></li>
+            <li><a href="#">Plan du campus</a></li>
+            <li><a href="#">Admissions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span
+          >© 2024 <span class="footer-gold">INSITEC</span> · Tous droits
+          réservés</span
+        >
+        <div class="footer-bottom-links">
+          <a href="#">Mentions légales</a>
+          <a href="#">Politique de confidentialité</a>
+          <a href="#">Accessibilité</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./js/hero.js"></script>
+    <script>
+      // ════════════════════ for-search ════════════════════
+      const focused = document.getElementById("focusSearch");
+      const focusOn = () => focused.focus();
+      function findValue(value) {
+        document.querySelectorAll(".prog-card").forEach((elem) => {
+          elem.classList.add("remove");
+        });
+      }
+
+      // ════════════════════ Variante 3 : switch profil ════════════════════
+      const v3Labels = {
+        premiere: "Ma première université",
+        ailleurs: "Je viens d'ailleurs",
+        etranger: "Étudiant étranger",
+      };
+
+      function v3Switch(item, key) {
+        document
+          .querySelectorAll(".v3-profile-item")
+          .forEach((i) => i.classList.remove("active"));
+        item.classList.add("active");
+        document.getElementById("v3ProfileLabel").textContent = v3Labels[key];
+
+        removeAllLevel();
+        if (key != "premiere") {
+          const dialogue = document.querySelector(".panel-dialogue");
+          dialogue.classList.add("showDailogue");
+        }
+      }
+
+      // ════════════════════ Variante 3 : filiere action ════════════════════
+
+      const FilièresLabels = {
+        BACC: "j'ai un Bacclauréat",
+        BTS: "je suis titulaire d'un BTS",
+        Licence: "je pocède une Licence",
+      };
+
+      function removeAllLevel() {
+        document.querySelectorAll(".v3-level-col").forEach((elem) => {
+          elem.classList.remove("showLevel");
+        });
+        document.getElementById("BTS").classList.add("showLevel");
+      }
+
+      function filiereAction(key) {
+        document.getElementById("filiereLabel").textContent =
+          FilièresLabels[key];
+        document
+          .querySelector(".panel-dialogue")
+          .classList.remove("showDailogue");
+
+        removeAllLevel();
+        if (key === "BTS") {
+          document.getElementById("Licence").classList.add("showLevel");
+        }
+        if (key === "Licence") {
+          document.getElementById("Licence").classList.add("showLevel");
+          document.getElementById("Master").classList.add("showLevel");
+        }
+      }
+
+      // ════════════════════ change active to link ════════════════════
+      let currentLink;
+
+      function activeLink(link) {
+        currentLink = document.querySelector(".active-l");
+
+        console.log(currentLink);
+        document
+          .querySelectorAll(".nav-li")
+          .forEach((i) => i.classList.remove("active-l"));
+        link.classList.add("active-l");
+      }
+
+      // ════════════════════ Variante 3 : switch profil ════════════════════
+
+      const body = document.querySelector("body");
+      const modalMenu = document.getElementById("v3-menu");
+      const navzone = document.querySelector("nav");
+
+      navzone.addEventListener("click", (event) => {
+        if (event.target.id === "btnAdm") {
+          body.classList.toggle("body-over");
+          modalMenu.classList.toggle("v3-show");
+        } else {
+          body.classList.remove("body-over");
+          modalMenu.classList.remove("v3-show");
+        }
+      });
+    </script>
+  </body>
+</html>

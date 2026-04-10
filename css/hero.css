@@ -1,0 +1,124 @@
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  height: 550px;
+  overflow: hidden;
+  background: linear-gradient(
+    124deg,
+    #08090bc1 10%,
+    #08090bc1 41%,
+    #000000ba 100%
+  );
+  margin:10px ;
+  margin-top: -5px;
+
+  border-radius: 10px;
+
+  display: none;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url("../IMG-20230322-WA0031.jpg") center center/cover;
+  opacity: 0.38;
+  animation: changeBg 15s ease-in-out infinite alternate;
+}
+
+@keyframes changeBg {
+  0% {
+    background: url("../IMG-20230322-WA0040.jpg") center center/cover;
+  }
+  30% {
+    background: url("../IMG-20230322-WA0040.jpg") center center/cover;
+  }
+  35% {
+    background: url("../IMG-20230322-WA0038.jpg") center center/cover;
+  }
+  65% {
+    background: url("../IMG-20230322-WA0038.jpg") center center/cover;
+  }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  padding: 90px 60px 0;
+}
+.hero-content h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.hero-content h1 span {
+  background: rgba(255, 255, 255, 0.76);
+  color: var(--second);
+  border-radius: 2px;
+  display: block;
+  padding: 0 10px;
+  width: max-content;
+}
+.hero-content p {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 32px;
+  max-width: 420px;
+  font-family: var(--family-jakarata);
+}
+.hero-btns {
+  display: flex;
+  gap: 14px;
+}
+.btn-primary {
+  background: var(--second);
+  color: var(--white);
+  border: none;
+  border-radius: 5px;
+  padding: 12px 26px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition:
+    all 0.2s,
+    transform 0.15s;
+  border: solid 1px var(--second);
+}
+.btn-primary:hover {
+  background: white;
+  color: var(--navy);
+  transform: translateX(2px);
+  border: solid 1px var(--second);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  border-radius: 5px;
+  padding: 12px 26px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.08);
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.btn-outline:hover {
+  border-color: #1c1b1b;
+  color: #1c1b1b;
+  background-color: var(--white);
+}
+
+.big-logo {
+  width: 350px;
+  position: absolute;
+  right: 100px;
+  top: 80px;
+}
